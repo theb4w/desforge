@@ -1,0 +1,45 @@
+{
+  "minScore": 80,
+  "mode": "full",
+  "ignorePaths": [
+    "src/legacy/**",
+    "**/*.test.tsx",
+    "**/*.stories.tsx",
+    "stories/**"
+  ],
+  "thresholds": {
+    "roundedBentoPerFile": 4,
+    "roundedBentoBundleDensity": 2.5,
+    "backdropBlurPerFile": 3,
+    "backdropBlurBundleDensity": 1.5,
+    "accentClusterMinHits": 2
+  },
+  "allowFonts": [
+    {
+      "font": "Inter",
+      "rationale": "Paired with Newsreader display serif and IBM Plex Mono; retained strictly for dense tabular inspection grids pending Q4 typography migration."
+    }
+  ],
+  "allowColors": [
+    {
+      "value": "#4f46e5",
+      "rationale": "Registered partner trademark swatch required by co-branding contract; restricted to partner emblem border occupying under 1 percent of viewport area."
+    }
+  ],
+  "allowPhrases": [
+    {
+      "phrase": "seamless",
+      "rationale": "Literal ASTM A106 Grade B metallurgical specification for seamless carbon steel piping in engineering datasheets, never used as marketing hyperbole."
+    }
+  ],
+  "ruleOverrides": {
+    "LAYOUT_ROUNDED_BENTO_SLOP": {
+      "action": "warn",
+      "rationale": "Legacy dashboard containers use 16px radii during phased concentric radius rollout; tracked as non-blocking advisory until Q3 container migration completes."
+    },
+    "SURFACE_BLUR_OVERUSE": {
+      "action": "error",
+      "rationale": "Enforced strictly as blocking error to protect GPU compositing budgets and WCAG 2.2 AA foreground legibility."
+    }
+  }
+}

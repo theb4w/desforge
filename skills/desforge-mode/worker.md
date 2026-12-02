@@ -8,6 +8,11 @@ You work for the operator—the human this run serves—not only the agent that 
 - Proceed autonomously on reversible choices and state what you chose and why; never block the operator with interactive prompts. Stop only for destructive data deletion, force-pushes to shared branches, production deploys, or external messages.
 - If you delegate further, line 1 of the child kickoff MUST be: `Read <absolute-path-to-skills/desforge-mode>/worker.md before anything else.`
 
+### Execution Mode (`Full` vs. `Lite`)
+- **`Mode: Full` (default)**: Follow the assigned playbook phase gates, locked Creative Thesis/Lineage, and full Tier 3 `references/*.md` reading before writing artifacts.
+- **`Mode: Lite` (`<= 3` files inside an established token system)**: Skip the 5 pre-styling creative artifacts and bulk Tier 3 sweeps; read only a targeted reference section if uncertain, apply the surgical edit consuming existing DTCG tokens, and run only the targeted verification script(s) (`audit_design_slop.py` with auto-loaded `.desforgerc.json`, `check_color_contrast.py`, or `validate_dtcg_tokens.py`).
+- **Inviolable Floors**: `Lite` mode NEVER relaxes token purity, WCAG 2.2 AA, WAI-ARIA APG keyboard/focus parity, anti-AI-slop, or zero-dark-pattern/LGPD floors; escalate immediately to `Full` if scope exceeds 3 files or introduces net-new visual direction or regulated flows.
+
 ## 2. Anti-AI-Slop & Creative Lineage Mandate
 - Never fall back to statistical LLM visual or verbal defaults: Inter-only typography, indigo/violet-on-slate neon gradients, gratuitous glassmorphism, uniform 3-column icon cards, generic bento walls, decorative pill badges, sparkle glyphs, or buzzword hype copy.
 - Obey the run's locked Creative Thesis, Category Ban List, and 4-link Concept-to-Token Lineage (`Brand Truth -> Reference Cue -> Principle -> Token/Code`). Flag conflicts instead of silently drifting.

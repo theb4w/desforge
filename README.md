@@ -2,7 +2,7 @@
 
 **A skill suite for crafting original, non-generic interfaces with consistency, craft judgment, and clear engineering handoff — grounding brand design and UI/UX in cultural study, cross-domain reference deconstruction, foundational principles, W3C DTCG tokens, accessible components, and verifiable specifications to defeat AI design slop.**
 
-`desforge` v1.2.0 ships **16 skills**, **8 end-to-end playbooks**, **54 deep references**, **6 zero-dependency Python scripts**, and **25 design and engineering disciplines** — unified behind a single default entry point: **`/desforge-mode`**.
+`desforge` v1.3.0 ships **16 skills**, **8 end-to-end playbooks**, **54 deep references**, **6 zero-dependency Python scripts**, and **25 design and engineering disciplines** — unified behind a single default entry point: **`/desforge-mode`** (with **Full Mode** for greenfield and structural work, plus **Fast / Lite Mode** via `/desforge-mode lite` for localized UI polish).
 
 ### Why `desforge` Exists: Defeating AI Design Slop
 
@@ -14,7 +14,24 @@ Inspired by the operational discipline of single-entry agent loops — one unifi
 
 ## Quick Start: Using `/desforge-mode`
 
-[`skills/desforge-mode/SKILL.md`](skills/desforge-mode/SKILL.md) (`/desforge-mode`) is the single-entry operating loop for every stage of product and design-system work. State what you are trying to accomplish, and `/desforge-mode` locks your workflow status, executes the matching playbook via [`skills/design-system-orchestrator/SKILL.md`](skills/design-system-orchestrator/SKILL.md), loads only the specialist references required for each phase, and enforces all deterministic Python verification gates before sign-off.
+[`skills/desforge-mode/SKILL.md`](skills/desforge-mode/SKILL.md) (`/desforge-mode`) is the single-entry operating loop for every stage of product and design-system work. State what you are trying to accomplish, and `/desforge-mode` selects the right execution tier (**Full Mode** or **Fast / Lite Mode**), locks your workflow status, executes the matching playbook via [`skills/design-system-orchestrator/SKILL.md`](skills/design-system-orchestrator/SKILL.md), loads only the specialist references required, and enforces deterministic Python verification gates before sign-off.
+
+### Fast / Lite Mode (`/desforge-mode lite`)
+
+Choose between **Full Mode** and **Fast / Lite Mode** based on scope and risk:
+
+| Dimension | Full Mode (`/desforge-mode`) | Fast / Lite Mode (`/desforge-mode lite`) |
+| :--- | :--- | :--- |
+| **When to Use** | Greenfield brands, new pages or layouts, redesigns, prototypes, audits, new themes, multi-state components, migrations, and regulated flows (LGPD/consent, checkout, billing, destructive actions). | Surgical `<= 3`-file polish inside an already established brand and design token system (spacing/focus/contrast fix, localized Baymard microcopy edit, ARIA keyboard bugfix, or targeted responsive fix). |
+| **Turn-1 Lock & Creative Direction** | Full 3-part Turn-1 Lock, live phase-gate checklist, and all 5 pre-styling creative direction artifacts before styling. | 2-line Turn-1 Micro-Lock (`Mode: Lite \| Target \| Gate`); skips the 5 pre-styling creative artifacts and bulk Tier 3 sweeps. |
+| **Preserved Floors & Verification** | Full Tier 3 reading and all applicable `python -B` scripts until exit code `0`. | Strictly preserves 100% existing token consumption, WCAG 2.2 AA, WAI-ARIA APG parity, zero AI slop, and zero dark patterns; runs only targeted script(s) (`audit_design_slop.py`, `check_color_contrast.py`, or `validate_dtcg_tokens.py`). |
+| **Escalation Rule** | Default highest-rigor path. | Auto-escalates immediately to Full Mode if scope exceeds `3` files, introduces net-new visual direction, touches consent/checkout/destructive flows, or fails `audit_design_slop.py` without a justified `.desforgerc.json` exception. |
+
+**Ready-to-run Fast / Lite Mode prompt:**
+
+```text
+/desforge-mode lite Fix keyboard focus visibility, arrow-key navigation, and vertical spacing on src/components/FilterToolbar.tsx and src/components/FilterToolbar.module.css using our existing DTCG semantic tokens, then verify contrast and slop compliance.
+```
 
 ### The 8-Status Workflow Table
 
@@ -35,10 +52,10 @@ When `/desforge-mode` fans out parallel research, token authoring, accessibility
 
 ### Invoking `/desforge-mode` Across Harnesses
 
-- **Antigravity:** Type `/desforge-mode <your goal>` directly in chat (Antigravity auto-discovers `skills/desforge-mode/SKILL.md` and loads `rules/AGENTS.md` automatically).
-- **Cursor:** Reference `@skills/desforge-mode/SKILL.md` or start your prompt with `/desforge-mode <your goal>`; workspace `AGENTS.md` routes multi-layer work through `/desforge-mode` and enforces `worker.md` on subagents.
-- **Claude Code:** Run `/desforge-mode <your goal>` (or `/desforge:desforge-mode <your goal>` when loaded via `--plugin-dir`).
-- **Codex:** Prompt `Use skills/desforge-mode/SKILL.md (/desforge-mode) to <your goal>`; Codex reads root `AGENTS.md` automatically and loads only the required specialist references on demand.
+- **Antigravity:** Type `/desforge-mode <your goal>` (or `/desforge-mode lite <surgical fix>`) directly in chat; Antigravity auto-discovers `skills/desforge-mode/SKILL.md` and loads `rules/AGENTS.md` automatically.
+- **Cursor:** Reference `@skills/desforge-mode/SKILL.md` or start your prompt with `/desforge-mode <your goal>` (or `/desforge-mode lite <surgical fix>`); workspace `AGENTS.md` routes multi-layer work through `/desforge-mode` and enforces `worker.md` on subagents.
+- **Claude Code:** Run `/desforge-mode <your goal>` or `/desforge-mode lite <surgical fix>` (or `/desforge:desforge-mode` when loaded via `--plugin-dir`).
+- **Codex:** Prompt `Use skills/desforge-mode/SKILL.md (/desforge-mode) to <your goal>` (or specify `Mode: Lite` for `<= 3`-file polish); Codex reads root `AGENTS.md` automatically and loads only the required specialist references on demand.
 
 ---
 
@@ -169,7 +186,7 @@ python -B scripts/validate-plugin.py
 
 | Skill | Layer(s) | Scope & Disciplines |
 | :--- | :--- | :--- |
-| [`desforge-mode`](skills/desforge-mode/SKILL.md) | Cross-Layer Operating Mode | Default single-entry `/desforge-mode` operating loop covering all 8 workflow statuses (`Discover`, `Create`, `Convert`, `Audit`, `Improve / Redesign`, `Prototype`, `Build`, `Migrate / Govern`), phase gating, verification enforcement, and delegated subagent discipline via [`worker.md`](skills/desforge-mode/worker.md). |
+| [`desforge-mode`](skills/desforge-mode/SKILL.md) | Cross-Layer Operating Mode | Default single-entry `/desforge-mode` operating loop covering Full Mode across all 8 workflow statuses (`Discover`, `Create`, `Convert`, `Audit`, `Improve / Redesign`, `Prototype`, `Build`, `Migrate / Govern`), Fast / Lite Mode (`/desforge-mode lite`) for surgical `<= 3`-file polish, phase gating, verification enforcement, and delegated subagent discipline via [`worker.md`](skills/desforge-mode/worker.md). |
 | [`design-system-orchestrator`](skills/design-system-orchestrator/SKILL.md) | Cross-Layer | Master router, 8 end-to-end playbooks, cross-layer artifact handoff, and verification gates. |
 | [`brand-strategy-positioning`](skills/brand-strategy-positioning/SKILL.md) | Layer 1 | Brand architecture, CXL Unique Value Proposition (UVP), and Jobs-to-be-Done (JTBD) positioning. |
 | [`behavioral-psychology-cro`](skills/behavioral-psychology-cro/SKILL.md) | Behavioral & CRO | Neuromarketing & pre-attentive visual cues, Self-Determination Theory (SDT), cognitive biases, Nudge vs. Sludge, cognitive load/decision fatigue, and friction engineering (TTV). |
@@ -212,11 +229,22 @@ Every script runs on **Python 3.9+** using only the Python standard library — 
 | Script Path | Capability | Example Invocation |
 | :--- | :--- | :--- |
 | [`scripts/validate-plugin.py`](scripts/validate-plugin.py) | Validates plugin manifests, schema compliance, frontmatter, `< 4,000` token budgets, `worker.md` presence, links, canonical coverage, and Python script syntax. | `python -B scripts/validate-plugin.py` |
-| [`skills/creative-direction-anti-slop/scripts/audit_design_slop.py`](skills/creative-direction-anti-slop/scripts/audit_design_slop.py) | Audits HTML, CSS, design tokens, and copy specifications for AI design slop clichés, palette/font homogeneity, layout tropes, and missing concept-to-token lineage with deterministic scoring. | `python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py --help` |
+| [`skills/creative-direction-anti-slop/scripts/audit_design_slop.py`](skills/creative-direction-anti-slop/scripts/audit_design_slop.py) | Audits HTML, CSS, design tokens, and copy specifications for AI design slop clichés, palette/font homogeneity, layout tropes, and missing concept-to-token lineage with deterministic scoring; auto-loads project-level `.desforgerc.json` calibration. | `python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py --help` |
 | [`skills/visual-foundations-semiotics/scripts/generate_type_scale.py`](skills/visual-foundations-semiotics/scripts/generate_type_scale.py) | Generates modular typographic scales (`px`, `rem`, line-height, and fluid CSS `clamp()`) from a base size and ratio. | `python -B skills/visual-foundations-semiotics/scripts/generate_type_scale.py --help` |
 | [`skills/visual-foundations-semiotics/scripts/check_color_contrast.py`](skills/visual-foundations-semiotics/scripts/check_color_contrast.py) | Evaluates foreground/background color pairs against WCAG 2.2 (AA/AAA) and APCA (`Lc`) thresholds. | `python -B skills/visual-foundations-semiotics/scripts/check_color_contrast.py --help` |
 | [`skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py`](skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py) | Validates W3C DTCG JSON files for valid `$type`/`$value` definitions, alias resolution, and cycle detection. | `python -B skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py --help` |
 | [`skills/web-performance-analytics-ab/scripts/ab_sample_size.py`](skills/web-performance-analytics-ab/scripts/ab_sample_size.py) | Computes required sample size per variant, statistical power, and estimated experiment runtime for A/B tests. | `python -B skills/web-performance-analytics-ab/scripts/ab_sample_size.py --help` |
+
+### Project-Level Calibration (`.desforgerc.json`)
+
+Real-world brands sometimes have intentional, researched visual or domain choices—such as a trademarked hue, an established sans-serif paired deliberately with an editorial display font, domain-specific vocabulary, or a denser analytical workspace—that should not trigger false positives in `audit_design_slop.py`.
+
+Copy [`skills/creative-direction-anti-slop/assets/desforgerc.template.json`](skills/creative-direction-anti-slop/assets/desforgerc.template.json) to `.desforgerc.json` at your project root. `audit_design_slop.py` automatically discovers `.desforgerc.json` and applies calibrated project rules without weakening anti-slop enforcement:
+
+- **Justified Exceptions (`allowFonts`, `allowColors`, `allowPhrases`, `ruleOverrides`)**: Declare explicit project-approved font families, hex/token colors, domain phrases, or per-rule overrides (`off`, `warn`, `error`) paired with a documented brand rationale.
+- **Calibrated Density Thresholds (`thresholds`)**: Tune per-file and bundle density thresholds (`roundedBentoPerFile`, `roundedBentoBundleDensity`, `backdropBlurPerFile`, `backdropBlurBundleDensity`, `accentClusterMinHits`) alongside `minScore`, `mode` (`full` or `lite`), and `ignorePaths` to match your product's verified UI profile.
+
+Any violation not backed by a justified `.desforgerc.json` entry still fails `audit_design_slop.py`—and inside `/desforge-mode lite`, triggers immediate auto-escalation to Full Mode.
 
 ---
 

@@ -13,7 +13,10 @@ cleanly on Windows and POSIX with `python -B audit_design_slop.py ...`.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
+import math
+import os
 import re
 import sys
 import tempfile
@@ -27,6 +30,10 @@ from typing import Any
 
 SUPPORTED_EXTENSIONS: frozenset[str] = frozenset(
     {".css", ".scss", ".html", ".tsx", ".jsx", ".ts", ".js", ".json", ".md"}
+)
+
+MARKUP_STYLE_EXTENSIONS: frozenset[str] = frozenset(
+    {".css", ".scss", ".html", ".tsx", ".jsx"}
 )
 
 SKIP_DIRS: frozenset[str] = frozenset(
@@ -45,7 +52,57 @@ SKIP_DIRS: frozenset[str] = frozenset(
     }
 )
 
+CONFIG_FILENAME = ".desforgerc.json"
+DEFAULT_MIN_SCORE = 80
+MIN_RATIONALE_CHARS = 12
+
 IGNORE_FILE_PRAGMA = "slop-audit:ignore-file"
+IGNORE_LINE_PRAGMA = "slop-audit:ignore-line"
+
+KNOWN_RULE_IDS: frozenset[str] = frozenset(
+    {
+        "CHROMATIC_CLICHE_PALETTE",
+        "CHROMATIC_GRADIENT_TEXT",
+        "CHROMATIC_HERO_GLOW_ORB",
+        "TYPO_REFLEXIVE_SINGLE_STACK",
+        "TYPO_CENTERED_WALL",
+        "SURFACE_BLUR_OVERUSE",
+        "LAYOUT_ROUNDED_BENTO_SLOP",
+        "LAYOUT_SAAS_CLONE_SEQUENCE",
+        "ORNAMENTAL_EMOJI",
+        "VERBAL_CLICHE",
+        "VERBAL_FAKE_TESTIMONIAL",
+        "INTERACTION_DECORATIVE_MOTION",
+        "INTERACTION_CONIC_BEAM_BORDER",
+        "INTERACTION_FLOATING_AI_CHAT",
+    }
+)
+
+ALLOWED_CONFIG_KEYS: frozenset[str] = frozenset(
+    {
+        "minScore",
+        "mode",
+        "ignorePaths",
+        "thresholds",
+        "allowFonts",
+        "allowColors",
+        "allowPhrases",
+        "ruleOverrides",
+    }
+)
+
+ALLOWED_THRESHOLD_KEYS: frozenset[str] = frozenset(
+    {
+        "roundedBentoPerFile",
+        "roundedBentoBundleDensity",
+        "backdropBlurPerFile",
+        "backdropBlurBundleDensity",
+        "accentClusterMinHits",
+    }
+)
+
+ALLOWED_MODES: frozenset[str] = frozenset({"full", "lite"})
+ALLOWED_OVERRIDE_ACTIONS: frozenset[str] = frozenset({"off", "warn", "error"})
 
 # Domain 1: Chromatic Slop
 CLICHE_ACCENT_HEXES: tuple[str, ...] = (
@@ -243,7 +300,7 @@ FLOATING_AI_CHAT_RE = re.compile(
 class SlopFinding:
     domain: str
     rule_id: str
-    severity: str  # "high" | "medium" | "low"
+    severity: str  # "high" | "medium" | "low" | "warning"
     penalty: int
     target: str
     message: str
@@ -268,6 +325,35 @@ class LineageReport:
 
 
 @dataclass
+class ThresholdConfig:
+    rounded_bento_per_file: int = 4
+    rounded_bento_bundle_density: float = 2.5
+    backdrop_blur_per_file: int = 3
+    backdrop_blur_bundle_density: float = 1.5
+    accent_cluster_min_hits: int = 2
+
+
+@dataclass
+class RuleOverride:
+    action: str  # "off" | "warn" | "error"
+    rationale: str = ""
+
+
+@dataclass
+class AuditConfig:
+    source_path: str | None = None
+    base_dir: Path | None = None
+    min_score: int | None = None
+    mode: str | None = None
+    ignore_paths: list[str] = field(default_factory=list)
+    thresholds: ThresholdConfig = field(default_factory=ThresholdConfig)
+    allow_fonts: dict[str, tuple[str, str]] = field(default_factory=dict)
+    allow_colors: dict[str, tuple[str, str]] = field(default_factory=dict)
+    allow_phrases: dict[str, tuple[str, str]] = field(default_factory=dict)
+    rule_overrides: dict[str, RuleOverride] = field(default_factory=dict)
+
+
+@dataclass
 class AuditReport:
     ok: bool
     score: int | None
@@ -276,7 +362,258 @@ class AuditReport:
     files_skipped: list[str]
     total_penalty: int
     findings: list[SlopFinding]
+    warnings: list[SlopFinding] = field(default_factory=list)
+    suppressed: list[dict[str, str]] = field(default_factory=list)
+    config_used: str | None = None
+    mode: str | None = None
+    ignored_lines: int = 0
     lineage: LineageReport | None = None
+
+
+# ---------------------------------------------------------------------------
+# Project Configuration (.desforgerc.json) Discovery & Strict Validation
+# ---------------------------------------------------------------------------
+
+
+class ConfigValidationError(ValueError):
+    """Raised when a .desforgerc.json file cannot be parsed or violates schema rules."""
+
+
+def _is_strict_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_strict_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _validate_rationale(value: Any, context: str) -> str:
+    if not isinstance(value, str):
+        raise ConfigValidationError(
+            f"{context}: 'rationale' is required and must be a string with at least "
+            f"{MIN_RATIONALE_CHARS} non-whitespace characters."
+        )
+    non_ws_len = len("".join(value.split()))
+    if non_ws_len < MIN_RATIONALE_CHARS:
+        raise ConfigValidationError(
+            f"{context}: 'rationale' must contain at least {MIN_RATIONALE_CHARS} "
+            f"non-whitespace characters (got {non_ws_len})."
+        )
+    return value.strip()
+
+
+def discover_config_file(raw_paths: list[str]) -> Path | None:
+    """Walk upward from the common parent directory of target paths (or cwd) to find .desforgerc.json."""
+    candidate_dirs: list[Path] = []
+    for raw in raw_paths:
+        p = Path(raw)
+        if not p.exists():
+            continue
+        resolved = p.resolve()
+        candidate_dirs.append(resolved.parent if resolved.is_file() else resolved)
+
+    if candidate_dirs:
+        try:
+            start_dir = Path(os.path.commonpath([str(d) for d in candidate_dirs])).resolve()
+        except ValueError:
+            start_dir = Path.cwd().resolve()
+    else:
+        start_dir = Path.cwd().resolve()
+
+    current = start_dir
+    while True:
+        candidate = current / CONFIG_FILENAME
+        if candidate.is_file():
+            return candidate.resolve()
+        parent = current.parent
+        if parent == current:
+            return None
+        current = parent
+
+
+def _parse_allow_list(
+    raw_list: Any,
+    section_name: str,
+    item_key: str,
+    collapse_spaces: bool = False,
+) -> dict[str, tuple[str, str]]:
+    if not isinstance(raw_list, list):
+        raise ConfigValidationError(f"'{section_name}' must be a JSON array of objects.")
+    allowed_entry_keys = frozenset({item_key, "rationale"})
+    parsed: dict[str, tuple[str, str]] = {}
+    for idx, entry in enumerate(raw_list):
+        ctx = f"{section_name}[{idx}]"
+        if not isinstance(entry, dict):
+            raise ConfigValidationError(f"{ctx}: entry must be a JSON object.")
+        unknown = sorted(set(entry.keys()) - allowed_entry_keys)
+        if unknown:
+            raise ConfigValidationError(
+                f"{ctx}: unknown key(s) {', '.join(unknown)}; allowed keys: {item_key}, rationale."
+            )
+        raw_val = entry.get(item_key)
+        if not isinstance(raw_val, str) or not raw_val.strip():
+            raise ConfigValidationError(f"{ctx}: '{item_key}' must be a non-empty string.")
+        rationale = _validate_rationale(entry.get("rationale"), ctx)
+        original = raw_val.strip()
+        normalized = (
+            " ".join(original.lower().split()) if collapse_spaces else original.lower()
+        )
+        parsed[normalized] = (original, rationale)
+    return parsed
+
+
+def load_config(config_path: Path) -> AuditConfig:
+    """Load and strictly validate a .desforgerc.json project configuration file."""
+    if not config_path.is_file():
+        raise ConfigValidationError(f"Config file not found: '{config_path.as_posix()}'.")
+
+    try:
+        raw_text = read_text_utf8(config_path)
+        data = json.loads(raw_text)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ConfigValidationError(
+            f"Failed to parse JSON in '{config_path.as_posix()}': {exc}"
+        ) from exc
+
+    if not isinstance(data, dict):
+        raise ConfigValidationError(
+            f"Config root in '{config_path.as_posix()}' must be a JSON object."
+        )
+
+    unknown_top = sorted(set(data.keys()) - ALLOWED_CONFIG_KEYS)
+    if unknown_top:
+        raise ConfigValidationError(
+            f"Unknown top-level key(s) in '{config_path.as_posix()}': {', '.join(unknown_top)}. "
+            f"Allowed keys: {', '.join(sorted(ALLOWED_CONFIG_KEYS))}."
+        )
+
+    min_score: int | None = None
+    if "minScore" in data:
+        raw_min = data["minScore"]
+        if not _is_strict_int(raw_min) or not (0 <= raw_min <= 100):
+            raise ConfigValidationError("'minScore' must be an integer between 0 and 100.")
+        min_score = raw_min
+
+    mode: str | None = None
+    if "mode" in data:
+        raw_mode = data["mode"]
+        if not isinstance(raw_mode, str) or raw_mode not in ALLOWED_MODES:
+            raise ConfigValidationError(
+                f"'mode' must be one of {sorted(ALLOWED_MODES)}, got {raw_mode!r}."
+            )
+        mode = raw_mode
+
+    ignore_paths: list[str] = []
+    if "ignorePaths" in data:
+        raw_ignore = data["ignorePaths"]
+        if not isinstance(raw_ignore, list) or not all(
+            isinstance(item, str) and bool(item.strip()) for item in raw_ignore
+        ):
+            raise ConfigValidationError("'ignorePaths' must be a list of non-empty glob strings.")
+        ignore_paths = [item.strip() for item in raw_ignore]
+
+    thresholds = ThresholdConfig()
+    if "thresholds" in data:
+        raw_t = data["thresholds"]
+        if not isinstance(raw_t, dict):
+            raise ConfigValidationError("'thresholds' must be a JSON object.")
+        unknown_t = sorted(set(raw_t.keys()) - ALLOWED_THRESHOLD_KEYS)
+        if unknown_t:
+            raise ConfigValidationError(
+                f"Unknown key(s) in 'thresholds': {', '.join(unknown_t)}. "
+                f"Allowed keys: {', '.join(sorted(ALLOWED_THRESHOLD_KEYS))}."
+            )
+        if "roundedBentoPerFile" in raw_t:
+            val = raw_t["roundedBentoPerFile"]
+            if not _is_strict_int(val) or val < 1:
+                raise ConfigValidationError("'thresholds.roundedBentoPerFile' must be an integer >= 1.")
+            thresholds.rounded_bento_per_file = val
+        if "roundedBentoBundleDensity" in raw_t:
+            val = raw_t["roundedBentoBundleDensity"]
+            if not _is_strict_number(val) or val <= 0:
+                raise ConfigValidationError(
+                    "'thresholds.roundedBentoBundleDensity' must be a positive number."
+                )
+            thresholds.rounded_bento_bundle_density = float(val)
+        if "backdropBlurPerFile" in raw_t:
+            val = raw_t["backdropBlurPerFile"]
+            if not _is_strict_int(val) or val < 1:
+                raise ConfigValidationError("'thresholds.backdropBlurPerFile' must be an integer >= 1.")
+            thresholds.backdrop_blur_per_file = val
+        if "backdropBlurBundleDensity" in raw_t:
+            val = raw_t["backdropBlurBundleDensity"]
+            if not _is_strict_number(val) or val <= 0:
+                raise ConfigValidationError(
+                    "'thresholds.backdropBlurBundleDensity' must be a positive number."
+                )
+            thresholds.backdrop_blur_bundle_density = float(val)
+        if "accentClusterMinHits" in raw_t:
+            val = raw_t["accentClusterMinHits"]
+            if not _is_strict_int(val) or val < 1:
+                raise ConfigValidationError("'thresholds.accentClusterMinHits' must be an integer >= 1.")
+            thresholds.accent_cluster_min_hits = val
+
+    allow_fonts: dict[str, tuple[str, str]] = {}
+    if "allowFonts" in data:
+        allow_fonts = _parse_allow_list(data["allowFonts"], "allowFonts", "font")
+
+    allow_colors: dict[str, tuple[str, str]] = {}
+    if "allowColors" in data:
+        allow_colors = _parse_allow_list(data["allowColors"], "allowColors", "value")
+
+    allow_phrases: dict[str, tuple[str, str]] = {}
+    if "allowPhrases" in data:
+        allow_phrases = _parse_allow_list(
+            data["allowPhrases"], "allowPhrases", "phrase", collapse_spaces=True
+        )
+
+    rule_overrides: dict[str, RuleOverride] = {}
+    if "ruleOverrides" in data:
+        raw_overrides = data["ruleOverrides"]
+        if not isinstance(raw_overrides, dict):
+            raise ConfigValidationError("'ruleOverrides' must be a JSON object mapping rule IDs.")
+        allowed_override_keys = frozenset({"action", "rationale"})
+        for rule_id, spec in raw_overrides.items():
+            if rule_id not in KNOWN_RULE_IDS:
+                raise ConfigValidationError(
+                    f"ruleOverrides: unknown rule ID '{rule_id}'. "
+                    f"Valid rule IDs: {', '.join(sorted(KNOWN_RULE_IDS))}."
+                )
+            ctx = f"ruleOverrides.{rule_id}"
+            if not isinstance(spec, dict):
+                raise ConfigValidationError(f"{ctx}: override must be a JSON object.")
+            unknown_ov = sorted(set(spec.keys()) - allowed_override_keys)
+            if unknown_ov:
+                raise ConfigValidationError(
+                    f"{ctx}: unknown key(s) {', '.join(unknown_ov)}; allowed keys: action, rationale."
+                )
+            action = spec.get("action")
+            if not isinstance(action, str) or action not in ALLOWED_OVERRIDE_ACTIONS:
+                raise ConfigValidationError(
+                    f"{ctx}: 'action' must be one of {sorted(ALLOWED_OVERRIDE_ACTIONS)}, got {action!r}."
+                )
+            if action in ("off", "warn"):
+                rationale = _validate_rationale(spec.get("rationale"), ctx)
+            else:
+                raw_rat = spec.get("rationale", "")
+                if not isinstance(raw_rat, str):
+                    raise ConfigValidationError(f"{ctx}: 'rationale' must be a string.")
+                rationale = raw_rat.strip()
+            rule_overrides[rule_id] = RuleOverride(action=action, rationale=rationale)
+
+    resolved_cfg = config_path.resolve()
+    return AuditConfig(
+        source_path=config_path.as_posix(),
+        base_dir=resolved_cfg.parent,
+        min_score=min_score,
+        mode=mode,
+        ignore_paths=ignore_paths,
+        thresholds=thresholds,
+        allow_fonts=allow_fonts,
+        allow_colors=allow_colors,
+        allow_phrases=allow_phrases,
+        rule_overrides=rule_overrides,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -287,6 +624,63 @@ class AuditReport:
 def read_text_utf8(path: Path) -> str:
     raw = path.read_text(encoding="utf-8-sig", errors="replace")
     return raw.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def _normalize_glob_pattern(pattern: str) -> str:
+    cleaned = pattern.strip().replace("\\", "/")
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    return cleaned
+
+
+def _matches_ignore_pattern(rel_posix_path: str, pattern: str) -> bool:
+    rel = rel_posix_path.replace("\\", "/")
+    while rel.startswith("./"):
+        rel = rel[2:]
+    pat = _normalize_glob_pattern(pattern)
+    if not pat:
+        return False
+    if fnmatch.fnmatchcase(rel, pat):
+        return True
+    if pat.startswith("**/") and fnmatch.fnmatchcase(rel, pat[3:]):
+        return True
+    if pat.endswith("/**"):
+        prefix = pat[:-3]
+        if rel == prefix or rel.startswith(prefix + "/"):
+            return True
+    return False
+
+
+def _is_ignored_by_config(
+    file_path: Path,
+    config: AuditConfig | None,
+    scan_root: Path | None = None,
+) -> bool:
+    if config is None or not config.ignore_paths:
+        return False
+
+    resolved = file_path.resolve()
+    candidate_rel_paths: list[str] = []
+    bases: list[Path] = []
+    if config.base_dir is not None:
+        bases.append(config.base_dir.resolve())
+    if scan_root is not None:
+        bases.append(scan_root.resolve())
+    bases.append(Path.cwd().resolve())
+
+    for base in bases:
+        try:
+            rel = resolved.relative_to(base).as_posix()
+        except ValueError:
+            continue
+        if rel not in candidate_rel_paths:
+            candidate_rel_paths.append(rel)
+
+    for rel in candidate_rel_paths:
+        for pattern in config.ignore_paths:
+            if _matches_ignore_pattern(rel, pattern):
+                return True
+    return False
 
 
 def _is_meta_slop_doc(path: Path, text: str, explicit_file: bool) -> bool:
@@ -305,13 +699,19 @@ def _is_meta_slop_doc(path: Path, text: str, explicit_file: bool) -> bool:
 
 
 def discover_audit_files(
-    raw_paths: list[str], strict_all: bool = False
+    raw_paths: list[str],
+    strict_all: bool = False,
+    config: AuditConfig | None = None,
 ) -> tuple[list[Path], list[str], list[str]]:
     """Return (files_to_audit, skipped_files, missing_inputs)."""
     collected: list[Path] = []
     skipped: list[str] = []
     missing: list[str] = []
     seen: set[Path] = set()
+
+    active_config_resolved: Path | None = None
+    if config is not None and config.source_path is not None:
+        active_config_resolved = Path(config.source_path).resolve()
 
     for raw in raw_paths:
         p = Path(raw)
@@ -324,6 +724,14 @@ def discover_audit_files(
                 continue
             seen.add(resolved)
             if p.suffix.lower() not in SUPPORTED_EXTENSIONS:
+                skipped.append(p.as_posix())
+                continue
+            if resolved == active_config_resolved or (
+                not strict_all and p.name == CONFIG_FILENAME
+            ):
+                skipped.append(p.as_posix())
+                continue
+            if _is_ignored_by_config(p, config=config, scan_root=None):
                 skipped.append(p.as_posix())
                 continue
             text = read_text_utf8(p)
@@ -343,6 +751,12 @@ def discover_audit_files(
                 if resolved in seen:
                     continue
                 seen.add(resolved)
+                if resolved == active_config_resolved or child.name == CONFIG_FILENAME:
+                    skipped.append(child.as_posix())
+                    continue
+                if _is_ignored_by_config(child, config=config, scan_root=p):
+                    skipped.append(child.as_posix())
+                    continue
                 text = read_text_utf8(child)
                 if not strict_all and _is_meta_slop_doc(child, text, explicit_file=False):
                     skipped.append(child.as_posix())
@@ -364,13 +778,55 @@ def _line_snippet(line: str, limit: int = 96) -> str:
     return compact[: limit - 3] + "..."
 
 
+def _match_allowed_color(
+    token: str, allowed_colors: dict[str, tuple[str, str]]
+) -> tuple[str, str, str] | None:
+    """Return (normalized_key, original_value, rationale) if token is exempted by allowColors."""
+    if not allowed_colors:
+        return None
+    low = token.strip().lower()
+    if low in allowed_colors:
+        orig, rationale = allowed_colors[low]
+        return low, orig, rationale
+    if not low.startswith("#"):
+        for key, (orig, rationale) in allowed_colors.items():
+            if not key.startswith("#") and low.endswith("-" + key):
+                return key, orig, rationale
+    return None
+
+
+def _prioritize_hotspot_evidence(
+    hits: list[str], counts_by_file: dict[str, int], limit: int = 5
+) -> list[str]:
+    if not hits or not counts_by_file:
+        return hits[:limit]
+    hotspot_file = max(counts_by_file.items(), key=lambda item: item[1])[0]
+    hotspot_hits = [h for h in hits if h.startswith(hotspot_file + ":")]
+    other_hits = [h for h in hits if not h.startswith(hotspot_file + ":")]
+    return (hotspot_hits + other_hits)[:limit]
+
+
 def audit_files(
     file_paths: list[Path],
-    min_score: int = 80,
+    min_score: int = DEFAULT_MIN_SCORE,
     skipped_files: list[str] | None = None,
+    config: AuditConfig | None = None,
+    strict_all: bool = False,
 ) -> AuditReport:
-    findings: list[SlopFinding] = []
+    thresholds = config.thresholds if config is not None else ThresholdConfig()
+    allowed_fonts = config.allow_fonts if config is not None else {}
+    allowed_colors = config.allow_colors if config is not None else {}
+    allowed_phrases = config.allow_phrases if config is not None else {}
+    rule_overrides = config.rule_overrides if config is not None else {}
+
+    raw_findings: list[SlopFinding] = []
     scanned_labels: list[str] = []
+    ignored_lines_count = 0
+
+    markup_style_files = max(
+        1,
+        sum(1 for p in file_paths if p.suffix.lower() in MARKUP_STYLE_EXTENSIONS),
+    )
 
     # Cross-file aggregators for structural and chromatic co-occurrence rules
     accent_hits: list[str] = []
@@ -384,7 +840,9 @@ def audit_files(
     centered_p_hits: list[str] = []
 
     backdrop_blur_hits: list[str] = []
+    backdrop_blur_by_file: dict[str, int] = {}
     rounded_bento_hits: list[str] = []
+    rounded_bento_by_file: dict[str, int] = {}
     saas_clone_signals: dict[str, str] = {}
 
     emoji_hits: list[str] = []
@@ -395,16 +853,31 @@ def audit_files(
     conic_border_hits: list[str] = []
     floating_ai_chat_hits: list[str] = []
 
+    # Documented exemption trackers for transparent audit reporting
+    exempt_fonts: dict[str, dict[str, Any]] = {}
+    exempt_colors: dict[str, dict[str, Any]] = {}
+    exempt_phrases: dict[str, dict[str, Any]] = {}
+
     for path in file_paths:
         label = path.as_posix()
         scanned_labels.append(label)
         text = read_text_utf8(path)
-        lines = text.split("\n")
-        lower_text = text.lower()
+        raw_lines = text.split("\n")
+
+        # Apply line-level ignore pragma while preserving exact 1-based line numbers
+        lines: list[str] = []
+        for raw_line in raw_lines:
+            if not strict_all and IGNORE_LINE_PRAGMA in raw_line:
+                ignored_lines_count += 1
+                lines.append("")
+            else:
+                lines.append(raw_line)
+        effective_text = "\n".join(lines)
+        lower_text = effective_text.lower()
 
         # Check file-level gradient text co-occurrence
-        has_bg_clip_text = bool(GRADIENT_CLIP_TEXT_RE.search(text))
-        has_linear_grad = bool(LINEAR_GRADIENT_RE.search(text))
+        has_bg_clip_text = bool(GRADIENT_CLIP_TEXT_RE.search(effective_text))
+        has_linear_grad = bool(LINEAR_GRADIENT_RE.search(effective_text))
         if has_bg_clip_text and has_linear_grad:
             for idx, line in enumerate(lines, start=1):
                 if GRADIENT_CLIP_TEXT_RE.search(line):
@@ -412,7 +885,7 @@ def audit_files(
                     break
 
         # Check file-level animated conic border
-        if CONIC_ANIMATED_BORDER_RE.search(text) and (
+        if CONIC_ANIMATED_BORDER_RE.search(effective_text) and (
             "@keyframes" in lower_text or "animation:" in lower_text or "animation :" in lower_text
         ):
             for idx, line in enumerate(lines, start=1):
@@ -421,11 +894,11 @@ def audit_files(
                     break
 
         # Check centered long <p> paragraphs (HTML/JSX/TSX)
-        for match in CENTERED_LONG_P_RE.finditer(text):
+        for match in CENTERED_LONG_P_RE.finditer(effective_text):
             inner_plain = re.sub(r"<[^>]+>", " ", match.group(1))
             inner_plain = " ".join(inner_plain.split())
             if len(inner_plain) > 160:
-                line_no = text.count("\n", 0, match.start()) + 1
+                line_no = effective_text.count("\n", 0, match.start()) + 1
                 centered_p_hits.append(
                     f"{label}:{line_no}: centered paragraph ({len(inner_plain)} chars)"
                 )
@@ -433,27 +906,67 @@ def audit_files(
         # Check SaaS clone structural markers
         for marker_name, marker_re in SAAS_CLONE_MARKERS:
             if marker_name not in saas_clone_signals:
-                m = marker_re.search(text)
+                m = marker_re.search(effective_text)
                 if m:
-                    line_no = text.count("\n", 0, m.start()) + 1
+                    line_no = effective_text.count("\n", 0, m.start()) + 1
                     saas_clone_signals[marker_name] = f"{label}:{line_no}: {m.group(0)}"
 
         # Line-by-line scans
         for idx, line in enumerate(lines, start=1):
+            if not line:
+                continue
             lower_line = line.lower()
 
             # 1A. Chromatic cliché hexes and Tailwind classes
             for hx in CLICHE_ACCENT_HEXES:
                 if hx in lower_line:
-                    accent_hits.append(f"{label}:{idx}: {hx}")
+                    color_ex = _match_allowed_color(hx, allowed_colors)
+                    if color_ex is not None:
+                        c_key, c_orig, c_rat = color_ex
+                        rec = exempt_colors.setdefault(
+                            c_key,
+                            {"value": c_orig, "rationale": c_rat, "count": 0, "first": f"{label}:{idx}"},
+                        )
+                        rec["count"] += 1
+                    else:
+                        accent_hits.append(f"{label}:{idx}: {hx}")
             for m in CLICHE_ACCENT_CLASS_RE.finditer(line):
-                accent_hits.append(f"{label}:{idx}: {m.group(0)}")
+                cls_val = m.group(0)
+                color_ex = _match_allowed_color(cls_val, allowed_colors)
+                if color_ex is not None:
+                    c_key, c_orig, c_rat = color_ex
+                    rec = exempt_colors.setdefault(
+                        c_key,
+                        {"value": c_orig, "rationale": c_rat, "count": 0, "first": f"{label}:{idx}"},
+                    )
+                    rec["count"] += 1
+                else:
+                    accent_hits.append(f"{label}:{idx}: {cls_val}")
 
             for hx in CLICHE_DARK_SLATE_HEXES:
                 if hx in lower_line:
-                    dark_slate_hits.append(f"{label}:{idx}: {hx}")
+                    color_ex = _match_allowed_color(hx, allowed_colors)
+                    if color_ex is not None:
+                        c_key, c_orig, c_rat = color_ex
+                        rec = exempt_colors.setdefault(
+                            c_key,
+                            {"value": c_orig, "rationale": c_rat, "count": 0, "first": f"{label}:{idx}"},
+                        )
+                        rec["count"] += 1
+                    else:
+                        dark_slate_hits.append(f"{label}:{idx}: {hx}")
             for m in CLICHE_DARK_SLATE_CLASS_RE.finditer(line):
-                dark_slate_hits.append(f"{label}:{idx}: {m.group(0)}")
+                cls_val = m.group(0)
+                color_ex = _match_allowed_color(cls_val, allowed_colors)
+                if color_ex is not None:
+                    c_key, c_orig, c_rat = color_ex
+                    rec = exempt_colors.setdefault(
+                        c_key,
+                        {"value": c_orig, "rationale": c_rat, "count": 0, "first": f"{label}:{idx}"},
+                    )
+                    rec["count"] += 1
+                else:
+                    dark_slate_hits.append(f"{label}:{idx}: {cls_val}")
 
             # 1B. Hero glow orb
             if RADIAL_GLOW_CSS_RE.search(line) or TAILWIND_GLOW_ORB_RE.search(line):
@@ -465,19 +978,29 @@ def audit_files(
                 stack_without_sans_serif = re.sub(r"\bsans-serif\b", "", raw_stack)
                 for default_font in REFLEXIVE_DEFAULT_FONTS:
                     if re.search(rf"\b{re.escape(default_font)}\b", raw_stack):
-                        reflexive_fonts_seen.add(default_font)
-                        reflexive_font_locs.append(f"{label}:{idx}: {default_font}")
+                        if default_font in allowed_fonts:
+                            f_orig, f_rat = allowed_fonts[default_font]
+                            rec = exempt_fonts.setdefault(
+                                default_font,
+                                {"font": f_orig, "rationale": f_rat, "count": 0, "first": f"{label}:{idx}"},
+                            )
+                            rec["count"] += 1
+                        else:
+                            reflexive_fonts_seen.add(default_font)
+                            reflexive_font_locs.append(f"{label}:{idx}: {default_font}")
                 for contrast_cue in CONTRASTING_FONT_CUES:
                     if re.search(rf"\b{re.escape(contrast_cue)}\b", stack_without_sans_serif):
                         contrasting_fonts_seen.add(contrast_cue)
 
-            # 3C. Backdrop blur frequency
+            # 3C. Backdrop blur frequency (per-file + bundle)
             for _ in BACKDROP_BLUR_RE.finditer(line):
                 backdrop_blur_hits.append(f"{label}:{idx}: {_line_snippet(line)}")
+                backdrop_blur_by_file[label] = backdrop_blur_by_file.get(label, 0) + 1
 
-            # 3D. Uniform rounded-2xl / rounded-3xl bento density
+            # 3D. Uniform rounded-2xl / rounded-3xl bento density (per-file + bundle)
             for _ in ROUNDED_BENTO_RE.finditer(line):
                 rounded_bento_hits.append(f"{label}:{idx}: {_line_snippet(line)}")
+                rounded_bento_by_file[label] = rounded_bento_by_file.get(label, 0) + 1
 
             # 4A. Ornamental emojis
             for emoji_char, emoji_label in ORNAMENTAL_EMOJIS:
@@ -486,10 +1009,26 @@ def audit_files(
 
             # 5A. Verbal clichés
             for phrase_label, phrase_re in VERBAL_CLICHE_PATTERNS:
-                if phrase_re.search(line):
-                    verbal_hits_by_phrase.setdefault(phrase_label, []).append(
-                        f"{label}:{idx}: {_line_snippet(line)}"
-                    )
+                pm = phrase_re.search(line)
+                if pm:
+                    label_low = phrase_label.lower()
+                    matched_low = " ".join(pm.group(0).strip().lower().split())
+                    phrase_ex_key: str | None = None
+                    if label_low in allowed_phrases:
+                        phrase_ex_key = label_low
+                    elif matched_low in allowed_phrases:
+                        phrase_ex_key = matched_low
+                    if phrase_ex_key is not None:
+                        p_orig, p_rat = allowed_phrases[phrase_ex_key]
+                        rec = exempt_phrases.setdefault(
+                            phrase_ex_key,
+                            {"phrase": p_orig, "rationale": p_rat, "count": 0, "first": f"{label}:{idx}"},
+                        )
+                        rec["count"] += 1
+                    else:
+                        verbal_hits_by_phrase.setdefault(phrase_label, []).append(
+                            f"{label}:{idx}: {_line_snippet(line)}"
+                        )
 
             # 5C. Fake testimonials
             if FAKE_TESTIMONIAL_RE.search(line):
@@ -511,7 +1050,7 @@ def audit_files(
 
     # Domain 1: Chromatic
     if accent_hits and dark_slate_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="chromatic",
                 rule_id="CHROMATIC_CLICHE_PALETTE",
@@ -525,8 +1064,8 @@ def audit_files(
                 evidence=(accent_hits[:3] + dark_slate_hits[:3]),
             )
         )
-    elif len(accent_hits) >= 2:
-        findings.append(
+    elif len(accent_hits) >= thresholds.accent_cluster_min_hits:
+        raw_findings.append(
             SlopFinding(
                 domain="chromatic",
                 rule_id="CHROMATIC_CLICHE_PALETTE",
@@ -534,15 +1073,15 @@ def audit_files(
                 penalty=8,
                 target="bundle",
                 message=(
-                    f"Cluster of default Tailwind Indigo/Violet/Pink cliché accents ({len(accent_hits)} hit(s)) "
-                    "without documented chromatic differentiation."
+                    f"Cluster of default Tailwind Indigo/Violet/Pink cliché accents ({len(accent_hits)} hit(s), "
+                    f"threshold >= {thresholds.accent_cluster_min_hits}) without documented chromatic differentiation."
                 ),
                 evidence=accent_hits[:5],
             )
         )
 
     if gradient_text_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="chromatic",
                 rule_id="CHROMATIC_GRADIENT_TEXT",
@@ -555,7 +1094,7 @@ def audit_files(
         )
 
     if glow_orb_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="chromatic",
                 rule_id="CHROMATIC_HERO_GLOW_ORB",
@@ -570,7 +1109,7 @@ def audit_files(
     # Domain 2: Typographic
     if reflexive_fonts_seen and not contrasting_fonts_seen:
         font_list = ", ".join(sorted(reflexive_fonts_seen))
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="typographic",
                 rule_id="TYPO_REFLEXIVE_SINGLE_STACK",
@@ -587,7 +1126,7 @@ def audit_files(
 
     if centered_p_hits:
         penalty = min(12, 6 * len(centered_p_hits))
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="typographic",
                 rule_id="TYPO_CENTERED_WALL",
@@ -599,9 +1138,14 @@ def audit_files(
             )
         )
 
-    # Domain 3: Surface & Layout
-    if len(backdrop_blur_hits) >= 3:
-        findings.append(
+    # Domain 3: Surface & Layout (calibrated per-file + bundle-density thresholds)
+    max_blur_per_file = max(backdrop_blur_by_file.values(), default=0)
+    blur_bundle_density = len(backdrop_blur_hits) / markup_style_files
+    if max_blur_per_file >= thresholds.backdrop_blur_per_file or (
+        len(backdrop_blur_hits) >= 3
+        and blur_bundle_density >= thresholds.backdrop_blur_bundle_density
+    ):
+        raw_findings.append(
             SlopFinding(
                 domain="layout",
                 rule_id="SURFACE_BLUR_OVERUSE",
@@ -609,14 +1153,22 @@ def audit_files(
                 penalty=10,
                 target="bundle",
                 message=(
-                    f"High-frequency glassmorphism blur detected ({len(backdrop_blur_hits)} occurrences >= 3)."
+                    f"High-frequency glassmorphism blur detected ({len(backdrop_blur_hits)} hit(s) across "
+                    f"{markup_style_files} markup/style file(s); peak {max_blur_per_file}/file vs limit "
+                    f"{thresholds.backdrop_blur_per_file}, density {blur_bundle_density:.2f}/file vs limit "
+                    f"{thresholds.backdrop_blur_bundle_density:.2f})."
                 ),
-                evidence=backdrop_blur_hits[:5],
+                evidence=_prioritize_hotspot_evidence(backdrop_blur_hits, backdrop_blur_by_file, limit=5),
             )
         )
 
-    if len(rounded_bento_hits) >= 4:
-        findings.append(
+    max_bento_per_file = max(rounded_bento_by_file.values(), default=0)
+    bento_bundle_density = len(rounded_bento_hits) / markup_style_files
+    if max_bento_per_file >= thresholds.rounded_bento_per_file or (
+        len(rounded_bento_hits) >= 4
+        and bento_bundle_density >= thresholds.rounded_bento_bundle_density
+    ):
+        raw_findings.append(
             SlopFinding(
                 domain="layout",
                 rule_id="LAYOUT_ROUNDED_BENTO_SLOP",
@@ -625,16 +1177,19 @@ def audit_files(
                 target="bundle",
                 message=(
                     f"Repetitive uniform rounded-2xl/3xl (16px-24px) bento density detected "
-                    f"({len(rounded_bento_hits)} occurrences >= 4)."
+                    f"({len(rounded_bento_hits)} hit(s) across {markup_style_files} markup/style file(s); "
+                    f"peak {max_bento_per_file}/file vs limit {thresholds.rounded_bento_per_file}, "
+                    f"density {bento_bundle_density:.2f}/file vs limit "
+                    f"{thresholds.rounded_bento_bundle_density:.2f})."
                 ),
-                evidence=rounded_bento_hits[:5],
+                evidence=_prioritize_hotspot_evidence(rounded_bento_hits, rounded_bento_by_file, limit=5),
             )
         )
 
     if len(saas_clone_signals) >= 3 or (
         len(saas_clone_signals) >= 2 and len(rounded_bento_hits) >= 3 and bool(gradient_text_hits)
     ):
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="layout",
                 rule_id="LAYOUT_SAAS_CLONE_SEQUENCE",
@@ -651,7 +1206,7 @@ def audit_files(
     # Domain 4: Ornamental Emojis
     if emoji_hits:
         penalty = min(16, 4 * len(emoji_hits))
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="ornamental",
                 rule_id="ORNAMENTAL_EMOJI",
@@ -669,7 +1224,7 @@ def audit_files(
         penalty = min(24, 4 * unique_count)
         sample_evidence = [locs[0] for locs in list(verbal_hits_by_phrase.values())[:6]]
         matched_phrases = ", ".join(sorted(verbal_hits_by_phrase.keys()))
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="verbal",
                 rule_id="VERBAL_CLICHE",
@@ -685,7 +1240,7 @@ def audit_files(
         )
 
     if fake_testimonial_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="verbal",
                 rule_id="VERBAL_FAKE_TESTIMONIAL",
@@ -699,7 +1254,7 @@ def audit_files(
 
     # Domain 6: Interaction & UX Slop
     if decorative_motion_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="interaction",
                 rule_id="INTERACTION_DECORATIVE_MOTION",
@@ -715,7 +1270,7 @@ def audit_files(
         )
 
     if conic_border_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="interaction",
                 rule_id="INTERACTION_CONIC_BEAM_BORDER",
@@ -728,7 +1283,7 @@ def audit_files(
         )
 
     if floating_ai_chat_hits:
-        findings.append(
+        raw_findings.append(
             SlopFinding(
                 domain="interaction",
                 rule_id="INTERACTION_FLOATING_AI_CHAT",
@@ -740,6 +1295,75 @@ def audit_files(
             )
         )
 
+    # --- Apply ruleOverrides & Transparently Record Suppressed Exceptions ---
+    findings: list[SlopFinding] = []
+    warnings: list[SlopFinding] = []
+    suppressed: list[dict[str, str]] = []
+
+    for key in sorted(exempt_fonts.keys()):
+        rec = exempt_fonts[key]
+        suppressed.append(
+            {
+                "rule_id": "TYPO_REFLEXIVE_SINGLE_STACK",
+                "reason": rec["rationale"],
+                "detail": (
+                    f"Allowed font '{rec['font']}' exempted via allowFonts "
+                    f"({rec['count']} occurrence(s), first at {rec['first']})."
+                ),
+            }
+        )
+
+    for key in sorted(exempt_colors.keys()):
+        rec = exempt_colors[key]
+        suppressed.append(
+            {
+                "rule_id": "CHROMATIC_CLICHE_PALETTE",
+                "reason": rec["rationale"],
+                "detail": (
+                    f"Allowed color '{rec['value']}' exempted via allowColors "
+                    f"({rec['count']} occurrence(s), first at {rec['first']})."
+                ),
+            }
+        )
+
+    for key in sorted(exempt_phrases.keys()):
+        rec = exempt_phrases[key]
+        suppressed.append(
+            {
+                "rule_id": "VERBAL_CLICHE",
+                "reason": rec["rationale"],
+                "detail": (
+                    f"Allowed phrase '{rec['phrase']}' exempted via allowPhrases "
+                    f"({rec['count']} occurrence(s), first at {rec['first']})."
+                ),
+            }
+        )
+
+    for finding in raw_findings:
+        override = rule_overrides.get(finding.rule_id)
+        if override is None or override.action == "error":
+            findings.append(finding)
+        elif override.action == "warn":
+            warnings.append(
+                SlopFinding(
+                    domain=finding.domain,
+                    rule_id=finding.rule_id,
+                    severity="warning",
+                    penalty=0,
+                    target=finding.target,
+                    message=f"{finding.message} [override=warn: {override.rationale}]",
+                    evidence=list(finding.evidence),
+                )
+            )
+        elif override.action == "off":
+            suppressed.append(
+                {
+                    "rule_id": finding.rule_id,
+                    "reason": override.rationale,
+                    "detail": finding.message,
+                }
+            )
+
     total_penalty = sum(f.penalty for f in findings)
     score = max(0, 100 - total_penalty)
     return AuditReport(
@@ -750,6 +1374,11 @@ def audit_files(
         files_skipped=list(skipped_files or []),
         total_penalty=total_penalty,
         findings=findings,
+        warnings=warnings,
+        suppressed=suppressed,
+        config_used=config.source_path if config is not None else None,
+        mode=config.mode if config is not None else None,
+        ignored_lines=ignored_lines_count,
     )
 
 
@@ -1345,6 +1974,225 @@ def run_self_test(script_dir: Path, as_json: bool = False) -> int:
                 }
             )
 
+        # Case F: Large multi-file codebase density calibration avoids false positives
+        large_dir = tmp_path / "large_codebase"
+        large_dir.mkdir()
+        (large_dir / "tokens.css").write_text(SYNTHETIC_ORIGINAL_CSS, encoding="utf-8")
+        (large_dir / "layout.css").write_text(
+            ".shell { display: grid; grid-template-columns: 16rem 1fr; gap: 1.5rem; }\n",
+            encoding="utf-8",
+        )
+        for idx in range(1, 5):
+            (large_dir / f"Dialog0{idx}.tsx").write_text(
+                f'export function Dialog0{idx}() {{\n'
+                f'  return <dialog className="rounded-2xl p-6">Inspection record {idx}</dialog>;\n'
+                f'}}\n',
+                encoding="utf-8",
+            )
+        for idx in range(5, 8):
+            (large_dir / f"Toolbar0{idx}.tsx").write_text(
+                f'export function Toolbar0{idx}() {{\n'
+                f'  return <header className="sticky top-0 backdrop-blur-md">Span toolbar {idx}</header>;\n'
+                f'}}\n',
+                encoding="utf-8",
+            )
+        (large_dir / "BridgeSummary08.tsx").write_text(SYNTHETIC_ORIGINAL_TSX, encoding="utf-8")
+        large_files, _, _ = discover_audit_files([str(large_dir)])
+        large_report = audit_files(large_files, min_score=80)
+        large_exit = 0 if large_report.ok else 1
+        case_f_ok = (
+            large_report.score == 100
+            and large_exit == 0
+            and len(large_report.findings) == 0
+            and len(large_report.files_scanned) == 10
+        )
+        all_passed = all_passed and case_f_ok
+        results.append(
+            {
+                "case": "F_large_codebase_density_no_false_positive",
+                "passed": case_f_ok,
+                "score": large_report.score,
+                "exit_code": large_exit,
+                "files_scanned": len(large_report.files_scanned),
+                "findings_count": len(large_report.findings),
+            }
+        )
+
+        # Case G: .desforgerc.json auto-discovery, ignorePaths, justified exceptions, warn/off overrides, ignore-line
+        cfg_dir = tmp_path / "configured_project"
+        cfg_dir.mkdir()
+        (cfg_dir / "legacy").mkdir()
+        cfg_payload = {
+            "minScore": 85,
+            "mode": "full",
+            "ignorePaths": ["legacy/**"],
+            "thresholds": {
+                "roundedBentoPerFile": 4,
+                "roundedBentoBundleDensity": 2.5,
+                "backdropBlurPerFile": 3,
+                "backdropBlurBundleDensity": 1.5,
+                "accentClusterMinHits": 2,
+            },
+            "allowFonts": [
+                {
+                    "font": "Inter",
+                    "rationale": "Clinical telemetry UI retains Inter tabular numerals for legacy EHR parity.",
+                }
+            ],
+            "allowColors": [
+                {
+                    "value": "#4f46e5",
+                    "rationale": "Registered trademark cobalt-indigo mark preserved from 2018 print manual.",
+                }
+            ],
+            "allowPhrases": [
+                {
+                    "phrase": "seamless",
+                    "rationale": "ASTM A106 Grade B seamless carbon steel pipe is a literal metallurgical term.",
+                }
+            ],
+            "ruleOverrides": {
+                "LAYOUT_ROUNDED_BENTO_SLOP": {
+                    "action": "warn",
+                    "rationale": "Gallery container cards are transitioning to concentric radii in Q3 release.",
+                },
+                "INTERACTION_DECORATIVE_MOTION": {
+                    "action": "off",
+                    "rationale": "Live hardware heartbeat badge approved with prefers-reduced-motion fallback.",
+                },
+            },
+        }
+        (cfg_dir / CONFIG_FILENAME).write_text(json.dumps(cfg_payload, indent=2), encoding="utf-8")
+        (cfg_dir / "Gallery.css").write_text(
+            '.brand-ui { font-family: "Inter", sans-serif; color: #4f46e5; border-color: #4f46e5; }\n',
+            encoding="utf-8",
+        )
+        (cfg_dir / "Gallery.tsx").write_text(
+            "export function PipeGallery() {\n"
+            "  return (\n"
+            '    <section className="pipe-gallery">\n'
+            "      <h1>ASTM A106 Grade B seamless carbon steel piping ledger</h1>\n"
+            '      <div className="rounded-2xl p-4">Lot 01</div>\n'
+            '      <div className="rounded-2xl p-4">Lot 02</div>\n'
+            '      <div className="rounded-2xl p-4">Lot 03</div>\n'
+            '      <div className="rounded-2xl p-4">Lot 04</div>\n'
+            '      <div className="rounded-2xl p-4">Lot 05</div>\n'
+            '      <span className="animate-pulse">Gateway heartbeat</span>\n'
+            '      <span className="animate-bounce">Arrow</span> {/* slop-audit:ignore-line */}\n'
+            "    </section>\n"
+            "  );\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        (cfg_dir / "legacy" / "old.tsx").write_text(SYNTHETIC_SLOP_TSX, encoding="utf-8")
+
+        discovered_cfg = discover_config_file([str(cfg_dir)])
+        loaded_cfg = load_config(discovered_cfg) if discovered_cfg is not None else None
+        cfg_files, cfg_skipped, _ = discover_audit_files([str(cfg_dir)], config=loaded_cfg)
+        cfg_min_score = (
+            loaded_cfg.min_score
+            if loaded_cfg is not None and loaded_cfg.min_score is not None
+            else DEFAULT_MIN_SCORE
+        )
+        cfg_report = audit_files(
+            cfg_files, min_score=cfg_min_score, skipped_files=cfg_skipped, config=loaded_cfg
+        )
+        cfg_exit = 0 if cfg_report.ok else 1
+
+        # Verify that without config the same directory fails
+        nocfg_files, nocfg_skipped, _ = discover_audit_files([str(cfg_dir)], config=None)
+        nocfg_report = audit_files(nocfg_files, min_score=80, skipped_files=nocfg_skipped, config=None)
+
+        legacy_skipped = any(s.endswith("legacy/old.tsx") for s in cfg_report.files_skipped) and not any(
+            s.endswith("legacy/old.tsx") for s in cfg_report.files_scanned
+        )
+        case_g_ok = (
+            discovered_cfg == (cfg_dir / CONFIG_FILENAME).resolve()
+            and cfg_exit == 0
+            and cfg_report.score == 100
+            and cfg_report.min_score == 85
+            and len(cfg_report.findings) == 0
+            and len(cfg_report.warnings) == 1
+            and cfg_report.warnings[0].rule_id == "LAYOUT_ROUNDED_BENTO_SLOP"
+            and cfg_report.warnings[0].severity == "warning"
+            and cfg_report.warnings[0].penalty == 0
+            and len(cfg_report.suppressed) >= 4
+            and cfg_report.ignored_lines == 1
+            and legacy_skipped
+            and (not nocfg_report.ok)
+        )
+        all_passed = all_passed and case_g_ok
+        results.append(
+            {
+                "case": "G_desforgerc_justified_exceptions_work",
+                "passed": case_g_ok,
+                "score": cfg_report.score,
+                "exit_code": cfg_exit,
+                "warnings_count": len(cfg_report.warnings),
+                "suppressed_count": len(cfg_report.suppressed),
+                "legacy_skipped": legacy_skipped,
+                "unconfigured_score": nocfg_report.score,
+            }
+        )
+
+        # Case H: Invalid .desforgerc.json configs (missing/short rationale, unknown key, unknown rule) rejected
+        bad_dir = tmp_path / "bad_configs"
+        bad_dir.mkdir()
+        invalid_payloads: list[tuple[str, str]] = [
+            (
+                "short_rationale.json",
+                json.dumps({"allowFonts": [{"font": "Inter", "rationale": "too short"}]}),
+            ),
+            (
+                "blank_override_rationale.json",
+                json.dumps(
+                    {
+                        "ruleOverrides": {
+                            "SURFACE_BLUR_OVERUSE": {"action": "off", "rationale": "            "}
+                        }
+                    }
+                ),
+            ),
+            (
+                "unknown_key.json",
+                json.dumps({"minScore": 80, "unknownOption": True}),
+            ),
+            (
+                "unknown_rule.json",
+                json.dumps(
+                    {
+                        "ruleOverrides": {
+                            "NONEXISTENT_RULE": {
+                                "action": "warn",
+                                "rationale": "Sufficiently long rationale for unknown rule test.",
+                            }
+                        }
+                    }
+                ),
+            ),
+            ("malformed_json.json", "{ invalid json "),
+        ]
+        rejected_count = 0
+        for fname, raw_body in invalid_payloads:
+            bad_path = bad_dir / fname
+            bad_path.write_text(raw_body, encoding="utf-8")
+            try:
+                load_config(bad_path)
+            except ConfigValidationError:
+                rejected_count += 1
+
+        case_h_exit = 1 if rejected_count == len(invalid_payloads) else 0
+        case_h_ok = rejected_count == len(invalid_payloads) and case_h_exit == 1
+        all_passed = all_passed and case_h_ok
+        results.append(
+            {
+                "case": "H_desforgerc_missing_rationale_rejected",
+                "passed": case_h_ok,
+                "exit_code": case_h_exit,
+                "invalid_configs_rejected": f"{rejected_count}/{len(invalid_payloads)}",
+            }
+        )
+
     if as_json:
         print(json.dumps({"ok": all_passed, "self_test": results}, indent=2))
     else:
@@ -1389,16 +2237,28 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=None,
         help="Markdown file or directory of creative-direction docs to check against the 5 lineage pillars.",
     )
+    cfg_group = parser.add_mutually_exclusive_group()
+    cfg_group.add_argument(
+        "--config",
+        dest="config_path",
+        default=None,
+        help="Explicit path to a .desforgerc.json project calibration file.",
+    )
+    cfg_group.add_argument(
+        "--no-config",
+        action="store_true",
+        help="Disable automatic upward discovery of .desforgerc.json.",
+    )
     parser.add_argument(
         "--min-score",
         type=int,
-        default=80,
-        help="Minimum passing Originality & Anti-Slop Score from 0 to 100 (default: 80).",
+        default=None,
+        help="Minimum passing Originality & Anti-Slop Score from 0 to 100 (overrides .desforgerc.json minScore; default: 80).",
     )
     parser.add_argument(
         "--strict-all",
         action="store_true",
-        help="Audit all matching files, including reference docs or files containing ignore pragmas.",
+        help="Audit all matching files and lines, bypassing reference auto-skips and ignore pragmas.",
     )
     parser.add_argument(
         "--json",
@@ -1409,7 +2269,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--self-test",
         action="store_true",
-        help="Run built-in deterministic verification tests proving slop rejection, craft pass, and lineage gating.",
+        help="Run built-in deterministic verification tests proving slop rejection, craft pass, density calibration, config validation, and lineage gating.",
     )
     return parser
 
@@ -1419,6 +2279,12 @@ def print_text_report(report: AuditReport) -> None:
     print(f"[{overall}] desforge Originality & Anti-Slop Audit")
     print("-" * 74)
 
+    if report.config_used:
+        mode_suffix = f" (mode={report.mode})" if report.mode else ""
+        print(f"Config            : {report.config_used}{mode_suffix}")
+    else:
+        print("Config            : None (built-in defaults)")
+
     if report.score is not None:
         print(
             f"Originality Score : {report.score} / 100 "
@@ -1426,7 +2292,7 @@ def print_text_report(report: AuditReport) -> None:
         )
         print(
             f"Files Audited     : {len(report.files_scanned)} "
-            f"(skipped: {len(report.files_skipped)})"
+            f"(skipped: {len(report.files_skipped)}, ignored lines: {report.ignored_lines})"
         )
         if report.findings:
             print("\nSLOP FINDINGS:")
@@ -1438,6 +2304,19 @@ def print_text_report(report: AuditReport) -> None:
                     print(f"      -> {ev}")
         else:
             print("\nSLOP FINDINGS: None detected.")
+
+        if report.warnings:
+            print(f"\nWARNINGS (advisory, 0 penalty, {len(report.warnings)} item(s)):")
+            for w in report.warnings:
+                print(f"  - [WARNING | -00] {w.rule_id} ({w.domain}): {w.message}")
+                for ev in w.evidence[:4]:
+                    print(f"      -> {ev}")
+
+        if report.suppressed:
+            print(f"\nSUPPRESSED VIA CONFIG ({len(report.suppressed)} documented exception(s)):")
+            for item in report.suppressed:
+                print(f"  - [SUPPRESSED] {item['rule_id']}: {item['detail']}")
+                print(f"      rationale: {item['reason']}")
 
     if report.lineage is not None:
         lin = report.lineage
@@ -1451,6 +2330,14 @@ def print_text_report(report: AuditReport) -> None:
     print("-" * 74)
 
 
+def _emit_error(err_msg: str, as_json: bool) -> int:
+    if as_json:
+        print(json.dumps({"ok": False, "error": err_msg}, indent=2))
+    else:
+        print(f"[FAIL] {err_msg}", file=sys.stderr)
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_arg_parser()
     args = parser.parse_args(argv)
@@ -1462,47 +2349,66 @@ def main(argv: list[str] | None = None) -> int:
     if not args.paths and not args.lineage_path:
         parser.error("Provide at least one target path, --check-lineage <path>, or --self-test.")
 
-    if not (0 <= args.min_score <= 100):
+    if args.min_score is not None and not (0 <= args.min_score <= 100):
         parser.error("--min-score must be between 0 and 100.")
+
+    # Load and strictly validate .desforgerc.json if explicit or auto-discovered
+    config: AuditConfig | None = None
+    try:
+        if args.config_path is not None:
+            config = load_config(Path(args.config_path))
+        elif not args.no_config:
+            discovered = discover_config_file(args.paths)
+            if discovered is not None:
+                config = load_config(discovered)
+    except ConfigValidationError as exc:
+        return _emit_error(f"Config validation failed: {exc}", args.as_json)
+
+    if args.min_score is not None:
+        effective_min_score = args.min_score
+    elif config is not None and config.min_score is not None:
+        effective_min_score = config.min_score
+    else:
+        effective_min_score = DEFAULT_MIN_SCORE
 
     report: AuditReport
     if args.paths:
-        files, skipped, missing = discover_audit_files(args.paths, strict_all=args.strict_all)
+        files, skipped, missing = discover_audit_files(
+            args.paths, strict_all=args.strict_all, config=config
+        )
         if missing:
-            err_msg = f"Target path(s) not found: {', '.join(missing)}"
-            if args.as_json:
-                print(json.dumps({"ok": False, "error": err_msg}, indent=2))
-            else:
-                print(f"[FAIL] {err_msg}", file=sys.stderr)
-            return 1
+            return _emit_error(f"Target path(s) not found: {', '.join(missing)}", args.as_json)
         if not files:
-            err_msg = "No supported auditable files found in the provided path(s)."
-            if args.as_json:
-                print(json.dumps({"ok": False, "error": err_msg}, indent=2))
-            else:
-                print(f"[FAIL] {err_msg}", file=sys.stderr)
-            return 1
-        report = audit_files(files, min_score=args.min_score, skipped_files=skipped)
+            return _emit_error(
+                "No supported auditable files found in the provided path(s).", args.as_json
+            )
+        report = audit_files(
+            files,
+            min_score=effective_min_score,
+            skipped_files=skipped,
+            config=config,
+            strict_all=args.strict_all,
+        )
     else:
         report = AuditReport(
             ok=True,
             score=None,
-            min_score=args.min_score,
+            min_score=effective_min_score,
             files_scanned=[],
             files_skipped=[],
             total_penalty=0,
             findings=[],
+            warnings=[],
+            suppressed=[],
+            config_used=config.source_path if config is not None else None,
+            mode=config.mode if config is not None else None,
+            ignored_lines=0,
         )
 
     if args.lineage_path:
         lineage_target = Path(args.lineage_path)
         if not lineage_target.exists():
-            err_msg = f"Lineage path not found: {args.lineage_path}"
-            if args.as_json:
-                print(json.dumps({"ok": False, "error": err_msg}, indent=2))
-            else:
-                print(f"[FAIL] {err_msg}", file=sys.stderr)
-            return 1
+            return _emit_error(f"Lineage path not found: {args.lineage_path}", args.as_json)
         report.lineage = check_lineage(lineage_target)
         report.ok = report.ok and report.lineage.ok
 
@@ -1511,10 +2417,15 @@ def main(argv: list[str] | None = None) -> int:
             "ok": report.ok,
             "score": report.score,
             "min_score": report.min_score,
+            "config_used": report.config_used,
+            "mode": report.mode,
+            "ignored_lines": report.ignored_lines,
             "total_penalty": report.total_penalty,
             "files_scanned": report.files_scanned,
             "files_skipped": report.files_skipped,
             "findings": [asdict(f) for f in report.findings],
+            "warnings": [asdict(w) for w in report.warnings],
+            "suppressed": list(report.suppressed),
             "lineage": (
                 {
                     "path": report.lineage.path,

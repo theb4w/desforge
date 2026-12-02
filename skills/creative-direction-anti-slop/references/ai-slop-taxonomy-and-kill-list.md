@@ -217,11 +217,11 @@ Layout Slop clones one overworked marketing wireframe regardless of the product'
 
 #### 3C. Gratuitous `backdrop-filter: blur` Glassmorphism Over Noisy/Dark Surfaces
 - **Exact Mechanism**: Applying `backdrop-filter: blur(12px–24px)` and `rgba(255, 255, 255, 0.05)` borders to static content cards, pricing tiles, and hero panels that never scroll over dynamic media — muddying contrast and creating expensive GPU compositor repaints.
-- **Objective Detection Heuristic**: `audit_design_slop.py` rule `SURFACE_BLUR_OVERUSE` flags `>= 3` occurrences of `backdrop-filter: blur` or Tailwind `backdrop-blur` across audited stylesheets/components (`-10` penalty). Reserve translucent blur strictly for transient floating chrome (sticky toolbars or modal scrims) verified for `>= 4.5:1` worst-case contrast.
+- **Objective Detection Heuristic**: `audit_design_slop.py` rule `SURFACE_BLUR_OVERUSE` fires when either a single file reaches `>= 3` hits (`backdropBlurPerFile`) or the audited bundle has `>= 3` total hits with bundle density `>= 1.5` hits per markup/style file (`backdropBlurBundleDensity`, `-10` penalty). Reserve translucent blur strictly for transient floating chrome (sticky toolbars or modal scrims) verified for `>= 4.5:1` worst-case contrast.
 
 #### 3D. Uniform `16px`/`24px` (`rounded-2xl`/`rounded-3xl`) Border-Radius Everywhere
 - **Exact Mechanism**: Slapping `border-radius: 16px` or `24px` uniformly on outer wrappers, inner nested cards, buttons, badges, and inputs without respecting brand geometry or mathematical concentric nesting (`R_inner = max(0, R_outer - padding)`).
-- **Objective Detection Heuristic**: `audit_design_slop.py` rule `LAYOUT_ROUNDED_BENTO_SLOP` flags `>= 4` uniform occurrences of `rounded-2xl`, `rounded-3xl`, or `border-radius: 16px|20px|24px` without a documented geometric radius hierarchy (`-8` penalty).
+- **Objective Detection Heuristic**: `audit_design_slop.py` rule `LAYOUT_ROUNDED_BENTO_SLOP` fires when either a single file reaches `>= 4` uniform `rounded-2xl`/`rounded-3xl`/`16px|20px|24px` hits (`roundedBentoPerFile`) or the audited bundle has `>= 4` total hits with bundle density `>= 2.5` hits per markup/style file (`roundedBentoBundleDensity`, `-8` penalty).
 
 ### 4.2 Concrete Comparison & Remediation Protocol (Domain 3)
 
@@ -519,8 +519,8 @@ All deliverables passing through `desforge` MUST execute `python -B skills/creat
 | **1. Chromatic** | `CHROMATIC_HERO_GLOW_ORB` | Radial purple/cyan glow orbs or `blur-3xl` rounded neon blobs | `-8` | Remove radial bloom; create hierarchy via typography, grid, and tonal surfaces. |
 | **2. Typographic** | `TYPO_REFLEXIVE_SINGLE_STACK` | `Inter`/`Space Grotesk`/`Plus Jakarta Sans`/`Poppins`/`Roboto` without pairing | `-10` | Introduce deliberate display/serif/mono pairing tied to Creative Thesis. |
 | **2. Typographic** | `TYPO_CENTERED_WALL` | Centered `<p>` body paragraphs exceeding 160 characters | `-6` | Left-align prose (`<= 65ch`) for clean saccadic reading rhythm. |
-| **3. Layout** | `SURFACE_BLUR_OVERUSE` | `>= 3` occurrences of `backdrop-filter: blur` / `backdrop-blur` | `-10` | Replace static glassmorphism with opaque tonal layering and `1px` rules. |
-| **3. Layout** | `LAYOUT_ROUNDED_BENTO_SLOP` | `>= 4` uniform `rounded-2xl`/`rounded-3xl`/`16px–24px` bento cards | `-8` | Establish concentric brand-derived radius scale (`R_inner = max(0, R_outer - p)`). |
+| **3. Layout** | `SURFACE_BLUR_OVERUSE` | `>= 3` `backdrop-blur` hits in one file or bundle density `>= 1.5`/file (`>= 3` total) | `-10` | Replace static glassmorphism with opaque tonal layering and `1px` rules. |
+| **3. Layout** | `LAYOUT_ROUNDED_BENTO_SLOP` | `>= 4` uniform `rounded-2xl`/`3xl`/`16px–24px` hits in one file or density `>= 2.5`/file (`>= 4` total) | `-8` | Establish concentric brand-derived radius scale (`R_inner = max(0, R_outer - p)`). |
 | **3. Layout** | `LAYOUT_SAAS_CLONE_SEQUENCE` | Co-occurring pill eyebrow + gradient hero + `"Most Popular"` + 3-col cards | `-10` | Rebuild section cadence from buyer JTBD and asymmetric editorial hierarchy. |
 | **4. Ornamental** | `ORNAMENTAL_EMOJI` | Raw `✨`, `🚀`, `⚡`, `🔥`, `💡`, `🎯` in UI code or headings | `-16` | Replace with unified-stroke SVGs, typographic indices, or product proof. |
 | **5. Verbal** | `VERBAL_CLICHE` | Banned LLM buzzwords (`Supercharge`, `Elevate`, `Revolutionize`, `Seamless`, `Delve`, `Tapestry`, `Holistic`) | `-24` | Rewrite using concrete Mechanism -> Metric -> Outcome engineering prose. |
@@ -544,3 +544,61 @@ When auditing an existing UI or landing page that scores `< 80/100`:
 4. **Guard Against Over-Correction Failure Modes**:
    - *Anti-Slop Brutalism Trap*: Stripping all warmth, spacing, and hierarchy into raw unstyled Times New Roman HTML merely to look "non-AI" violates craft rigor and user trust.
    - *Legibility Sacrifice Trap*: Choosing ultra-thin decorative serifs or eccentric low-contrast color combinations sacrifices WCAG 2.2 AA compliance. Originality MUST coexist with effortless comprehension and `>= 4.5:1` readability.
+
+---
+
+## 10. Calibrating Large-Codebase Heuristics & `.desforgerc.json` Justified Exceptions
+
+Static slop heuristics that trigger cleanly on a single landing-page prototype can produce false positives when run across a 40-file production application. `audit_design_slop.py` eliminates multi-file noise without weakening slop enforcement through two mechanisms: **per-file plus bundle-density calibration** and **rationale-gated `.desforgerc.json` project configuration**.
+
+### 10.1 Per-File Concentration vs. Bundle-Density Thresholds
+
+In a multi-file UI repository, using one `rounded-2xl` dialog container across four separate modal components or one `backdrop-blur-md` utility across three separate sticky toolbars is legitimate structural usage, not bento glassmorphism slop. Raw bundle-wide hit sums conflate dispersed utility usage with concentrated template slop.
+
+To separate true slop hotspots from normal component libraries, `audit_design_slop.py` counts audited markup and style files as `markup_style_files = max(1, count of .css, .scss, .html, .tsx, and .jsx files audited)` and evaluates both **peak per-file concentration** and **normalized bundle density**:
+
+| Rule ID | Per-File Trigger (`OR`) | Bundle-Density Trigger | Default Thresholds |
+| :--- | :--- | :--- | :--- |
+| `LAYOUT_ROUNDED_BENTO_SLOP` | `max(hits_per_file) >= roundedBentoPerFile` | `total_hits >= 4` AND `total_hits / markup_style_files >= roundedBentoBundleDensity` | `roundedBentoPerFile = 4`, `roundedBentoBundleDensity = 2.5` |
+| `SURFACE_BLUR_OVERUSE` | `max(hits_per_file) >= backdropBlurPerFile` | `total_hits >= 3` AND `total_hits / markup_style_files >= backdropBlurBundleDensity` | `backdropBlurPerFile = 3`, `backdropBlurBundleDensity = 1.5` |
+| `CHROMATIC_CLICHE_PALETTE` (accent cluster) | `accent_hits >= accentClusterMinHits` (when dark slate is absent) | Co-occurrence with dark slate remains immediate high-severity trigger (`-18`) | `accentClusterMinHits = 2` |
+
+- **Small prototype (2 files, 5 `rounded-2xl` hits)**: Peak is `4` (`>= 4`) and bundle density is `2.50` (`>= 2.5`) -> **FAILS immediately**.
+- **Large component library (10 files, 4 separate files with 1 `rounded-2xl` each and 3 separate files with 1 `backdrop-blur-md` each)**: Peak is `1` (`< 4` and `< 3`), rounded density is `0.40` (`< 2.5`), blur density is `0.30` (`< 1.5`) -> **PASSES at 100/100 with zero false positives**.
+- **Concentrated hotspot inside a large repo (20 files, 1 page stacking 5 `rounded-2xl` cards)**: Peak is `5` (`>= 4`) -> **FAILS immediately** and surfaces the hotspot file's lines first in evidence.
+
+### 10.2 `.desforgerc.json` Discovery, CLI Precedence & Strict Schema
+
+Start from `assets/desforgerc.template.json` and place `.desforgerc.json` at the repository root or package boundary:
+
+- **Auto-Discovery**: When neither `--config` nor `--no-config` is supplied, `audit_design_slop.py` computes the common parent directory of target paths (or the current working directory when no file paths are passed) and walks upward to the filesystem root looking for `.desforgerc.json`.
+- **Explicit Override / Bypass**: Pass `--config <path>` to target a specific configuration file, or `--no-config` to ignore any `.desforgerc.json` in ancestor directories.
+- **CLI Precedence**: An explicit `--min-score <N>` flag always overrides `minScore` from `.desforgerc.json`; omitting `--min-score` falls back to `minScore` (or `80` when unset).
+- **Strict Validation (Zero Silent Typos)**: Only the eight canonical top-level keys are accepted (`minScore`, `mode`, `ignorePaths`, `thresholds`, `allowFonts`, `allowColors`, `allowPhrases`, `ruleOverrides`). Unknown keys, unknown `ruleOverrides` IDs, non-positive thresholds, or malformed JSON immediately terminate with a clear config error and exit code `1`.
+- **Path Exclusions (`ignorePaths`)**: Glob patterns match normalized POSIX relative paths using `fnmatch` (for example `"src/legacy/**"`, `"**/*.test.tsx"`, `"stories/**"`). Excluded files appear transparently in `files_skipped` rather than disappearing silently.
+
+### 10.3 Mandatory Brand & Domain Rationale Enforcement
+
+Unconditional linter disables invite gradual aesthetic decay: hurried contributors silence warnings to clear CI without fixing mode-collapse. `desforge` treats every exception as a formal extension of **Law 4 (Concept-to-Token Decision Lineage)**:
+
+- Every entry in `allowFonts`, `allowColors`, `allowPhrases`, and every `ruleOverrides` entry with `"action": "off"` or `"action": "warn"` MUST include a `"rationale"` string containing at least **12 non-whitespace characters**.
+- Missing, whitespace-only, or terse rationales (`"ok"`, `"too short"`, `"ignore"`) fail config validation with exit code `1`.
+- Valid rationales name concrete domain facts, legal/trademark obligations, or time-bounded migration plans (for example, exempting `"seamless"` because ASTM A106 Grade B seamless steel pipe is a literal metallurgical specification, or exempting `#4f46e5` because a partner co-branding contract requires that exact trademark border).
+
+### 10.4 `ruleOverrides`: `error` vs. `warn` vs. `off` & Audit Transparency
+
+| Override Action | Score Penalty | Gate Impact | Report Placement (`text` and `--json`) | Intended Governance Use |
+| :--- | :---: | :--- | :--- | :--- |
+| `"error"` (default) | Full rule penalty | Can fail CI gate (`score < minScore`) | `findings` | Standard release enforcement for active rules. |
+| `"warn"` | `0` (`severity="warning"`) | Never fails CI gate | `warnings` (includes documented rationale) | Phased migrations where engineering tracks debt visibly without blocking unrelated merges. |
+| `"off"` | `0` | Never fails CI gate | `suppressed` (`{rule_id, reason, detail}`) | Deliberate permanent architectural exceptions backed by a verified brand/domain thesis. |
+
+Every exempted match triggered via `allowFonts`, `allowColors`, `allowPhrases`, or `"action": "off"` is recorded in `suppressed` alongside `config_used`, `mode`, `warnings`, and `ignored_lines`. Reviewers auditing `--json` output or CI logs always see the exact count and justification for every rule currently bypassed.
+
+### 10.5 Surgical Line-Level & File-Level Pragmas
+
+Use `.desforgerc.json` for repository-wide brand, domain, or migration rules. Reserve inline pragmas for isolated, single-line edge cases:
+
+- **Line-level pragma (`slop-audit:ignore-line`)**: Appending `/* slop-audit:ignore-line */` (CSS/JS/TSX) or `<!-- slop-audit:ignore-line -->` (HTML/Markdown) skips pattern evaluation on that single line while preserving exact line numbers for all surrounding lines and incrementing `ignored_lines` in the audit report.
+- **File-level pragma (`slop-audit:ignore-file`)**: Placing `slop-audit:ignore-file` within the first 1,024 bytes of a reference specimen or test fixture skips the entire file and records it in `files_skipped`.
+- **Strict compliance sweeps (`--strict-all`)**: Passing `--strict-all` bypasses all `slop-audit:ignore-line`, `slop-audit:ignore-file`, and meta-documentation skips so teams can periodically inspect raw unexempted findings.

@@ -86,6 +86,7 @@ Run `scripts/audit_design_slop.py` across deliverables, resolve every flagged fi
 | **Brand Immersion Dossier** | `assets/brand-immersion-dossier.md` | 4-layer Archeology, Williams RDE map, 6-axis Saturation Matrix (`CCI`), Uncontested Whitespace, `70/30` Creative Tension, Domain Artifacts, `MUST_OCCUPY`/`MUST_NOT` bounds. |
 | **Reference Deconstruction Board** | `assets/reference-deconstruction-board.md` | `6–10` provenanced references (`>= 50%` non-software), quantitative 6-axis extractions, `5/5` Plagiarism Firewall scorecard, and Reference-to-Constraint Synthesis Matrix. |
 | **Creative Direction Territories** | `assets/creative-direction-territories.md` | `3` orthogonal territories (`>= 4` differing axes), comparative critique, locked winner rationale, and complete 4-link Concept-to-Token Lineage Table. |
+| **Project Calibration Config** | `assets/desforgerc.template.json` | Version-controlled `.desforgerc.json` starter defining `minScore`, `mode`, `ignorePaths` globs, per-file/bundle-density `thresholds`, and rationale-gated `allowFonts`, `allowColors`, `allowPhrases`, and `ruleOverrides`. |
 
 ---
 
@@ -97,9 +98,15 @@ Run `scripts/audit_design_slop.py` across deliverables, resolve every flagged fi
 # Inspect CLI flags and supported target types
 python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py --help
 
-# Audit generated copy, CSS, tokens, UI components, and lineage documents
+# Audit generated copy, CSS, tokens, UI components (auto-discovers .desforgerc.json upward)
 python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py <target-path>
+
+# Audit with an explicit project config or bypass auto-discovery
+python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py --config .desforgerc.json <target-path>
+python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py --no-config <target-path>
 ```
+
+**Project Calibration (`.desforgerc.json`)**: When neither `--config` nor `--no-config` is passed, the auditor walks upward from the common parent directory of target paths looking for `.desforgerc.json`. Copy `assets/desforgerc.template.json` to calibrate multi-file density thresholds (`LAYOUT_ROUNDED_BENTO_SLOP` and `SURFACE_BLUR_OVERUSE` evaluate both per-file concentration and bundle density across markup/style files) or record justified project exceptions. Every entry in `allowFonts`, `allowColors`, `allowPhrases`, and `ruleOverrides` (`off` or `warn`) MUST provide a non-empty `rationale` of at least `12` non-whitespace characters; unknown keys, unknown rule IDs, or short rationales fail validation with exit code `1`. Every active warning and suppressed exemption is surfaced transparently in text and `--json` reports.
 
 **Release Gate**: Zero unresolved high-severity slop violations (banned hype vocabulary, dark-violet glow monoculture, default SaaS hero/bento patterns, missing lineage links, or failed cross-domain quotas).
 
