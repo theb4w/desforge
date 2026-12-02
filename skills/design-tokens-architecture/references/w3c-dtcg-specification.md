@@ -26,7 +26,7 @@ A **Design Token** is any JSON object that contains the reserved `$value` proper
 | `$value` | **Yes** | Type-dependent or Alias string | The resolved value of the token (literal primitive, composite object/array, or `{group.token}` alias reference). |
 | `$type` | **Effective** | Official DTCG type string | Declares the schema of `$value`. Must be set explicitly on the token OR inherited from an ancestor Token Group. |
 | `$description` | No (Recommended) | `string` | Plain-text human-readable intent, usage constraint, or accessibility contract (for example, contrast ratio floor). |
-| `$extensions` | No | `object` | Vendor-specific metadata keyed strictly by **reverse-domain notation** (for example, `com.dstack.modes`, `com.dstack.color`, `com.figma.scopes`). |
+| `$extensions` | No | `object` | Vendor-specific metadata keyed strictly by **reverse-domain notation** (for example, `com.desforge.modes`, `com.desforge.color`, `com.figma.scopes`). |
 | `$deprecated` | No | `boolean \| string` | Marks a token as scheduled for removal. Prefer a string explaining the replacement path and target removal version (for example, `"Use {surface.subtle} instead. Removed in v3.0.0."`). |
 
 ### Minimal & Complete Token Example
@@ -40,7 +40,7 @@ A **Design Token** is any JSON object that contains the reserved `$value` proper
       "$value": "{color.neutral.0}",
       "$description": "Primary page background surface.",
       "$extensions": {
-        "com.dstack.modes": {
+        "com.desforge.modes": {
           "dark": "{color.neutral.950}"
         }
       }
@@ -75,7 +75,7 @@ Per the W3C DTCG specification, group names and token names MUST NEVER contain a
 | `.` | Reserved path separator for traversing nested token groups in alias references. |
 
 ### 4.3 Canonical Key Grammar
-Beyond the four DTCG forbidden characters, `dstack` enforces strict lowercase kebab-case on every group and token key:
+Beyond the four DTCG forbidden characters, `desforge` enforces strict lowercase kebab-case on every group and token key:
 
 ```regex
 ^[a-z0-9]+(-[a-z0-9]+)*$
@@ -93,7 +93,7 @@ The W3C DTCG Format Module defines **13 official token types**: **7 Primitive Ty
 ### 5.1 Primitive Types (7)
 
 #### 1. `color`
-Represents a 24-bit RGB or 32-bit RGBA hex color string (`#rrggbb` or `#rrggbbaa`) in classic DTCG 1.0 drafts, or a structured color space object in the DTCG Color Module (`colorSpace`, `components`, `alpha`, `hex`). In `dstack`, canonical Tier 1 tokens store `#rrggbb` / `#rrggbbaa` in `$value` for maximum Style Dictionary v4 / Figma / Swift / Compose interoperability and attach exact OKLCH coordinates under `$extensions["com.dstack.color"].oklch`.
+Represents a 24-bit RGB or 32-bit RGBA hex color string (`#rrggbb` or `#rrggbbaa`) in classic DTCG 1.0 drafts, or a structured color space object in the DTCG Color Module (`colorSpace`, `components`, `alpha`, `hex`). In `desforge`, canonical Tier 1 tokens store `#rrggbb` / `#rrggbbaa` in `$value` for maximum Style Dictionary v4 / Figma / Swift / Compose interoperability and attach exact OKLCH coordinates under `$extensions["com.desforge.color"].oklch`.
 
 ```json
 {
@@ -101,7 +101,7 @@ Represents a 24-bit RGB or 32-bit RGBA hex color string (`#rrggbb` or `#rrggbbaa
     "$type": "color",
     "$value": "#4f46e5",
     "$extensions": {
-      "com.dstack.color": { "oklch": "oklch(51.1% 0.262 276.97)" }
+      "com.desforge.color": { "oklch": "oklch(51.1% 0.262 276.97)" }
     }
   }
 }
@@ -296,7 +296,7 @@ A token alias is a JSON string wrapped in curly braces containing the dot-delimi
 
 - **Full-Value Alias**: The entire `$value` string is `{path.to.token}` (for example, `"$value": "{color.neutral.900}"`).
 - **Sub-Property Alias**: Inside a composite token (`typography`, `shadow`, `border`, `transition`, `gradient`), individual sub-fields may reference primitive or semantic tokens (for example, `"fontSize": "{font.size.md}"`).
-- **Mode Extension Alias**: Inside `$extensions["com.dstack.modes"]`, theme overrides such as `"dark": "{color.neutral.950}"` MUST also resolve against the merged token graph.
+- **Mode Extension Alias**: Inside `$extensions["com.desforge.modes"]`, theme overrides such as `"dark": "{color.neutral.950}"` MUST also resolve against the merged token graph.
 
 ### 6.2 Multi-File Merging & Deterministic Resolution
 1. **Load & Merge**: All `.tokens.json` files in a build set are parsed into a single unified namespace tree. Duplicate leaf token paths across files MUST fail validation (unless an explicit theme override layer is intentionally configured in the build tool).
@@ -315,5 +315,5 @@ A token alias is a JSON string wrapped in curly braces containing the dot-delimi
 | **Dots or `$` inside token keys (`"space.1.5"`)** | Alias parser splits on `.` and looks up `space -> 1 -> 5`, producing false `BROKEN_ALIAS` errors. | Use hyphenated keys (`space-1-5` or `1-5`) and keep `.` strictly for path traversal. |
 | **Mixed group + leaf (`$value` alongside child keys)** | Parsers either drop child tokens or crash during tree traversal. | Separate into sibling keys (`default` alongside `hover`, `active`). |
 | **String interpolation inside aliases (`"1px solid {color.border}"`)** | Violates W3C DTCG alias grammar (aliases cannot be concatenated into CSS shorthands) and breaks non-CSS platforms (iOS/Android). | Use the official `border` composite type with discrete `color`, `width`, and `style` fields. |
-| **Unnamespaced `$extensions` keys (`"modes": {...}`)** | Collides with future vendor plugins or DTCG spec additions. | Always use reverse-domain keys such as `"com.dstack.modes"` or `"com.figma.scopes"`. |
+| **Unnamespaced `$extensions` keys (`"modes": {...}`)** | Collides with future vendor plugins or DTCG spec additions. | Always use reverse-domain keys such as `"com.desforge.modes"` or `"com.figma.scopes"`. |
 | **Unvalidated Circular Aliases** | Triggers infinite recursion or stack overflow in Style Dictionary / Figma sync scripts. | Gate every PR with `python -B skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py`. |

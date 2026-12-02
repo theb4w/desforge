@@ -2,7 +2,7 @@
 
 Deceptive design patterns (commonly termed **dark patterns** or **sludge**) deliberately subvert user autonomy, exploit cognitive biases, and distort decision environments to extract money, personal data, or attention that informed users would not freely give.
 
-This reference synthesizes the foundational academic and regulatory taxonomies from **Harry Brignull** (*Deceptive Patterns*), **Colin Gray et al.** (Purdue University, CHI), **Arunesh Mathur et al.** (Princeton University, CSCW), the **OECD Committee on Consumer Policy**, the **U.S. Federal Trade Commission (FTC)**, the **European Data Protection Board (EDPB)**, and Brazil's **ANPD** (`Lei nº 13.709/2018`) and **SENACON** (Consumer Defense Code). Every single one of the **14 canonical deceptive patterns** below is a **zero-tolerance release blocker** in `dstack`.
+This reference synthesizes the foundational academic and regulatory taxonomies from **Harry Brignull** (*Deceptive Patterns*), **Colin Gray et al.** (Purdue University, CHI), **Arunesh Mathur et al.** (Princeton University, CSCW), the **OECD Committee on Consumer Policy**, the **U.S. Federal Trade Commission (FTC)**, the **European Data Protection Board (EDPB)**, and Brazil's **ANPD** (`Lei nº 13.709/2018`) and **SENACON** (Consumer Defense Code). Every single one of the **14 canonical deceptive patterns** below is a **zero-tolerance release blocker** in `desforge`.
 
 ---
 

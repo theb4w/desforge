@@ -1,6 +1,6 @@
 # Core Web Vitals & UI Performance Engineering (`web.dev` / CrUX p75)
 
-This reference defines the normative performance thresholds, sub-part diagnostics, rendering pipeline optimizations, font-loading rules, and CI/RUM enforcement gates for `dstack` interfaces. Performance is a functional UX requirement: slow visual rendering degrades perceived credibility, delayed input feedback breaks direct manipulation, and unexpected layout shifts cause mis-clicks and form errors.
+This reference defines the normative performance thresholds, sub-part diagnostics, rendering pipeline optimizations, font-loading rules, and CI/RUM enforcement gates for `desforge` interfaces. Performance is a functional UX requirement: slow visual rendering degrades perceived credibility, delayed input feedback breaks direct manipulation, and unexpected layout shifts cause mis-clicks and form errors.
 
 All field targets are evaluated at the **75th percentile (p75)** of Real User Monitoring (RUM) page loads and Chrome User Experience Report (CrUX) distributions across both mobile and desktop form factors. Passing only on a fast developer workstation in Lighthouse lab mode does not satisfy the release gate.
 

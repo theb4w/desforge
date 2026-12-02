@@ -1,6 +1,6 @@
 # States, Variants & Ergonomic TypeScript API Design
 
-This reference defines the complete **10-State Interaction Matrix**, semantic variant and size/density architecture, component composition models (Compound Components, Polymorphic `as` vs. `asChild`/`Slot`, and Headless UI Primitives), and ergonomic TypeScript Props API engineering standards for `dstack` **Layer 6: UI Components & Engineering**.
+This reference defines the complete **10-State Interaction Matrix**, semantic variant and size/density architecture, component composition models (Compound Components, Polymorphic `as` vs. `asChild`/`Slot`, and Headless UI Primitives), and ergonomic TypeScript Props API engineering standards for `desforge` **Layer 6: UI Components & Engineering**.
 
 ---
 

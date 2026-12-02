@@ -38,7 +38,7 @@ Design systems fracture when Figma and Git drift apart. A production Design-to-C
 Key v4 architectural features:
 - **Native DTCG Parsing**: Eliminates custom pre-processors that previously converted `$value` -> `value`.
 - **Reference Preservation (`outputReferences: true`)**: Emits `var(--ds-action-primary-bg)` instead of flattening to `#4f46e5`, keeping runtime theme switching intact.
-- **Custom Formats & Filters**: Extract mode overrides from `$extensions["com.dstack.modes"]` into dedicated `[data-theme="dark"]` blocks and generate Tailwind v4 `@theme` mappings without duplicating source files.
+- **Custom Formats & Filters**: Extract mode overrides from `$extensions["com.desforge.modes"]` into dedicated `[data-theme="dark"]` blocks and generate Tailwind v4 `@theme` mappings without duplicating source files.
 - **Async ESM API**: Uses standard `.mjs` configuration and `await sd.buildAllPlatforms()`.
 
 ---
@@ -118,7 +118,7 @@ $ds-semantic-colors: (
 
 @function ds-color($key) {
   @if not map-has-key($ds-semantic-colors, $key) {
-    @error "Unknown dstack semantic color token: #{$key}";
+    @error "Unknown desforge semantic color token: #{$key}";
   }
   @return map-get($ds-semantic-colors, $key);
 }
@@ -188,7 +188,7 @@ public enum DesignTokens {
 ### Target 6: Android Jetpack Compose & XML (`DesignTokens.kt` + `tokens_colors.xml`)
 ```kotlin
 // dist/android/DesignTokens.kt
-package com.dstack.tokens
+package com.desforge.tokens
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -246,7 +246,7 @@ Every Pull Request modifying `*.tokens.json` MUST pass four automated CI gates b
    - **MINOR (`0.X.0`)**: Adding new tokens, new modes, or marking a token `$deprecated` while retaining its working alias.
    - **PATCH (`0.0.X`)**: Tuning a resolved value (for example, adjusting contrast lightness) or updating `$description` metadata without altering keys or types.
 4. **Gate 4 — Multi-Platform Build & Artifact Publish**:
-   Run Style Dictionary v4 to generate all 6 platform artifacts, execute TypeScript `tsc --noEmit` on `dist/ts/tokens.ts`, and publish versioned packages (`@dstack/tokens`, Swift Package, Maven artifact) via Changesets or semantic-release.
+   Run Style Dictionary v4 to generate all 6 platform artifacts, execute TypeScript `tsc --noEmit` on `dist/ts/tokens.ts`, and publish versioned packages (`@desforge/tokens`, Swift Package, Maven artifact) via Changesets or semantic-release.
 
 ---
 

@@ -1,6 +1,6 @@
 # Screen States & Core Recurring User Flows
 
-Designing only the populated "happy path" guarantees broken production interfaces. Every view in a `dstack` product MUST explicitly specify **all 7 Mandatory Screen States** (extending **Scot Hurff's** 5 UI States with Offline and Permission Denied states) and implement deterministic engineering patterns for the **4 Core Recurring User Flows** (Authentication, Progressive Onboarding, Faceted Search & Filtering, and Checkout & Payment).
+Designing only the populated "happy path" guarantees broken production interfaces. Every view in a `desforge` product MUST explicitly specify **all 7 Mandatory Screen States** (extending **Scot Hurff's** 5 UI States with Offline and Permission Denied states) and implement deterministic engineering patterns for the **4 Core Recurring User Flows** (Authentication, Progressive Onboarding, Faceted Search & Filtering, and Checkout & Payment).
 
 ---
 

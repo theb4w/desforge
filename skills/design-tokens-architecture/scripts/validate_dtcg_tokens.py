@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic W3C DTCG Design Token Validator for dstack.
+"""Deterministic W3C DTCG Design Token Validator for desforge.
 
 Validates W3C Design Tokens Community Group (DTCG) JSON files using Python 3
 standard library only (zero external dependencies). Runs cleanly on Windows
@@ -15,7 +15,7 @@ Checks performed:
    `transition`, `cubicBezier`, `strokeStyle`, and `gradient`.
 6. Full alias/reference resolution (`{group.token}`) across all loaded files,
    including references nested inside composite `$value` sub-fields and
-   `$extensions["com.dstack.modes"]`.
+   `$extensions["com.desforge.modes"]`.
 7. Zero circular alias references via Depth-First Search (DFS) with full cycle
    path reporting.
 8. Optional 3-tier DAG dependency verification (`--check-tiers`):
@@ -532,10 +532,10 @@ def walk_dtcg_node(
             extensions = {}
 
         aliases = collect_aliases_from_value(node["$value"], "$value")
-        modes = extensions.get("com.dstack.modes")
+        modes = extensions.get("com.desforge.modes")
         if isinstance(modes, dict):
             for mode_name, mode_val in modes.items():
-                aliases.extend(collect_aliases_from_value(mode_val, f"$extensions.com.dstack.modes.{mode_name}"))
+                aliases.extend(collect_aliases_from_value(mode_val, f"$extensions.com.desforge.modes.{mode_name}"))
 
         if token_path in tokens:
             issues.append(

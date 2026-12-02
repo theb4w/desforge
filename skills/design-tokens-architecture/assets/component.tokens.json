@@ -1,5 +1,5 @@
 {
-  "$description": "Tier 3 Component-Specific W3C DTCG design tokens for dstack. Narrow component contracts aliasing ONLY Tier 2 semantic tokens.",
+  "$description": "Tier 3 Component-Specific W3C DTCG design tokens for desforge. Narrow component contracts aliasing ONLY Tier 2 semantic tokens.",
   "button": {
     "primary": {
       "$type": "color",

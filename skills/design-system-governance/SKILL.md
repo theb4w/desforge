@@ -1,6 +1,6 @@
 ---
 name: design-system-governance
-description: Layer 8 Governance, Documentation, and Operations specialist for dstack. Architects single-source-of-truth documentation portals mapped to the Diátaxis Framework and a canonical 10-section component documentation standard; enforces SemVer 2.0.0 across code API, W3C DTCG tokens, and visual layout behavior with Keep a Changelog and Changesets workflows; establishes Nathan Curtis team governance models (Centralized, Federated, Hybrid), 6-stage RFC lifecycles, 3-gate contribution review pipelines, and deprecation policies with automated AST codemods; instruments quantitative adoption, token coverage, Figma detach rate, velocity ROI, accessibility regression, and ecosystem health metrics with Goodhart's Law countermeasures. Invoke when building or auditing design system docs, versioning policies, RFCs, contribution models, deprecations, codemods, or adoption telemetry.
+description: Layer 8 Governance, Documentation, and Operations specialist for desforge. Architects single-source-of-truth documentation portals mapped to the Diátaxis Framework and a canonical 10-section component documentation standard; enforces SemVer 2.0.0 across code API, W3C DTCG tokens, and visual layout behavior with Keep a Changelog and Changesets workflows; establishes Nathan Curtis team governance models (Centralized, Federated, Hybrid), 6-stage RFC lifecycles, 3-gate contribution review pipelines, and deprecation policies with automated AST codemods; instruments quantitative adoption, token coverage, Figma detach rate, velocity ROI, accessibility regression, and ecosystem health metrics with Goodhart's Law countermeasures. Invoke when building or auditing design system docs, versioning policies, RFCs, contribution models, deprecations, codemods, or adoption telemetry.
 license: MIT
 metadata:
   layer: "Layer 8: Governance, Documentation & Operations"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`design-system-governance` owns **Layer 8: Governance, Documentation & Operations** of the `dstack` design system architecture. A design system without operational governance degrades into an unmaintained component dump within two quarters. This skill turns visual foundations, W3C DTCG tokens, accessible UI components, and quality gates into a **living, versioned, measurable internal product** that scales across multiple engineering and design teams.
+`design-system-governance` owns **Layer 8: Governance, Documentation & Operations** of the `desforge` design system architecture. A design system without operational governance degrades into an unmaintained component dump within two quarters. This skill turns visual foundations, W3C DTCG tokens, accessible UI components, and quality gates into a **living, versioned, measurable internal product** that scales across multiple engineering and design teams.
 
 It covers three operational pillars:
 

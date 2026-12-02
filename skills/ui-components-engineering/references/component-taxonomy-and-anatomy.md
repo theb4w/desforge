@@ -1,6 +1,6 @@
 # Component Taxonomy & Anatomical Specification
 
-This reference defines the canonical 3-Tier Component Taxonomy for `dstack` **Layer 6: UI Components & Engineering**. It reconciles Brad Frost's Atomic Design with production software engineering boundaries and specifies the exact anatomy, base semantic HTML/ARIA contract, Layer 2/Layer 3 design token bindings, keyboard/accessibility behavior, and primary failure mode for all **35 canonical UI components** (13 Primitives, 13 Composites, and 9 Complex Components).
+This reference defines the canonical 3-Tier Component Taxonomy for `desforge` **Layer 6: UI Components & Engineering**. It reconciles Brad Frost's Atomic Design with production software engineering boundaries and specifies the exact anatomy, base semantic HTML/ARIA contract, Layer 2/Layer 3 design token bindings, keyboard/accessibility behavior, and primary failure mode for all **35 canonical UI components** (13 Primitives, 13 Composites, and 9 Complex Components).
 
 ---
 
@@ -14,7 +14,7 @@ Brad Frost's **Atomic Design** (Atoms -> Molecules -> Organisms -> Templates -> 
 
 ### The Production 3-Tier Dependency DAG
 
-`dstack` reconciles Atomic Design into a strict **3-Tier Engineering Taxonomy** governed by dependency direction, ARIA/focus orchestration, and token coupling:
+`desforge` reconciles Atomic Design into a strict **3-Tier Engineering Taxonomy** governed by dependency direction, ARIA/focus orchestration, and token coupling:
 
 | Tier | Atomic Design Equivalent | Dependency Rule (Strict DAG) | State & Focus Ownership | Token Binding Rule |
 | :--- | :--- | :--- | :--- | :--- |

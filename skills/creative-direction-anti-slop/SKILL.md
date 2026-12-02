@@ -1,6 +1,6 @@
 ---
 name: creative-direction-anti-slop
-description: Layer 1-2 Bridge Creative Direction and Anti-AI-Slop specialist for dstack. Prevents generic AI Slop and statistical template collapse by enforcing structured brand immersion, semiotic cultural study, 6-axis category visual saturation audits, cross-domain reference research and structural deconstruction (>=50% non-software sources), 5-point plagiarism firewall verification, divergent 3-territory creative exploration, concept-to-token decision lineage, and deterministic slop auditing via audit_design_slop.py. Invoke when starting any brand design, visual research, moodboard or reference deconstruction, creative direction, landing page or product redesign, UI/UX originality review, or when breaking out of generic AI SaaS templates, dark-violet glow defaults, bento slop, and buzzword copy.
+description: Layer 1-2 Bridge Creative Direction and Anti-AI-Slop specialist for desforge. Prevents generic AI Slop and statistical template collapse by enforcing structured brand immersion, semiotic cultural study, 6-axis category visual saturation audits, cross-domain reference research and structural deconstruction (>=50% non-software sources), 5-point plagiarism firewall verification, divergent 3-territory creative exploration, concept-to-token decision lineage, and deterministic slop auditing via audit_design_slop.py. Invoke when starting any brand design, visual research, moodboard or reference deconstruction, creative direction, landing page or product redesign, UI/UX originality review, or when breaking out of generic AI SaaS templates, dark-violet glow defaults, bento slop, and buzzword copy.
 license: MIT
 metadata:
   layer: "Layer 1-2 Bridge: Brand Study, Visual Research & Creative Direction"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`creative-direction-anti-slop` owns the **Layer 1–2 Bridge: Brand Study, Visual Research & Creative Direction** in `dstack`. Sitting between strategic positioning (`../brand-strategy-positioning/SKILL.md`) and visual foundations (`../visual-foundations-semiotics/SKILL.md`), it prevents generative models from collapsing into memorized training-set **AI Slop** (dark slate-violet gradients, translucent bento walls, generic neo-grotesque sans defaults, sparkle glyphs, and hype copy).
+`creative-direction-anti-slop` owns the **Layer 1–2 Bridge: Brand Study, Visual Research & Creative Direction** in `desforge`. Sitting between strategic positioning (`../brand-strategy-positioning/SKILL.md`) and visual foundations (`../visual-foundations-semiotics/SKILL.md`), it prevents generative models from collapsing into memorized training-set **AI Slop** (dark slate-violet gradients, translucent bento walls, generic neo-grotesque sans defaults, sparkle glyphs, and hype copy).
 
 It enforces constraint-driven original derivation across four disciplines:
 1. **Brand Immersion & Cultural Study**: Operational archeology, Raymond Williams Residual/Dominant/Emergent (RDE) codes, 6-axis Category Visual Saturation Audits (`5–8` competitors), calibrated `70/30` Creative Tension, and non-literal Domain Artifact materiality.

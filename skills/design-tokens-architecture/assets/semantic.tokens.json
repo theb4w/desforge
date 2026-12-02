@@ -1,36 +1,36 @@
 {
-  "$description": "Tier 2 Semantic (Alias/System) W3C DTCG design tokens for dstack. Encodes intent-based decisions aliasing Tier 1 primitives and defines the theme-switching boundary via com.dstack.modes.",
+  "$description": "Tier 2 Semantic (Alias/System) W3C DTCG design tokens for desforge. Encodes intent-based decisions aliasing Tier 1 primitives and defines the theme-switching boundary via com.desforge.modes.",
   "surface": {
     "$type": "color",
     "canvas": {
       "$value": "{color.neutral.0}",
       "$description": "Primary page background surface.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.950}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.950}" } }
     },
     "subtle": {
       "$value": "{color.neutral.50}",
       "$description": "Secondary recessed section or sidebar surface.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.900}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.900}" } }
     },
     "elevated": {
       "$value": "{color.neutral.0}",
       "$description": "Elevated card, popover, and dialog surface.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.800}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.800}" } }
     },
     "sunken": {
       "$value": "{color.neutral.100}",
       "$description": "Inset well or disabled input fill.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.950}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.950}" } }
     },
     "overlay": {
       "$value": "{color.alpha.scrim-light}",
       "$description": "Modal backdrop scrim.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.alpha.scrim-dark}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.alpha.scrim-dark}" } }
     },
     "inverse": {
       "$value": "{color.neutral.900}",
       "$description": "High-contrast inverted tooltip or toast surface.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.100}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.100}" } }
     }
   },
   "text": {
@@ -38,42 +38,42 @@
     "primary": {
       "$value": "{color.neutral.900}",
       "$description": "Primary body and heading ink (WCAG AAA on canvas).",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.50}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.50}" } }
     },
     "secondary": {
       "$value": "{color.neutral.600}",
       "$description": "Supporting descriptions and metadata ink (WCAG AA >= 7:1).",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.300}" } }
     },
     "muted": {
       "$value": "{color.neutral.500}",
       "$description": "Placeholder and de-emphasized caption ink (WCAG AA >= 4.5:1).",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.400}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.400}" } }
     },
     "inverse": {
       "$value": "{color.neutral.0}",
       "$description": "Foreground ink on inverse or primary brand fills.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.950}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.950}" } }
     },
     "brand": {
       "$value": "{color.brand.600}",
       "$description": "Interactive link and brand accent ink.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.brand.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.brand.300}" } }
     },
     "success": {
       "$value": "{color.success.700}",
       "$description": "Positive confirmation text.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.success.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.success.300}" } }
     },
     "warning": {
       "$value": "{color.warning.800}",
       "$description": "Caution and warning text.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.warning.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.warning.300}" } }
     },
     "danger": {
       "$value": "{color.danger.700}",
       "$description": "Validation error and destructive warning text.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.danger.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.danger.300}" } }
     }
   },
   "border": {
@@ -81,37 +81,37 @@
     "subtle": {
       "$value": "{color.neutral.200}",
       "$description": "Hairline divider between cards and table rows.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.800}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.800}" } }
     },
     "default": {
       "$value": "{color.neutral.300}",
       "$description": "Standard form control and container border.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.700}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.700}" } }
     },
     "strong": {
       "$value": "{color.neutral.500}",
       "$description": "High-contrast hover or emphasized control border.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.400}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.400}" } }
     },
     "focus": {
       "$value": "{color.brand.600}",
       "$description": "Keyboard focus border accent.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.brand.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.brand.300}" } }
     },
     "danger": {
       "$value": "{color.danger.600}",
       "$description": "Invalid input and error container border.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.danger.500}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.danger.500}" } }
     },
     "success": {
       "$value": "{color.success.600}",
       "$description": "Verified input and success container border.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.success.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.success.300}" } }
     },
     "warning": {
       "$value": "{color.warning.600}",
       "$description": "Caution alert container border.",
-      "$extensions": { "com.dstack.modes": { "dark": "{color.warning.300}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{color.warning.300}" } }
     }
   },
   "action": {
@@ -120,78 +120,78 @@
       "bg": {
         "$value": "{color.brand.600}",
         "$description": "Primary call-to-action background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.brand.400}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.brand.400}" } }
       },
       "bg-hover": {
         "$value": "{color.brand.700}",
         "$description": "Primary call-to-action hover background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.brand.500}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.brand.500}" } }
       },
       "bg-active": {
         "$value": "{color.brand.800}",
         "$description": "Primary call-to-action active/pressed background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.brand.600}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.brand.600}" } }
       },
       "fg": {
         "$value": "{color.neutral.0}",
         "$description": "Foreground label on primary action fill.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.950}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.950}" } }
       }
     },
     "secondary": {
       "bg": {
         "$value": "{color.neutral.0}",
         "$description": "Secondary action resting background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.800}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.800}" } }
       },
       "bg-hover": {
         "$value": "{color.neutral.100}",
         "$description": "Secondary action hover background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.700}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.700}" } }
       },
       "fg": {
         "$value": "{color.neutral.900}",
         "$description": "Secondary action foreground label.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.50}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.50}" } }
       },
       "border": {
         "$value": "{color.neutral.300}",
         "$description": "Secondary action border stroke.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.700}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.700}" } }
       }
     },
     "danger": {
       "bg": {
         "$value": "{color.danger.600}",
         "$description": "Destructive action resting background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.danger.500}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.danger.500}" } }
       },
       "bg-hover": {
         "$value": "{color.danger.700}",
         "$description": "Destructive action hover background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.danger.600}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.danger.600}" } }
       },
       "fg": {
         "$value": "{color.neutral.0}",
         "$description": "Destructive action foreground label.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.0}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.0}" } }
       }
     },
     "disabled": {
       "bg": {
         "$value": "{color.neutral.100}",
         "$description": "Disabled control background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.800}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.800}" } }
       },
       "fg": {
         "$value": "{color.neutral.400}",
         "$description": "Disabled control text and icon color.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.500}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.500}" } }
       },
       "border": {
         "$value": "{color.neutral.200}",
         "$description": "Disabled control border stroke.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.neutral.700}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.neutral.700}" } }
       }
     }
   },
@@ -201,68 +201,68 @@
       "bg": {
         "$value": "{color.success.50}",
         "$description": "Success status container background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.success.950}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.success.950}" } }
       },
       "border": {
         "$value": "{color.success.600}",
         "$description": "Success status container border.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.success.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.success.300}" } }
       },
       "fg": {
         "$value": "{color.success.700}",
         "$description": "Success status foreground text.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.success.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.success.300}" } }
       }
     },
     "warning": {
       "bg": {
         "$value": "{color.warning.50}",
         "$description": "Warning status container background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.warning.950}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.warning.950}" } }
       },
       "border": {
         "$value": "{color.warning.600}",
         "$description": "Warning status container border.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.warning.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.warning.300}" } }
       },
       "fg": {
         "$value": "{color.warning.800}",
         "$description": "Warning status foreground text.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.warning.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.warning.300}" } }
       }
     },
     "danger": {
       "bg": {
         "$value": "{color.danger.50}",
         "$description": "Error status container background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.danger.950}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.danger.950}" } }
       },
       "border": {
         "$value": "{color.danger.600}",
         "$description": "Error status container border.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.danger.500}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.danger.500}" } }
       },
       "fg": {
         "$value": "{color.danger.700}",
         "$description": "Error status foreground text.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.danger.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.danger.300}" } }
       }
     },
     "info": {
       "bg": {
         "$value": "{color.info.50}",
         "$description": "Informational status container background.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.info.950}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.info.950}" } }
       },
       "border": {
         "$value": "{color.info.600}",
         "$description": "Informational status container border.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.info.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.info.300}" } }
       },
       "fg": {
         "$value": "{color.info.700}",
         "$description": "Informational status foreground text.",
-        "$extensions": { "com.dstack.modes": { "dark": "{color.info.300}" } }
+        "$extensions": { "com.desforge.modes": { "dark": "{color.info.300}" } }
       }
     }
   },
@@ -355,7 +355,7 @@
     "focus": {
       "$value": "{shadow.focus-ring-light}",
       "$description": "Keyboard focus ring shadow.",
-      "$extensions": { "com.dstack.modes": { "dark": "{shadow.focus-ring-dark}" } }
+      "$extensions": { "com.desforge.modes": { "dark": "{shadow.focus-ring-dark}" } }
     }
   },
   "interaction": {

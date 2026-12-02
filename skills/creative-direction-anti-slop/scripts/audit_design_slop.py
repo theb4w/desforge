@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic AI Design Slop & Creative Lineage Auditor for dstack.
+"""Deterministic AI Design Slop & Creative Lineage Auditor for desforge.
 
 Audits UI stylesheets, markup, components, design token JSON, and copy files
 for quantifiable statistical mode-collapse ("AI Design Slop") across all six
@@ -1234,7 +1234,7 @@ def run_self_test(script_dir: Path, as_json: bool = False) -> int:
     results: list[dict[str, Any]] = []
     all_passed = True
 
-    with tempfile.TemporaryDirectory(prefix="dstack_slop_selftest_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="desforge_slop_selftest_") as tmp:
         tmp_path = Path(tmp)
 
         # Case A: Synthetic AI-slop SaaS hero + CSS must score < 50 and return exit code 1
@@ -1349,7 +1349,7 @@ def run_self_test(script_dir: Path, as_json: bool = False) -> int:
         print(json.dumps({"ok": all_passed, "self_test": results}, indent=2))
     else:
         status = "PASS" if all_passed else "FAIL"
-        print(f"[{status}] dstack AI Design Slop Auditor Self-Test ({len(results)} cases)")
+        print(f"[{status}] desforge AI Design Slop Auditor Self-Test ({len(results)} cases)")
         print("-" * 74)
         for item in results:
             tag = "PASS" if item["passed"] else "FAIL"
@@ -1416,7 +1416,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def print_text_report(report: AuditReport) -> None:
     overall = "PASS" if report.ok else "FAIL"
-    print(f"[{overall}] dstack Originality & Anti-Slop Audit")
+    print(f"[{overall}] desforge Originality & Anti-Slop Audit")
     print("-" * 74)
 
     if report.score is not None:

@@ -8,7 +8,7 @@
  * Zero hardcoded brand hex values.
  */
 
-@layer dstack.components {
+@layer desforge.components {
   .button {
     /* Component-scoped token bindings */
     --button-bg: var(--ds-button-primary-bg-default, var(--ds-action-primary-bg, var(--color-action-primary)));
@@ -203,7 +203,7 @@
   .spinner {
     inline-size: 1.125em;
     block-size: 1.125em;
-    animation: dstack-button-spin 700ms linear infinite;
+    animation: desforge-button-spin 700ms linear infinite;
   }
 
   .spinnerTrack {
@@ -214,7 +214,7 @@
     opacity: 1;
   }
 
-  @keyframes dstack-button-spin {
+  @keyframes desforge-button-spin {
     to {
       transform: rotate(360deg);
     }

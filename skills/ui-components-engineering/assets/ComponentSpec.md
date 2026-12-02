@@ -173,7 +173,7 @@ export interface ButtonProps
 
 ## 9. Testing & Performance Budgets
 
-- **Bundle Budget:** `<= 2.0 KB` minified + gzipped (`@dstack/ui/button` subpath export).
+- **Bundle Budget:** `<= 2.0 KB` minified + gzipped (`@desforge/ui/button` subpath export).
 - **Runtime CSS Cost:** `0 ms` JS style injection (static CSS Modules + CSS Custom Properties).
 - **Layout Shift (CLS):** `0.000` shift when toggling `loading={true}` (intrinsic width preserved).
 - **Unit & Integration Tests:** `100%` branch coverage on click/keyboard guards, `softDisabled`, `loading`, and `ref` forwarding.

@@ -1,6 +1,6 @@
 ---
 name: brand-assets-visual-systems
-description: Layer 4 Brand Assets & Visual Systems specialist for dstack. Engineers geometrically constructed logo lockup systems with optical corrections, clear-space formulas, minimum sizes, adaptive SVG favicons, and PWA maskable icons; 16/20/24px optical icon grids with equal-mass keylines, pixel snapping, RTL mirroring, SVGO optimization, and accessible SVG delivery; token-driven vector illustration and WCAG-compliant colorblind-safe DataViz (Okabe-Ito, Paul Tol, Viridis); photography art direction with scrim contrast math, responsive picture/srcset, and CLS-zero framing; and earcon Web Audio API soundscapes paired with synchronized cross-platform haptic grammar. Invoke when building or auditing logos, favicons, icon systems, SVG pipelines, illustrations, charts, photography guidelines, or multimodal audio/haptic feedback.
+description: Layer 4 Brand Assets & Visual Systems specialist for desforge. Engineers geometrically constructed logo lockup systems with optical corrections, clear-space formulas, minimum sizes, adaptive SVG favicons, and PWA maskable icons; 16/20/24px optical icon grids with equal-mass keylines, pixel snapping, RTL mirroring, SVGO optimization, and accessible SVG delivery; token-driven vector illustration and WCAG-compliant colorblind-safe DataViz (Okabe-Ito, Paul Tol, Viridis); photography art direction with scrim contrast math, responsive picture/srcset, and CLS-zero framing; and earcon Web Audio API soundscapes paired with synchronized cross-platform haptic grammar. Invoke when building or auditing logos, favicons, icon systems, SVG pipelines, illustrations, charts, photography guidelines, or multimodal audio/haptic feedback.
 license: MIT
 metadata:
   layer: "Layer 4: Brand Assets & Visual Systems"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`brand-assets-visual-systems` owns **Layer 4: Brand Assets & Visual Systems** of the `dstack` design system architecture. It translates Layer 1 brand identity, Layer 2 visual foundations, and Layer 3 design tokens into **production-ready visual and sensory asset systems** with deterministic geometric rules, accessible markup, and verifiable engineering contracts.
+`brand-assets-visual-systems` owns **Layer 4: Brand Assets & Visual Systems** of the `desforge` design system architecture. It translates Layer 1 brand identity, Layer 2 visual foundations, and Layer 3 design tokens into **production-ready visual and sensory asset systems** with deterministic geometric rules, accessible markup, and verifiable engineering contracts.
 
 It covers two core disciplines across five specialized reference manuals:
 1. **Logo Systems, Iconography & SVG Engineering**:

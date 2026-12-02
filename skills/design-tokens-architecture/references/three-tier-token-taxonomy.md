@@ -69,8 +69,8 @@ size.font.body.large                    (Category=size, Type=font, Item=body, Su
 - **Strength**: Automatic transform matching in legacy Style Dictionary v3 (`token.attributes.category === 'color'`).
 - **Weakness**: Forces awkward noun ordering (`color-background-surface-canvas` instead of `surface-canvas`) and couples naming to build-tool internals instead of W3C DTCG `$type`.
 
-### 4.2 Modern W3C DTCG Semantic Taxonomy (Recommended in `dstack`)
-Because W3C DTCG carries `$type` as explicit metadata, token names no longer need redundant type prefixes (`color-`, `size-`) in Tier 2 and Tier 3. Instead, `dstack` uses a clean, predictable grammar:
+### 4.2 Modern W3C DTCG Semantic Taxonomy (Recommended in `desforge`)
+Because W3C DTCG carries `$type` as explicit metadata, token names no longer need redundant type prefixes (`color-`, `size-`) in Tier 2 and Tier 3. Instead, `desforge` uses a clean, predictable grammar:
 
 ```text
 Tier 1 (Primitive):  [domain].[scale-or-family].[step]
@@ -152,8 +152,8 @@ When `--check-tiers` is enabled, `validate_dtcg_tokens.py` flags:
 // Tier 2 (semantic.tokens.json)
 "action": {
   "primary": {
-    "bg": { "$value": "{color.brand.600}", "$extensions": { "com.dstack.modes": { "dark": "{color.brand.400}" } } },
-    "bg-hover": { "$value": "{color.brand.700}", "$extensions": { "com.dstack.modes": { "dark": "{color.brand.500}" } } }
+    "bg": { "$value": "{color.brand.600}", "$extensions": { "com.desforge.modes": { "dark": "{color.brand.400}" } } },
+    "bg-hover": { "$value": "{color.brand.700}", "$extensions": { "com.desforge.modes": { "dark": "{color.brand.500}" } } }
   }
 }
 

@@ -1,57 +1,89 @@
-# dstack
+# desforge
 
 **A skill suite for crafting original, non-generic interfaces with consistency, craft judgment, and clear engineering handoff — grounding brand design and UI/UX in cultural study, cross-domain reference deconstruction, foundational principles, W3C DTCG tokens, accessible components, and verifiable specifications to defeat AI design slop.**
 
-### Why `dstack` Exists: Defeating AI Design Slop
+`desforge` v1.2.0 ships **16 skills**, **8 end-to-end playbooks**, **54 deep references**, **6 zero-dependency Python scripts**, and **25 design and engineering disciplines** — unified behind a single default entry point: **`/desforge-mode`**.
 
-AI agents left to their statistical training priors recycle the same visual clichés across every project: centered SaaS heroes, repetitive bento grids, default indigo/violet gradients over dark glassmorphism, Inter-everywhere typography, stock pill badges, and hollow AI copy. **`dstack` forbids training-prior design.** Before specifying a single color token, font family, or layout block, agents must study the brand's heritage and category visual saturation, deconstruct real cross-domain references (>= 50% outside SaaS), diverge into three orthogonal creative territories, trace every styling decision back to a researched brand thesis, and pass deterministic originality and engineering checks.
+### Why `desforge` Exists: Defeating AI Design Slop
 
-Inspired by the operational model of `pstack` — a single orchestrator entry point backed by structured playbooks, modular independent skills, and deterministic verification scripts — `dstack` brings studio-grade creative direction and engineering-grade operational rigor to brand design, UI/UX architecture, accessibility, CRO, and design systems.
+AI agents left to their statistical training priors recycle the same visual clichés across every project: centered SaaS heroes, repetitive bento grids, default indigo/violet gradients over dark glassmorphism, Inter-everywhere typography, stock pill badges, and hollow AI copy. **`desforge` forbids training-prior design.** Before specifying a single color token, font family, or layout block, agents must study the brand's heritage and category visual saturation, deconstruct real cross-domain references (>= 50% outside SaaS), diverge into three orthogonal creative territories, trace every styling decision back to a researched brand thesis, and pass deterministic originality and engineering checks.
+
+Inspired by the operational discipline of single-entry agent loops — one unified operating mode backed by structured playbooks, delegated worker prompts, modular specialist skills, and deterministic verification scripts — `desforge` brings studio-grade creative direction and engineering-grade operational rigor to brand design, UI/UX architecture, redesigns, prototyping, accessibility, CRO, and design systems.
+
+---
+
+## Quick Start: Using `/desforge-mode`
+
+[`skills/desforge-mode/SKILL.md`](skills/desforge-mode/SKILL.md) (`/desforge-mode`) is the single-entry operating loop for every stage of product and design-system work. State what you are trying to accomplish, and `/desforge-mode` locks your workflow status, executes the matching playbook via [`skills/design-system-orchestrator/SKILL.md`](skills/design-system-orchestrator/SKILL.md), loads only the specialist references required for each phase, and enforces all deterministic Python verification gates before sign-off.
+
+### The 8-Status Workflow Table
+
+| Workflow Status | Playbook | Ready-to-Run `/desforge-mode` Prompt |
+| :--- | :--- | :--- |
+| **Discover** | [`brand-research-to-creative-direction.md`](skills/design-system-orchestrator/playbooks/brand-research-to-creative-direction.md) | `/desforge-mode Discover original creative direction for an independent acoustic architecture studio: produce the brand immersion dossier, category cliché ban list, 6-axis cross-domain reference deconstruction (>= 50% non-SaaS), 3 orthogonal creative territories, concept-to-token lineage, and run audit_design_slop.py.` |
+| **Create** | [`greenfield-brand-and-ds.md`](skills/design-system-orchestrator/playbooks/greenfield-brand-and-ds.md) | `/desforge-mode Create a greenfield brand identity and 8-layer design system for a B2B developer observability platform: positioning, anti-slop creative direction, verified OKLCH WCAG 2.2/APCA palette, fluid clamp() type scale, W3C DTCG 3-tier JSON tokens, core component contracts, and governance portal.` |
+| **Convert** | [`landing-page-cro-architecture.md`](skills/design-system-orchestrator/playbooks/landing-page-cro-architecture.md) | `/desforge-mode Convert our fintech onboarding landing page: engineer the CXL UVP, anti-slop visual system, behavioral section hierarchy, Baymard UX microcopy, LGPD parity consent UI, Core Web Vitals budget, and statistically powered A/B test plan.` |
+| **Audit** | [`ui-ux-full-audit.md`](skills/design-system-orchestrator/playbooks/ui-ux-full-audit.md) | `/desforge-mode Audit our checkout and account-settings flows across all 25 disciplines: detect AI design slop, classical HCI violations, WCAG 2.2 AA defects, Core Web Vitals bottlenecks, token drift, and dark patterns/LGPD issues with concrete remediation patches.` |
+| **Improve / Redesign** | [`improve-and-redesign.md`](skills/design-system-orchestrator/playbooks/improve-and-redesign.md) | `/desforge-mode Improve and redesign our analytics dashboard without breaking customer muscle memory: run baseline diagnostics, build a preserve-vs-replace equity ledger, deliver an anti-slop visual and ergonomic overhaul, update semantic tokens, and verify WCAG 2.2 AA and CWV non-regression.` |
+| **Prototype** | [`design-exploration-prototype.md`](skills/design-system-orchestrator/playbooks/design-exploration-prototype.md) | `/desforge-mode Prototype 3 divergent interactive layout directions for our collaborative clinical triage workspace: ground concepts in cross-domain references, enforce verified contrast and modular typography baselines, validate key ergonomic flows, and deliver a stakeholder critique matrix.` |
+| **Build** | [`component-spec-to-code.md`](skills/design-system-orchestrator/playbooks/component-spec-to-code.md) | `/desforge-mode Build a production Combobox component from our spec: bind W3C DTCG semantic tokens, implement full WAI-ARIA APG keyboard and focus contracts, write strict TypeScript props and state matrices, and ship Storybook CSF3 interactive play tests.` |
+| **Migrate / Govern** | [`ds-migration-and-governance.md`](skills/design-system-orchestrator/playbooks/ds-migration-and-governance.md) | `/desforge-mode Migrate and govern the consolidation of three legacy React UI libraries: produce a phased DTCG token migration plan, AST codemod strategy, SemVer deprecation policy, RFC contribution workflow, and adoption/coverage KPI telemetry.` |
+
+### Delegated Subagent Discipline (`worker.md`)
+
+When `/desforge-mode` fans out parallel research, token authoring, accessibility auditing, or component implementation across subagents or swarm workers, the coordinator injects [`skills/desforge-mode/worker.md`](skills/desforge-mode/worker.md) into every worker's prompt alongside its scoped specialist skill, required `references/*.md` paths, and verification commands. This guarantees every delegated worker obeys the anti-AI-slop lineage gate, WCAG 2.2 AA floor, zero-sludge rule, and `python -B` script verification without bulk-loading all 16 skills into worker context.
+
+### Invoking `/desforge-mode` Across Harnesses
+
+- **Antigravity:** Type `/desforge-mode <your goal>` directly in chat (Antigravity auto-discovers `skills/desforge-mode/SKILL.md` and loads `rules/AGENTS.md` automatically).
+- **Cursor:** Reference `@skills/desforge-mode/SKILL.md` or start your prompt with `/desforge-mode <your goal>`; workspace `AGENTS.md` routes multi-layer work through `/desforge-mode` and enforces `worker.md` on subagents.
+- **Claude Code:** Run `/desforge-mode <your goal>` (or `/desforge:desforge-mode <your goal>` when loaded via `--plugin-dir`).
+- **Codex:** Prompt `Use skills/desforge-mode/SKILL.md (/desforge-mode) to <your goal>`; Codex reads root `AGENTS.md` automatically and loads only the required specialist references on demand.
 
 ---
 
 ## Core Design Principles
 
 1. **Research-First Originality (Zero AI Design Slop):** Agents never design from statistical LLM defaults. [`skills/creative-direction-anti-slop/SKILL.md`](skills/creative-direction-anti-slop/SKILL.md) mandates brand immersion, category saturation audits, cross-domain reference deconstruction (>= 50% non-SaaS), three orthogonal creative territories, and concept-to-token decision lineage before styling.
-2. **Single Orchestrator, Modular Depth:** Start broad with [`skills/design-system-orchestrator/SKILL.md`](skills/design-system-orchestrator/SKILL.md) for multi-layer workflows, or invoke any of the 14 specialized domain skills directly.
-3. **Progressive Disclosure by Construction:** Every skill is structured into three tiers so agents load only the exact guidance and references needed without polluting context windows.
+2. **Unified Operating Loop, Modular Depth:** Start any design or UI engineering task with [`skills/desforge-mode/SKILL.md`](skills/desforge-mode/SKILL.md) (backed by [`skills/design-system-orchestrator/SKILL.md`](skills/design-system-orchestrator/SKILL.md) and its 8 playbooks), or invoke any of the 14 specialized domain skills directly.
+3. **Progressive Disclosure by Construction:** All 16 skills follow a strict three-tier loading model so agents load only the exact guidance and subset of the 54 references needed without polluting context windows.
 4. **Verifiable Engineering Handoff:** Creative, visual, and behavioral decisions compile into concept-to-token lineage maps, W3C DTCG JSON tokens, OKLCH palettes with verified WCAG 2.2 / APCA contrast ratios, modular type scales, TypeScript component APIs, WAI-ARIA APG keyboard specs, and statistically powered A/B test plans.
-5. **Zero-Dependency Deterministic Scripts:** All validation, originality-audit, and calculation scripts use Python 3.9+ standard library only — no `pip install`, no external binaries, no flaky approximations.
+5. **Zero-Dependency Deterministic Scripts:** All 6 validation, originality-audit, and calculation scripts use Python 3.9+ standard library only — no `pip install`, no external binaries, no flaky approximations.
 6. **Ethical Persuasion & Privacy-by-Design:** Behavioral science and CRO patterns strictly enforce LGPD privacy-by-design parity and ban dark patterns (sludge).
 
 ---
 
 ## Installation & Setup
 
-`dstack` conforms to the **Agent Plugins Specification 1.0.0** (`plugin.json`), includes a dedicated **Claude Code** mirror manifest (`.claude-plugin/plugin.json`), and ships a universal **`AGENTS.md`** routing contract.
+`desforge` conforms to the **Agent Plugins Specification 1.0.0** (`plugin.json`), includes a dedicated **Claude Code** mirror manifest (`.claude-plugin/plugin.json`), and ships a universal **`AGENTS.md`** routing contract.
 
 ### Antigravity
 
-Clone `dstack` directly into Antigravity's global plugins directory (Antigravity reads root `plugin.json`, mounts `rules/AGENTS.md`, and discovers all `skills/*/SKILL.md` files automatically):
+Clone `desforge` directly into Antigravity's global plugins directory (Antigravity reads root `plugin.json`, mounts `rules/AGENTS.md`, and discovers all 16 `skills/*/SKILL.md` files automatically):
 
 ```bash
-git clone https://github.com/theb4w/desforge.git ~/.gemini/config/plugins/dstack
+git clone https://github.com/theb4w/desforge.git ~/.gemini/config/plugins/desforge
 ```
 
-Then manage `dstack` live from Antigravity's Customizations page (no restart required).
+Then manage `desforge` live from Antigravity's Customizations page (no restart required).
 
 ### Claude Code
 
-Claude Code reads `.claude-plugin/plugin.json` and resolves skills from root `skills/`:
+Claude Code reads `.claude-plugin/plugin.json` and resolves all 16 skills from root `skills/`:
 
 ```bash
-git clone https://github.com/theb4w/desforge.git ~/plugins/dstack
-claude --plugin-dir ~/plugins/dstack
+git clone https://github.com/theb4w/desforge.git ~/plugins/desforge
+claude --plugin-dir ~/plugins/desforge
 ```
 
 Or register the repository through the Claude Code `/plugin` manager.
 
 ### Cursor
 
-Clone `dstack` into your project or reference its skills and `AGENTS.md` from your workspace:
+Clone `desforge` into your project or reference its skills and `AGENTS.md` from your workspace:
 
 ```bash
-git clone https://github.com/theb4w/desforge.git .cursor/plugins/dstack
+git clone https://github.com/theb4w/desforge.git .cursor/plugins/desforge
 ```
 
 Cursor automatically picks up `AGENTS.md` guidance when placed at workspace root and loads `skills/*/SKILL.md` on demand.
@@ -61,7 +93,7 @@ Cursor automatically picks up `AGENTS.md` guidance when placed at workspace root
 Codex natively reads `AGENTS.md` and discovers `skills/*/SKILL.md`:
 
 ```bash
-git clone https://github.com/theb4w/desforge.git ~/.codex/plugins/dstack
+git clone https://github.com/theb4w/desforge.git ~/.codex/plugins/desforge
 ```
 
 Alternatively, symlink or copy the desired skill folders from `skills/` into `~/.codex/skills/` or your repository's `.agents/skills/` directory.
@@ -71,18 +103,24 @@ Alternatively, symlink or copy the desired skill folders from `skills/` into `~/
 Run the zero-dependency plugin validator from the repository root:
 
 ```bash
-python scripts/validate-plugin.py
+python -B scripts/validate-plugin.py
 ```
 
 ---
 
 ## 8-Layer Design System Architecture
 
-`dstack` organizes 25 design, research, behavioral, and engineering disciplines across 8 canonical Design System Layers plus a cross-layer orchestrator (15 skills total):
+`desforge` organizes **25 disciplines** across **8 canonical Design System Layers**, **8 end-to-end playbooks**, **54 references**, and **6 Python scripts** — fronted by `/desforge-mode` and the cross-layer orchestrator (**16 skills total**):
 
 ```text
 +-------------------------------------------------------------------------+
-|                    CROSS-LAYER ORCHESTRATOR & PLAYBOOKS                 |
+|               DEFAULT SINGLE-ENTRY MODE & WORKER CONTRACT               |
+|         skills/desforge-mode/SKILL.md  +  skills/desforge-mode/worker.md|
++-------------------------------------------------------------------------+
+                                    |
+                                    v
++-------------------------------------------------------------------------+
+|             CROSS-LAYER ORCHESTRATOR & 8 STRUCTURED PLAYBOOKS           |
 |                 skills/design-system-orchestrator/SKILL.md              |
 +-------------------------------------------------------------------------+
   |
@@ -127,11 +165,12 @@ python scripts/validate-plugin.py
 
 ---
 
-## Complete 15-Skill Catalog
+## Complete 16-Skill Catalog
 
 | Skill | Layer(s) | Scope & Disciplines |
 | :--- | :--- | :--- |
-| [`design-system-orchestrator`](skills/design-system-orchestrator/SKILL.md) | Cross-Layer | Master router, 6 end-to-end playbooks, cross-layer artifact handoff, and verification gates. |
+| [`desforge-mode`](skills/desforge-mode/SKILL.md) | Cross-Layer Operating Mode | Default single-entry `/desforge-mode` operating loop covering all 8 workflow statuses (`Discover`, `Create`, `Convert`, `Audit`, `Improve / Redesign`, `Prototype`, `Build`, `Migrate / Govern`), phase gating, verification enforcement, and delegated subagent discipline via [`worker.md`](skills/desforge-mode/worker.md). |
+| [`design-system-orchestrator`](skills/design-system-orchestrator/SKILL.md) | Cross-Layer | Master router, 8 end-to-end playbooks, cross-layer artifact handoff, and verification gates. |
 | [`brand-strategy-positioning`](skills/brand-strategy-positioning/SKILL.md) | Layer 1 | Brand architecture, CXL Unique Value Proposition (UVP), and Jobs-to-be-Done (JTBD) positioning. |
 | [`behavioral-psychology-cro`](skills/behavioral-psychology-cro/SKILL.md) | Behavioral & CRO | Neuromarketing & pre-attentive visual cues, Self-Determination Theory (SDT), cognitive biases, Nudge vs. Sludge, cognitive load/decision fatigue, and friction engineering (TTV). |
 | [`content-ux-writing-copy`](skills/content-ux-writing-copy/SKILL.md) | Layer 1 | Brand voice & tone matrices, direct-response copywriting, Baymard UX writing & microcopy, and visual storytelling (Show Don't Tell). |
@@ -149,62 +188,45 @@ python scripts/validate-plugin.py
 
 ---
 
-## The 6 End-to-End Playbooks
+## The 8 End-to-End Playbooks
 
-All playbooks live under `skills/design-system-orchestrator/playbooks/` and coordinate multiple skills in a strict sequence with explicit handoff artifacts:
+All 8 playbooks live under `skills/design-system-orchestrator/playbooks/` and map 1:1 to the 8 `/desforge-mode` workflow statuses, coordinating multiple skills in a strict sequence with explicit handoff artifacts:
 
-| Playbook | Objective | Primary Skill Chain |
-| :--- | :--- | :--- |
-| [`brand-research-to-creative-direction.md`](skills/design-system-orchestrator/playbooks/brand-research-to-creative-direction.md) | Execute brand immersion, category saturation audits, cross-domain reference deconstruction (>= 50% non-SaaS), 3 orthogonal creative territories, and concept-to-token lineage before visual styling. | Brand Strategy (UVP/JTBD) → Creative Direction & Anti-Slop (Immersion, Saturation Audit, References, 3 Territories, Concept-to-Token Lineage) → Visual Foundations & Slop Audit |
-| [`greenfield-brand-and-ds.md`](skills/design-system-orchestrator/playbooks/greenfield-brand-and-ds.md) | Launch a cohesive, original brand identity and multi-layer design system from scratch. | Brand Strategy → Voice & Copy → Creative Direction & Anti-Slop → Visual Foundations → DTCG Tokens → Brand Assets → IA & Interaction → UI Components → WCAG 2.2 → Governance |
-| [`landing-page-cro-architecture.md`](skills/design-system-orchestrator/playbooks/landing-page-cro-architecture.md) | Architect a high-converting, ethical landing page backed by behavioral science and statistical experimentation. | Brand Strategy (UVP/JTBD) → Behavioral Psychology & CRO → Copy & Visual Storytelling → Creative Direction & Anti-Slop → Visual Foundations → IA & Forms → Trust/LGPD → CWV & A/B Plan |
-| [`component-spec-to-code.md`](skills/design-system-orchestrator/playbooks/component-spec-to-code.md) | Produce a production-ready component specification, token bindings, accessible markup, and Storybook CSF3 suite. | DTCG Tokens → Interaction & Ergonomics → Accessibility (WAI-ARIA APG) → UI Components Engineering |
-| [`ui-ux-full-audit.md`](skills/design-system-orchestrator/playbooks/ui-ux-full-audit.md) | Conduct a rigorous, severity-ranked audit across originality/anti-slop, heuristics, visual hierarchy, WCAG 2.2, performance, and ethical compliance. | Creative Direction & Slop Audit → Visual Foundations → Interaction & HCI → IA & Patterns → Accessibility (WCAG 2.2) → Trust/LGPD & Anti-Dark-Patterns → Web Performance |
-| [`ds-migration-and-governance.md`](skills/design-system-orchestrator/playbooks/ds-migration-and-governance.md) | Migrate a legacy UI codebase onto a tokenized, versioned, and governed design system without regressions. | DTCG Tokens → UI Components Engineering → Accessibility Audit → Governance (SemVer, RFCs, Deprecation, Adoption Metrics) |
+| Workflow Status | Playbook | Objective | Primary Skill Chain |
+| :--- | :--- | :--- | :--- |
+| **Discover** | [`brand-research-to-creative-direction.md`](skills/design-system-orchestrator/playbooks/brand-research-to-creative-direction.md) | Execute brand immersion, category saturation audits, cross-domain reference deconstruction (>= 50% non-SaaS), 3 orthogonal creative territories, and concept-to-token lineage before visual styling. | Brand Strategy (UVP/JTBD) → Creative Direction & Anti-Slop (Immersion, Saturation Audit, References, 3 Territories, Concept-to-Token Lineage) → Visual Foundations & Slop Audit |
+| **Create** | [`greenfield-brand-and-ds.md`](skills/design-system-orchestrator/playbooks/greenfield-brand-and-ds.md) | Launch a cohesive, original brand identity and multi-layer design system from scratch. | Brand Strategy → Voice & Copy → Creative Direction & Anti-Slop → Visual Foundations → DTCG Tokens → Brand Assets → IA & Interaction → UI Components → WCAG 2.2 → Governance |
+| **Convert** | [`landing-page-cro-architecture.md`](skills/design-system-orchestrator/playbooks/landing-page-cro-architecture.md) | Architect a high-converting, ethical landing page backed by behavioral science and statistical experimentation. | Brand Strategy (UVP/JTBD) → Behavioral Psychology & CRO → Copy & Visual Storytelling → Creative Direction & Anti-Slop → Visual Foundations → IA & Forms → Trust/LGPD → CWV & A/B Plan |
+| **Audit** | [`ui-ux-full-audit.md`](skills/design-system-orchestrator/playbooks/ui-ux-full-audit.md) | Conduct a rigorous, severity-ranked audit across originality/anti-slop, heuristics, visual hierarchy, WCAG 2.2, performance, and ethical compliance. | Creative Direction & Slop Audit → Visual Foundations → Interaction & HCI → IA & Patterns → Accessibility (WCAG 2.2) → Trust/LGPD & Anti-Dark-Patterns → Web Performance |
+| **Improve / Redesign** | [`improve-and-redesign.md`](skills/design-system-orchestrator/playbooks/improve-and-redesign.md) | Upgrade an existing screen, flow, or visual language without eroding brand equity or breaking established user habits. | Baseline Diagnostic & Slop Audit → Preserve-vs-Replace Equity Ledger → Creative Direction & Visual Foundations Refresh → DTCG Token & Component Updates → Interaction/IA Ergonomics → WCAG 2.2 & CWV Non-Regression |
+| **Prototype** | [`design-exploration-prototype.md`](skills/design-system-orchestrator/playbooks/design-exploration-prototype.md) | Explore divergent, research-grounded visual and interaction concepts rapidly and validate interactive prototypes before production lock. | Rapid Brand Immersion & Cross-Domain References → Divergent Creative Territories → Verified Type/Contrast & Token Seed → Interactive Layout & Flow Prototypes → Critique Matrix & Promotion Spec |
+| **Build** | [`component-spec-to-code.md`](skills/design-system-orchestrator/playbooks/component-spec-to-code.md) | Produce a production-ready component specification, token bindings, accessible markup, and Storybook CSF3 suite. | DTCG Tokens → Interaction & Ergonomics → Accessibility (WAI-ARIA APG) → UI Components Engineering |
+| **Migrate / Govern** | [`ds-migration-and-governance.md`](skills/design-system-orchestrator/playbooks/ds-migration-and-governance.md) | Migrate a legacy UI codebase onto a tokenized, versioned, and governed design system without regressions. | DTCG Tokens → UI Components Engineering → Accessibility Audit → Governance (SemVer, RFCs, Deprecation, Adoption Metrics) |
 
 ---
 
-## Executable Python Scripts (Stdlib-Only)
+## Executable Python Scripts (6 Stdlib-Only Gates)
 
 Every script runs on **Python 3.9+** using only the Python standard library — zero external dependencies, deterministic CLI output, and JSON-friendly formatting for agent verification loops:
 
 | Script Path | Capability | Example Invocation |
 | :--- | :--- | :--- |
-| [`scripts/validate-plugin.py`](scripts/validate-plugin.py) | Validates plugin manifests, schema compliance, frontmatter, `< 4,000` token budgets, links, and Python script syntax. | `python scripts/validate-plugin.py` |
-| [`skills/creative-direction-anti-slop/scripts/audit_design_slop.py`](skills/creative-direction-anti-slop/scripts/audit_design_slop.py) | Audits HTML, CSS, design tokens, and copy specifications for AI design slop clichés, palette/font homogeneity, layout tropes, and missing concept-to-token lineage with deterministic scoring. | `python skills/creative-direction-anti-slop/scripts/audit_design_slop.py --help` |
-| [`skills/visual-foundations-semiotics/scripts/generate_type_scale.py`](skills/visual-foundations-semiotics/scripts/generate_type_scale.py) | Generates modular typographic scales (`px`, `rem`, line-height, and fluid CSS `clamp()`) from a base size and ratio. | `python skills/visual-foundations-semiotics/scripts/generate_type_scale.py --help` |
-| [`skills/visual-foundations-semiotics/scripts/check_color_contrast.py`](skills/visual-foundations-semiotics/scripts/check_color_contrast.py) | Evaluates foreground/background color pairs against WCAG 2.2 (AA/AAA) and APCA (`Lc`) thresholds. | `python skills/visual-foundations-semiotics/scripts/check_color_contrast.py --help` |
-| [`skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py`](skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py) | Validates W3C DTCG JSON files for valid `$type`/`$value` definitions, alias resolution, and cycle detection. | `python skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py --help` |
-| [`skills/web-performance-analytics-ab/scripts/ab_sample_size.py`](skills/web-performance-analytics-ab/scripts/ab_sample_size.py) | Computes required sample size per variant, statistical power, and estimated experiment runtime for A/B tests. | `python skills/web-performance-analytics-ab/scripts/ab_sample_size.py --help` |
+| [`scripts/validate-plugin.py`](scripts/validate-plugin.py) | Validates plugin manifests, schema compliance, frontmatter, `< 4,000` token budgets, `worker.md` presence, links, canonical coverage, and Python script syntax. | `python -B scripts/validate-plugin.py` |
+| [`skills/creative-direction-anti-slop/scripts/audit_design_slop.py`](skills/creative-direction-anti-slop/scripts/audit_design_slop.py) | Audits HTML, CSS, design tokens, and copy specifications for AI design slop clichés, palette/font homogeneity, layout tropes, and missing concept-to-token lineage with deterministic scoring. | `python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py --help` |
+| [`skills/visual-foundations-semiotics/scripts/generate_type_scale.py`](skills/visual-foundations-semiotics/scripts/generate_type_scale.py) | Generates modular typographic scales (`px`, `rem`, line-height, and fluid CSS `clamp()`) from a base size and ratio. | `python -B skills/visual-foundations-semiotics/scripts/generate_type_scale.py --help` |
+| [`skills/visual-foundations-semiotics/scripts/check_color_contrast.py`](skills/visual-foundations-semiotics/scripts/check_color_contrast.py) | Evaluates foreground/background color pairs against WCAG 2.2 (AA/AAA) and APCA (`Lc`) thresholds. | `python -B skills/visual-foundations-semiotics/scripts/check_color_contrast.py --help` |
+| [`skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py`](skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py) | Validates W3C DTCG JSON files for valid `$type`/`$value` definitions, alias resolution, and cycle detection. | `python -B skills/design-tokens-architecture/scripts/validate_dtcg_tokens.py --help` |
+| [`skills/web-performance-analytics-ab/scripts/ab_sample_size.py`](skills/web-performance-analytics-ab/scripts/ab_sample_size.py) | Computes required sample size per variant, statistical power, and estimated experiment runtime for A/B tests. | `python -B skills/web-performance-analytics-ab/scripts/ab_sample_size.py --help` |
 
 ---
 
 ## Progressive Disclosure Architecture
 
-`dstack` is engineered to scale across 15 modular skills and 25 deep disciplines without overwhelming agent context windows:
+`desforge` is engineered to scale across **16 modular skills**, **8 end-to-end playbooks**, **54 deep references**, **6 executable scripts**, and **25 disciplines** without overwhelming agent context windows:
 
-1. **Tier 1 — Frontmatter Discovery:** Each skill declares a tight `name` and trigger-oriented `description` in YAML frontmatter. Agents scan metadata across all 15 skills at negligible token cost.
+1. **Tier 1 — Frontmatter Discovery:** Each skill declares a tight `name` and trigger-oriented `description` in YAML frontmatter. Agents scan metadata across all 16 skills at negligible token cost.
 2. **Tier 2 — Focused Skill Manuals (`SKILL.md`):** Activated skills stay strictly under **4,000 tokens**, presenting actionable frameworks, decision matrices, anti-patterns, and exact handoff contracts.
-3. **Tier 3 — On-Demand References, Playbooks & Scripts:** Deep reference catalogs, reusable templates, multi-skill playbooks, and executable Python calculators live alongside each skill and are loaded or run only when the active task requires them.
-
----
-
-## Quickstart Prompts
-
-Use these prompts directly in Antigravity, Cursor, Claude Code, or Codex:
-
-- **Brand Research & Original Creative Direction:**
-  > "Run the `dstack` `brand-research-to-creative-direction` playbook for an independent acoustic architecture studio: complete the brand immersion brief, category visual saturation audit, cross-domain reference deconstruction (>= 50% non-SaaS), 3 orthogonal creative territories, concept-to-token decision lineage, and verify zero AI design slop."
-- **Greenfield Brand & Design System:**
-  > "Use `dstack` (`greenfield-brand-and-ds`) to define the brand positioning, research-grounded creative direction, OKLCH color palette with verified WCAG 2.2/APCA contrast, modular type scale, and W3C DTCG 3-tier token JSON for a B2B developer observability SaaS."
-- **High-Converting Ethical Landing Page:**
-  > "Run the `dstack` `landing-page-cro-architecture` playbook for our fintech onboarding page: draft the CXL UVP, original art direction, section hierarchy, Baymard microcopy, LGPD-compliant consent UI, and an A/B test plan with calculated sample sizes."
-- **Component Spec to Production Code:**
-  > "Use `dstack` (`component-spec-to-code`) to specify and implement an accessible `Combobox` component with DTCG semantic tokens, WAI-ARIA APG keyboard navigation, strict TypeScript props, and Storybook CSF3 stories."
-- **Full UI/UX, Anti-Slop, Accessibility & Ethics Audit:**
-  > "Execute the `dstack` `ui-ux-full-audit` playbook on our checkout flow: evaluate AI design slop signatures, classical HCI heuristics, WCAG 2.2 AA compliance, Core Web Vitals risks, and dark-pattern / LGPD violations."
-- **Design System Migration & Governance:**
-  > "Use `dstack` (`ds-migration-and-governance`) to create a SemVer deprecation roadmap, RFC template, token migration plan, and adoption KPI dashboard for consolidating three legacy React UI libraries."
+3. **Tier 3 — On-Demand References, Playbooks, Worker Prompts & Scripts:** All 54 reference catalogs, reusable assets, 8 multi-skill playbooks, the delegated `worker.md` prompt, and all 6 executable Python calculators live alongside their owning skills and are loaded or run only when the active task requires them.
 
 ---
 

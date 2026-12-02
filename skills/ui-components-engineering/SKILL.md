@@ -1,6 +1,6 @@
 ---
 name: ui-components-engineering
-description: Layer 6 UI Components and Engineering specialist for dstack. Architects production-grade, accessible UI component libraries across all 35 canonical components (13 Primitives, 13 Composites, 9 Complex), all 10 interaction states, semantic variants, ergonomic TypeScript APIs (discriminated unions, compound components, polymorphic as/asChild Slot, headless UI primitives with Radix, React Aria, Base UI, and Ark UI), Storybook CSF3 interactive play tests, the 4-layer UI testing pyramid (Vitest, Testing Library, axe-core, visual regression), and tree-shakeable NPM distribution packages. Invoke when specifying, designing, implementing, reviewing, testing, or packaging UI components and design system kits.
+description: Layer 6 UI Components and Engineering specialist for desforge. Architects production-grade, accessible UI component libraries across all 35 canonical components (13 Primitives, 13 Composites, 9 Complex), all 10 interaction states, semantic variants, ergonomic TypeScript APIs (discriminated unions, compound components, polymorphic as/asChild Slot, headless UI primitives with Radix, React Aria, Base UI, and Ark UI), Storybook CSF3 interactive play tests, the 4-layer UI testing pyramid (Vitest, Testing Library, axe-core, visual regression), and tree-shakeable NPM distribution packages. Invoke when specifying, designing, implementing, reviewing, testing, or packaging UI components and design system kits.
 license: MIT
 metadata:
   layer: "Layer 6: UI Components & Engineering"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`ui-components-engineering` owns **Layer 6: UI Components & Engineering** of the `dstack` design system architecture. It transforms Layer 3 W3C DTCG design tokens, Layer 5 interaction ergonomics, and WAI-ARIA Authoring Practices Guide (APG) specifications into **verifiable, accessible, tree-shakeable production UI components**.
+`ui-components-engineering` owns **Layer 6: UI Components & Engineering** of the `desforge` design system architecture. It transforms Layer 3 W3C DTCG design tokens, Layer 5 interaction ergonomics, and WAI-ARIA Authoring Practices Guide (APG) specifications into **verifiable, accessible, tree-shakeable production UI components**.
 
 It covers four core engineering pillars:
 1. **3-Tier Component Taxonomy & Anatomy**: Exhaustive anatomical, semantic HTML, ARIA, token-binding, and failure-mode specifications across all **35 canonical components** (13 Primitives, 13 Composites, 9 Complex components), reconciling Brad Frost's Atomic Design for production dependency graphs.

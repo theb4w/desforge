@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dstack.dev/schemas/cookieless-analytics-envelope.schema.json",
+  "$id": "https://desforge.dev/schemas/cookieless-analytics-envelope.schema.json",
   "title": "Cookieless Privacy-First Behavioral Analytics Batch Envelope",
   "description": "Strict PII-free event batch schema for first-party cookieless UX, Core Web Vitals, and A/B experiment exposure telemetry.",
   "type": "object",

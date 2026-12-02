@@ -12,7 +12,7 @@ Starting a design task inside a UI kit, Figma template, or utility-CSS starter i
 
 ### 1.1 Causal Flow Comparison: Default Slop vs. First-Principles Derivation
 
-| Phase | Default Prompt-to-UI Flow (Slop Mode-Collapse) | First-Principles Derivation Flow (`dstack` Standard) |
+| Phase | Default Prompt-to-UI Flow (Slop Mode-Collapse) | First-Principles Derivation Flow (`desforge` Standard) |
 | :--- | :--- | :--- |
 | **Starting Point** | Open a Tailwind or shadcn template; pick dark mode and an accent color from muscle memory. | Lock Brand Immersion Dossier (cultural codes, creative tension pair, competitor saturation map, physical domain artifacts). |
 | **Reference Input** | Glance at 2–3 trending SaaS homepages (Linear, Stripe, Vercel) and imitate surface styling. | Deconstruct 5+ references (`>= 50%` cross-domain non-SaaS) across 6 structural axes to extract abstract grammar rules. |
@@ -79,7 +79,7 @@ A real Creative Thesis acts like a master architectural grid: once chosen, it na
 
 ## 3. Mandatory Divergent Exploration (*Exhaust the Design Space*)
 
-Single-direction convergence on the first idea is the primary operational cause of mediocre, derivative design. Even experienced art directors anchor prematurely on their initial mental image. To break statistical inertia and discover genuinely distinctive brand expression, `dstack` mandates **3 Orthogonal Creative Territories** before locking a direction.
+Single-direction convergence on the first idea is the primary operational cause of mediocre, derivative design. Even experienced art directors anchor prematurely on their initial mental image. To break statistical inertia and discover genuinely distinctive brand expression, `desforge` mandates **3 Orthogonal Creative Territories** before locking a direction.
 
 ### 3.1 Mathematical Definition of Creative Orthogonality
 

@@ -1,6 +1,6 @@
 ---
 name: web-performance-analytics-ab
-description: Layer 7 Web Performance, Privacy-First Analytics, and A/B Experimentation specialist for dstack. Enforces Core Web Vitals p75 thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.10), sub-part diagnostics, WOFF2/fallback font metric overrides, performance budgets, Lighthouse CI and web-vitals RUM; architects cookieless zero-PII behavioral analytics (daily rotating salted hashes, object_action event schemas, rage-click/dead-click/form-abandonment detectors, sendBeacon zero-INP transport); and runs CXL ResearchXL, PXL prioritization, deterministic two-proportion z-test sample sizing, and chi-square SRM integrity gates via ab_sample_size.py. Invoke when auditing UI performance, designing cookieless telemetry, or planning and validating A/B experiments.
+description: Layer 7 Web Performance, Privacy-First Analytics, and A/B Experimentation specialist for desforge. Enforces Core Web Vitals p75 thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.10), sub-part diagnostics, WOFF2/fallback font metric overrides, performance budgets, Lighthouse CI and web-vitals RUM; architects cookieless zero-PII behavioral analytics (daily rotating salted hashes, object_action event schemas, rage-click/dead-click/form-abandonment detectors, sendBeacon zero-INP transport); and runs CXL ResearchXL, PXL prioritization, deterministic two-proportion z-test sample sizing, and chi-square SRM integrity gates via ab_sample_size.py. Invoke when auditing UI performance, designing cookieless telemetry, or planning and validating A/B experiments.
 license: MIT
 metadata:
   layer: "Layer 7: Quality, Accessibility, Performance & Trust"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`web-performance-analytics-ab` owns the performance, behavioral telemetry, and statistical experimentation pillar of **Layer 7: Quality, Accessibility, Performance & Trust** in `dstack`. It turns design and growth hypotheses into verifiable, fast, privacy-preserving engineering systems:
+`web-performance-analytics-ab` owns the performance, behavioral telemetry, and statistical experimentation pillar of **Layer 7: Quality, Accessibility, Performance & Trust** in `desforge`. It turns design and growth hypotheses into verifiable, fast, privacy-preserving engineering systems:
 
 1. **Core Web Vitals & UI Performance (`web.dev` / CrUX p75)**: Enforces p75 field budgets for **LCP (`<= 2.5s`)**, **INP (`<= 200ms`)**, and **CLS (`<= 0.10`)**, sub-part bottleneck diagnosis, WOFF2 font-metric override engineering, composited-only animations, strict JS/CSS/media byte budgets, Lighthouse CI assertions, and `web-vitals/attribution` RUM.
 2. **Privacy-First Cookieless Behavioral Analytics**: Replaces invasive third-party trackers with first-party cookieless telemetry (daily rotating server-side salted SHA-256 hashes discarded at midnight UTC), typed `object_action` event contracts, deterministic UX frustration detectors (Rage Clicks, Dead Clicks, Error Clicks, Form Field Abandonment, Navigation Thrashing), automated PII scrubbing, and zero-INP `navigator.sendBeacon()` transport.

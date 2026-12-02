@@ -1,6 +1,6 @@
 ---
 name: brand-strategy-positioning
-description: Layer 1 Identity & Principles specialist for dstack. Engineers falsifiable design principles (Even Over trade-off pairs), David Aaker brand architecture (Branded House, Sub-Brands, Endorsed, House of Brands, Hybrid), Jennifer Aaker 5-dimension brand personality, all 12 Jungian brand archetypes, April Dunford 5-component strategic positioning, CXL Unique Value Proposition (UVP) above-the-fold hero architecture, and Jobs-to-be-Done (JTBD) with Moesta Four Forces of Progress, Switch Interviews, and Ulwick Outcome-Driven Innovation (ODI) opportunity scoring. Invoke when defining brand identity, writing design principles, choosing multi-brand token architecture, crafting or auditing landing page positioning/UVPs, conducting JTBD research, or mapping switching friction to UI/UX interventions.
+description: Layer 1 Identity & Principles specialist for desforge. Engineers falsifiable design principles (Even Over trade-off pairs), David Aaker brand architecture (Branded House, Sub-Brands, Endorsed, House of Brands, Hybrid), Jennifer Aaker 5-dimension brand personality, all 12 Jungian brand archetypes, April Dunford 5-component strategic positioning, CXL Unique Value Proposition (UVP) above-the-fold hero architecture, and Jobs-to-be-Done (JTBD) with Moesta Four Forces of Progress, Switch Interviews, and Ulwick Outcome-Driven Innovation (ODI) opportunity scoring. Invoke when defining brand identity, writing design principles, choosing multi-brand token architecture, crafting or auditing landing page positioning/UVPs, conducting JTBD research, or mapping switching friction to UI/UX interventions.
 license: MIT
 metadata:
   layer: "Layer 1: Identity & Principles"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`brand-strategy-positioning` owns **Layer 1: Identity & Principles** of the `dstack` design system architecture. It converts business strategy, competitive context, and customer switching dynamics into **verifiable, machine-readable strategic contracts** that directly constrain downstream visual foundations, design tokens, copywriting, information architecture, and conversion engineering.
+`brand-strategy-positioning` owns **Layer 1: Identity & Principles** of the `desforge` design system architecture. It converts business strategy, competitive context, and customer switching dynamics into **verifiable, machine-readable strategic contracts** that directly constrain downstream visual foundations, design tokens, copywriting, information architecture, and conversion engineering.
 
 It covers three foundational disciplines:
 1. **Brand Architecture & Falsifiable Design Principles**: Polarizing "Even Over" trade-off principles, Aaker & Joachimsthaler Brand Relationship Spectrum, Jennifer Aaker's 5 Personality Dimensions (15 facets), all 12 Brand Archetypes, 2x2 visual positioning maps, and Brand-to-Token constraint contracts.

@@ -118,8 +118,8 @@ export class SensoryFeedbackEngine {
   private hapticsEnabled: boolean;
 
   constructor() {
-    this.soundEnabled = this.readPref('dstack:sound-enabled', false);
-    this.hapticsEnabled = this.readPref('dstack:haptics-enabled', true);
+    this.soundEnabled = this.readPref('desforge:sound-enabled', false);
+    this.hapticsEnabled = this.readPref('desforge:haptics-enabled', true);
   }
 
   private readPref(key: string, fallback: boolean): boolean {
@@ -135,12 +135,12 @@ export class SensoryFeedbackEngine {
 
   public setSoundEnabled(enabled: boolean): void {
     this.soundEnabled = enabled;
-    window.localStorage.setItem('dstack:sound-enabled', String(enabled));
+    window.localStorage.setItem('desforge:sound-enabled', String(enabled));
   }
 
   public setHapticsEnabled(enabled: boolean): void {
     this.hapticsEnabled = enabled;
-    window.localStorage.setItem('dstack:haptics-enabled', String(enabled));
+    window.localStorage.setItem('desforge:haptics-enabled', String(enabled));
   }
 
   /** Call inside a direct user gesture (click / pointerdown / keydown). */

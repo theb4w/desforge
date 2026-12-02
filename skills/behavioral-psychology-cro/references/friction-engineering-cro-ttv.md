@@ -137,7 +137,7 @@ interface DraftState {
   workspaceName: string;
 }
 
-const STORAGE_KEY = 'dstack_activation_draft_v1';
+const STORAGE_KEY = 'desforge_activation_draft_v1';
 
 export function useProgressiveActivation(defaultTemplateId: string) {
   const [draft, setDraft] = useState<DraftState>(() => {

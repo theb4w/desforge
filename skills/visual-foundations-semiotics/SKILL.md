@@ -1,6 +1,6 @@
 ---
 name: visual-foundations-semiotics
-description: Layer 2 Visual Foundations specialist for dstack. Translates brand strategy into deterministic visual architecture covering visual language primitives (Wong, Dondis, Bauhaus, Swiss Style), visual semiotics (Peirce, Saussure, Barthes), all 12 Gestalt perception laws, editorial typography and modular/fluid clamp() type scales (Bringhurst, Lupton, Ruder, Tim Brown), perceptual color systems in OKLCH with WCAG 2.2 and APCA contrast plus CVD simulation, responsive grid systems and eye-tracking patterns, and physical elevation, borders, opacity, and depth surfaces. Enforces mandatory Python verification gates via generate_type_scale.py and check_color_contrast.py. Invoke when designing visual systems, auditing visual hierarchy, building typography scales, defining OKLCH palettes, checking color contrast, architecting layout grids, or engineering surface elevation.
+description: Layer 2 Visual Foundations specialist for desforge. Translates brand strategy into deterministic visual architecture covering visual language primitives (Wong, Dondis, Bauhaus, Swiss Style), visual semiotics (Peirce, Saussure, Barthes), all 12 Gestalt perception laws, editorial typography and modular/fluid clamp() type scales (Bringhurst, Lupton, Ruder, Tim Brown), perceptual color systems in OKLCH with WCAG 2.2 and APCA contrast plus CVD simulation, responsive grid systems and eye-tracking patterns, and physical elevation, borders, opacity, and depth surfaces. Enforces mandatory Python verification gates via generate_type_scale.py and check_color_contrast.py. Invoke when designing visual systems, auditing visual hierarchy, building typography scales, defining OKLCH palettes, checking color contrast, architecting layout grids, or engineering surface elevation.
 license: MIT
 metadata:
   layer: "Layer 2: Visual Foundations"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`visual-foundations-semiotics` owns **Layer 2: Visual Foundations** of the `dstack` design system architecture. It converts Layer 1 strategic constraints (brand personality, design principles, voice, and behavioral intent) into **mathematically verifiable visual architecture** that governs Layer 3 design tokens, Layer 4 brand assets, and Layer 6 UI component engineering.
+`visual-foundations-semiotics` owns **Layer 2: Visual Foundations** of the `desforge` design system architecture. It converts Layer 1 strategic constraints (brand personality, design principles, voice, and behavioral intent) into **mathematically verifiable visual architecture** that governs Layer 3 design tokens, Layer 4 brand assets, and Layer 6 UI component engineering.
 
 It encompasses four rigorous visual engineering disciplines across six reference manuals and two deterministic Python verification scripts:
 1. **Visual Language, Semiotics & Gestalt Perception**: Bauhaus and Swiss Style visual primitives, compositional balance, visual weight, Peircean/Saussurean/Barthesian semiotics, and all 12 Gestalt perceptual grouping laws with cue-strength precedence.

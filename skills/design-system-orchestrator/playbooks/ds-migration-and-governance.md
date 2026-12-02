@@ -16,7 +16,7 @@ Invoke this playbook when:
 Before starting Phase 1, confirm:
 - **Repository & Design File Access:** Read access to target frontend repositories (web/mobile) and Figma libraries to collect objective baseline metrics.
 - **Executive & Engineering Sponsorship:** Agreed incremental migration budget (strangler-fig coexistence rather than a risky "big bang" rewrite).
-- **Target Architecture:** 8-layer `dstack` architecture (Identity & Voice -> Visual Foundations -> W3C DTCG Tokens -> Brand Assets -> Interaction & Ergonomics -> IA & Patterns -> UI Components -> Governance & Telemetry).
+- **Target Architecture:** 8-layer `desforge` architecture (Identity & Voice -> Visual Foundations -> W3C DTCG Tokens -> Brand Assets -> Interaction & Ergonomics -> IA & Patterns -> UI Components -> Governance & Telemetry).
 
 ## Phase-Gate Overview
 

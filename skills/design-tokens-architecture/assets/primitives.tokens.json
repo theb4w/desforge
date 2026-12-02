@@ -1,222 +1,222 @@
 {
-  "$description": "Tier 1 Primitive (Global/Core) W3C DTCG design tokens for dstack. Context-free option palette; never referenced directly by component CSS.",
+  "$description": "Tier 1 Primitive (Global/Core) W3C DTCG design tokens for desforge. Context-free option palette; never referenced directly by component CSS.",
   "color": {
     "$type": "color",
     "neutral": {
       "0": {
         "$value": "#ffffff",
         "$description": "Pure white neutral anchor.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(100% 0 0)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(100% 0 0)" } }
       },
       "50": {
         "$value": "#f8fafc",
         "$description": "Lightest cool-neutral surface step.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(98.4% 0.003 247.86)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(98.4% 0.003 247.86)" } }
       },
       "100": {
         "$value": "#f1f5f9",
         "$description": "Subtle light surface fill.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(96.8% 0.007 247.90)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(96.8% 0.007 247.90)" } }
       },
       "200": {
         "$value": "#e2e8f0",
         "$description": "Subtle hairline border in light mode.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(92.9% 0.013 255.51)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(92.9% 0.013 255.51)" } }
       },
       "300": {
         "$value": "#cbd5e1",
         "$description": "Standard control border in light mode.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(86.9% 0.022 252.89)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(86.9% 0.022 252.89)" } }
       },
       "400": {
         "$value": "#94a3b8",
         "$description": "Muted icon and secondary dark-mode ink.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(70.4% 0.040 256.79)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(70.4% 0.040 256.79)" } }
       },
       "500": {
         "$value": "#64748b",
         "$description": "Mid-tone slate for muted text on light surfaces.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(55.4% 0.046 257.42)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(55.4% 0.046 257.42)" } }
       },
       "600": {
         "$value": "#475569",
         "$description": "Secondary body ink on light surfaces (WCAG AA >= 7:1 on white).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(44.6% 0.043 257.28)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(44.6% 0.043 257.28)" } }
       },
       "700": {
         "$value": "#334155",
         "$description": "Strong border in dark mode and high-contrast secondary ink in light mode.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(37.2% 0.044 257.29)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(37.2% 0.044 257.29)" } }
       },
       "800": {
         "$value": "#1e293b",
         "$description": "Elevated dark-mode surface (Step +2).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(27.9% 0.041 260.03)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(27.9% 0.041 260.03)" } }
       },
       "900": {
         "$value": "#0f172a",
         "$description": "Primary light-mode ink and dark-mode elevated surface (Step +1).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(20.8% 0.042 265.75)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(20.8% 0.042 265.75)" } }
       },
       "950": {
         "$value": "#090d16",
         "$description": "Base dark-mode canvas avoiding pure #000000 halation.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(15.2% 0.025 264.10)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(15.2% 0.025 264.10)" } }
       }
     },
     "brand": {
       "50": {
         "$value": "#eef2ff",
         "$description": "Brand tint surface for light mode.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(96.2% 0.018 272.31)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(96.2% 0.018 272.31)" } }
       },
       "100": {
         "$value": "#e0e7ff",
         "$description": "Brand subtle fill.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(93.0% 0.034 272.79)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(93.0% 0.034 272.79)" } }
       },
       "300": {
         "$value": "#a5b4fc",
         "$description": "Desaturated brand highlight for dark-mode text and focus rings.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(78.5% 0.115 274.71)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(78.5% 0.115 274.71)" } }
       },
       "400": {
         "$value": "#818cf8",
         "$description": "Dark-mode primary interactive accent.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(67.3% 0.182 276.94)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(67.3% 0.182 276.94)" } }
       },
       "500": {
         "$value": "#6366f1",
         "$description": "Mid-chroma indigo accent for dark-mode interactive hover.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(58.5% 0.233 277.12)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(58.5% 0.233 277.12)" } }
       },
       "600": {
         "$value": "#4f46e5",
         "$description": "Primary light-mode interactive fill (>= 6.2:1 against white).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(51.1% 0.262 276.97)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(51.1% 0.262 276.97)" } }
       },
       "700": {
         "$value": "#4338ca",
         "$description": "Primary light-mode hover fill.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(45.7% 0.240 277.02)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(45.7% 0.240 277.02)" } }
       },
       "800": {
         "$value": "#3730a3",
         "$description": "Primary light-mode active/pressed fill.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(39.8% 0.195 277.37)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(39.8% 0.195 277.37)" } }
       }
     },
     "success": {
       "50": {
         "$value": "#ecfdf5",
         "$description": "Light-mode success banner background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(97.9% 0.021 166.11)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(97.9% 0.021 166.11)" } }
       },
       "300": {
         "$value": "#6ee7b7",
         "$description": "Dark-mode success foreground.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(84.5% 0.143 164.98)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(84.5% 0.143 164.98)" } }
       },
       "600": {
         "$value": "#059669",
         "$description": "Success border and icon color.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(59.6% 0.145 163.23)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(59.6% 0.145 163.23)" } }
       },
       "700": {
         "$value": "#047857",
         "$description": "Light-mode success text (>= 5.4:1 on white).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(50.8% 0.118 165.61)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(50.8% 0.118 165.61)" } }
       },
       "950": {
         "$value": "#052e16",
         "$description": "Dark-mode success surface background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(26.6% 0.065 152.93)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(26.6% 0.065 152.93)" } }
       }
     },
     "warning": {
       "50": {
         "$value": "#fffbeb",
         "$description": "Light-mode warning banner background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(98.7% 0.022 95.28)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(98.7% 0.022 95.28)" } }
       },
       "300": {
         "$value": "#fcd34d",
         "$description": "Dark-mode warning foreground.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(87.9% 0.169 91.61)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(87.9% 0.169 91.61)" } }
       },
       "600": {
         "$value": "#d97706",
         "$description": "Warning border and icon accent.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(66.6% 0.179 58.32)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(66.6% 0.179 58.32)" } }
       },
       "800": {
         "$value": "#92400e",
         "$description": "Light-mode warning text (>= 7.1:1 on warning-50).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(47.3% 0.137 46.20)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(47.3% 0.137 46.20)" } }
       },
       "950": {
         "$value": "#451a03",
         "$description": "Dark-mode warning surface background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(27.9% 0.077 45.64)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(27.9% 0.077 45.64)" } }
       }
     },
     "danger": {
       "50": {
         "$value": "#fef2f2",
         "$description": "Light-mode error banner background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(97.1% 0.013 17.38)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(97.1% 0.013 17.38)" } }
       },
       "300": {
         "$value": "#fca5a5",
         "$description": "Dark-mode danger foreground.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(80.8% 0.114 19.57)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(80.8% 0.114 19.57)" } }
       },
       "500": {
         "$value": "#ef4444",
         "$description": "Dark-mode destructive action fill.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(63.7% 0.237 25.33)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(63.7% 0.237 25.33)" } }
       },
       "600": {
         "$value": "#dc2626",
         "$description": "Light-mode destructive button fill (>= 4.8:1 against white).",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(57.7% 0.245 27.33)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(57.7% 0.245 27.33)" } }
       },
       "700": {
         "$value": "#b91c1c",
         "$description": "Light-mode destructive hover fill and error text.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(50.5% 0.213 27.52)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(50.5% 0.213 27.52)" } }
       },
       "950": {
         "$value": "#450a0a",
         "$description": "Dark-mode error surface background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(25.8% 0.092 26.04)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(25.8% 0.092 26.04)" } }
       }
     },
     "info": {
       "50": {
         "$value": "#eff6ff",
         "$description": "Light-mode info banner background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(97.0% 0.014 254.60)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(97.0% 0.014 254.60)" } }
       },
       "300": {
         "$value": "#93c5fd",
         "$description": "Dark-mode info foreground.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(80.9% 0.105 251.81)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(80.9% 0.105 251.81)" } }
       },
       "600": {
         "$value": "#2563eb",
         "$description": "Info border and icon color.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(54.6% 0.245 262.88)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(54.6% 0.245 262.88)" } }
       },
       "700": {
         "$value": "#1d4ed8",
         "$description": "Light-mode info text.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(48.8% 0.243 264.38)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(48.8% 0.243 264.38)" } }
       },
       "950": {
         "$value": "#172554",
         "$description": "Dark-mode info surface background.",
-        "$extensions": { "com.dstack.color": { "oklch": "oklch(28.2% 0.091 267.94)" } }
+        "$extensions": { "com.desforge.color": { "oklch": "oklch(28.2% 0.091 267.94)" } }
       }
     },
     "alpha": {

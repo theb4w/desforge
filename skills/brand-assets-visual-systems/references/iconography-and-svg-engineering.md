@@ -111,7 +111,7 @@ In Right-to-Left locales (`ar`, `he`, `fa`, `ur`), reading and temporal progress
 Every source SVG exported from Figma or Illustrator contains bloated editor metadata, redundant groups, excessive decimal precision, and hardcoded hex fills. Run SVGO deterministically in CI before bundling:
 
 ```js
-// svgo.config.mjs — dstack Canonical Icon Optimization Pipeline
+// svgo.config.mjs — desforge Canonical Icon Optimization Pipeline
 export default {
   multipass: true,
   js2svg: { indent: 2, pretty: false },
@@ -174,7 +174,7 @@ SVG is an executable XML dialect capable of full DOM access and XSS when rendere
 | **Tree-Shakeable React/TS SVG Components** | Optimal: only imported icons enter the JS chunk (`~150–400 B` gzipped each) | Full `currentColor`, CSS vars, duotone, CSS transitions | Full ARIA control, zero FOUT, crisp subpixel rendering | **Recommended Default** for SPAs and component libraries |
 | **Inline/Same-Origin SVG `<symbol>` Sprite** | Single cached `.svg` file; tiny HTML `<use href="/sprite.svg#icon-id">` | Full `currentColor` + CSS custom properties across shadow boundary | Full ARIA control, zero JS runtime overhead | **Recommended** for MPA/SSR/static sites with `>= 40` shared icons |
 | **External `<img src="icon.svg">`** | Browser-cached; sandboxed (scripts disabled) | Cannot inherit `currentColor` or CSS tokens | Native `alt` support; no DOM bloat | Use ONLY for multi-color brand illustrations or third-party logos |
-| **Icon Fonts (`@font-face` PUA glyphs)** | Loads entire unused glyph sheet (`50–250 KB`) | Monochrome only; broken baseline alignment | **Fails:** FOUT renders tofu boxes (`□`); screen readers speak PUA gibberish; breaks when users override fonts for dyslexia (OpenDyslexic) | **Prohibited** in `dstack` |
+| **Icon Fonts (`@font-face` PUA glyphs)** | Loads entire unused glyph sheet (`50–250 KB`) | Monochrome only; broken baseline alignment | **Fails:** FOUT renders tofu boxes (`□`); screen readers speak PUA gibberish; breaks when users override fonts for dyslexia (OpenDyslexic) | **Prohibited** in `desforge` |
 
 ---
 

@@ -1,6 +1,6 @@
 # A/B Experimentation Manual (CXL Institute, Unbounce & Kohavi)
 
-This reference establishes the rigorous conversion research, hypothesis engineering, prioritization, statistical power calculation, and experiment validity gates for `dstack`. Grounded in **CXL Institute** (Peep Laja, Ton Wesseling, Georgi Georgiev), **Unbounce** conversion methodology, and **Kohavi, Tang & Xu** (*Trustworthy Online Controlled Experiments*), it eliminates guesswork, underpowered tests, and false-positive shipping decisions.
+This reference establishes the rigorous conversion research, hypothesis engineering, prioritization, statistical power calculation, and experiment validity gates for `desforge`. Grounded in **CXL Institute** (Peep Laja, Ton Wesseling, Georgi Georgiev), **Unbounce** conversion methodology, and **Kohavi, Tang & Xu** (*Trustworthy Online Controlled Experiments*), it eliminates guesswork, underpowered tests, and false-positive shipping decisions.
 
 **Mandatory Tool Gate**: Before approving or launching ANY A/B experiment brief, run `python -B skills/web-performance-analytics-ab/scripts/ab_sample_size.py` to compute deterministic sample size, test duration, and post-launch Sample Ratio Mismatch (SRM) integrity.
 

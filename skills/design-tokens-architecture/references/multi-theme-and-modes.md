@@ -207,7 +207,7 @@ To eliminate the Flash of Unstyled / Wrong Theme (FOUC) before hydration in SSR/
 <script>
   (function () {
     try {
-      var stored = localStorage.getItem("dstack-theme");
+      var stored = localStorage.getItem("desforge-theme");
       var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       var theme = stored === "light" || stored === "dark" ? stored : (prefersDark ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);

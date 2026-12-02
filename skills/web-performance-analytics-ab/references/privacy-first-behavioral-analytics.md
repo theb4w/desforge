@@ -1,6 +1,6 @@
 # Privacy-First Cookieless Behavioral Analytics Engineering
 
-This reference defines the architecture, behavioral event taxonomy, UX frustration detection algorithms, PII-free schema enforcement, and zero-INP transport rules for `dstack` analytics. Product analytics must measure real user value and interface friction without compromising privacy, violating LGPD/GDPR parity, or degrading Core Web Vitals.
+This reference defines the architecture, behavioral event taxonomy, UX frustration detection algorithms, PII-free schema enforcement, and zero-INP transport rules for `desforge` analytics. Product analytics must measure real user value and interface friction without compromising privacy, violating LGPD/GDPR parity, or degrading Core Web Vitals.
 
 ---
 

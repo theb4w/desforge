@@ -1,6 +1,6 @@
 ---
 name: information-architecture-patterns
-description: Layer 5/6 Information Architecture, Navigation, Forms, Screen States & Core Flows specialist for dstack. Architects Rosenfeld/Morville/Arango IA systems (Organization, Labeling, Navigation, Search), Wurman LATCH, Dan Klyn Ontology/Taxonomy/Choreography, Alan Cooper Mental Models, Pirolli & Card Information Scent, Card Sorting and Tree Testing, HTML5 semantic landmarks, navigation patterns (Top Bar, Collapsible Sidebar/Rail, Bottom Tab Bar, Breadcrumbs, Tabs, Cmd+K Command Palette, Pagination vs. Load More vs. Infinite Scroll), 7 canonical page templates, Baymard/Wroblewski single-column forms with Reward-Early-Punish-Late validation, Postel permissive parsing, WCAG 1.3.5 autocomplete/inputmode, all 7 Mandatory Screen States (Ideal, Empty, Loading, Partial, Error, Offline, Permission Denied), and all 4 Core Flows (Auth, Onboarding, Faceted Search, Checkout). Invoke for sitemaps, navigation, layouts, forms, or screen state specs.
+description: Layer 5/6 Information Architecture, Navigation, Forms, Screen States & Core Flows specialist for desforge. Architects Rosenfeld/Morville/Arango IA systems (Organization, Labeling, Navigation, Search), Wurman LATCH, Dan Klyn Ontology/Taxonomy/Choreography, Alan Cooper Mental Models, Pirolli & Card Information Scent, Card Sorting and Tree Testing, HTML5 semantic landmarks, navigation patterns (Top Bar, Collapsible Sidebar/Rail, Bottom Tab Bar, Breadcrumbs, Tabs, Cmd+K Command Palette, Pagination vs. Load More vs. Infinite Scroll), 7 canonical page templates, Baymard/Wroblewski single-column forms with Reward-Early-Punish-Late validation, Postel permissive parsing, WCAG 1.3.5 autocomplete/inputmode, all 7 Mandatory Screen States (Ideal, Empty, Loading, Partial, Error, Offline, Permission Denied), and all 4 Core Flows (Auth, Onboarding, Faceted Search, Checkout). Invoke for sitemaps, navigation, layouts, forms, or screen state specs.
 license: MIT
 metadata:
   layer: "Layer 5: Interaction, Ergonomics & Information Architecture"
@@ -12,7 +12,7 @@ metadata:
 
 ## 1. Role & Scope
 
-`information-architecture-patterns` owns **Information Architecture, Navigation Systems, Page Templates, Form Engineering, Screen States, and Core User Flows** within the `dstack` design system architecture. It bridges strategic brand/behavioral intent from Layer 1 and interaction ergonomics from Layer 5 into verifiable structural blueprints that Layer 6 UI components and engineering teams implement without ambiguity.
+`information-architecture-patterns` owns **Information Architecture, Navigation Systems, Page Templates, Form Engineering, Screen States, and Core User Flows** within the `desforge` design system architecture. It bridges strategic brand/behavioral intent from Layer 1 and interaction ergonomics from Layer 5 into verifiable structural blueprints that Layer 6 UI components and engineering teams implement without ambiguity.
 
 It covers four core domains:
 1. **Information Architecture & Mental Models**: Rosenfeld, Morville & Arango's four IA systems (Organization, Labeling, Navigation, Search), Wurman's LATCH, Dan Klyn's Ontology/Taxonomy/Choreography triad, Alan Cooper's Mental vs. Implementation vs. Represented Models, Pirolli & Card's Information Scent, and empirical Card Sorting / Tree Testing release gates.

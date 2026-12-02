@@ -2,7 +2,7 @@
 
 **AI Design Slop** is the predictable visual, typographic, structural, verbal, and interactive homogenization produced when large language models or hurried teams generate interfaces from unanchored statistical priors instead of brand truth, cross-domain research, and first-principles visual craft.
 
-This manual provides the exhaustive `dstack` classification across all **6 Slop Domains**, maps every pattern directly to deterministic rules in `scripts/audit_design_slop.py`, demonstrates concrete **Bad (AI Slop)** versus **Good (Reference-Grounded Original Craft)** code and copy, and defines non-negotiable remediation protocols.
+This manual provides the exhaustive `desforge` classification across all **6 Slop Domains**, maps every pattern directly to deterministic rules in `scripts/audit_design_slop.py`, demonstrates concrete **Bad (AI Slop)** versus **Good (Reference-Grounded Original Craft)** code and copy, and defines non-negotiable remediation protocols.
 
 ---
 
@@ -510,7 +510,7 @@ function SensorLedger({ state, rows, onRetry }: SensorLedgerProps) {
 
 ## 8. Master Anti-Slop Kill-List & Deterministic Audit Gate
 
-All deliverables passing through `dstack` MUST execute `python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py <targets> --check-lineage <docs-dir>` and clear **Score >= 80 / 100** with **Lineage = PASS**.
+All deliverables passing through `desforge` MUST execute `python -B skills/creative-direction-anti-slop/scripts/audit_design_slop.py <targets> --check-lineage <docs-dir>` and clear **Score >= 80 / 100** with **Lineage = PASS**.
 
 | Slop Domain | Deterministic Rule Code | Primary Automated Signal | Max Penalty | Remediation Action |
 | :--- | :--- | :--- | :---: | :--- |

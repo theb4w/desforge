@@ -140,7 +140,7 @@ To satisfy the controller's burden of proof (LGPD Art. 8 §2º), every grant, mo
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dstack.dev/schemas/lgpd-consent-receipt.v1.json",
+  "$id": "https://desforge.dev/schemas/lgpd-consent-receipt.v1.json",
   "title": "LGPD Verifiable Consent Receipt",
   "type": "object",
   "additionalProperties": false,

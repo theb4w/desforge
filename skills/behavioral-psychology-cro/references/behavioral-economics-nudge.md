@@ -139,7 +139,7 @@ Where a target **Behavior ($B$)** occurs if and only if **Motivation ($M$)**, **
 
 Cass Sunstein (*Sludge*, 2021) and Richard Thaler (2018) define **Sludge** as excessive, unjustified friction — or manipulative choice architecture — that obstructs users from acting in their own best interest (e.g., hard-to-cancel subscriptions, obscured opt-outs, drip pricing, confirmshaming, pre-checked upsells).
 
-Every behavioral pattern shipped in `dstack` MUST pass all **5 criteria** below. Failing **any single criterion** classifies the pattern as **Sludge** and blocks release:
+Every behavioral pattern shipped in `desforge` MUST pass all **5 criteria** below. Failing **any single criterion** classifies the pattern as **Sludge** and blocks release:
 
 | # | Litmus Criterion | Ethical Nudge (PASS) | Manipulative Sludge (FAIL / BLOCK) |
 | :-: | :--- | :--- | :--- |

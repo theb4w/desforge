@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic validator for the dstack Agent Plugin repository.
+"""Deterministic validator for the desforge Agent Plugin repository.
 
 Uses Python 3 standard library only (zero external dependencies) and runs
 cleanly on both Windows and POSIX platforms.
@@ -126,6 +126,11 @@ class SkillSpec:
 
 CANONICAL_SKILLS: tuple[SkillSpec, ...] = (
     SkillSpec(
+        name="desforge-mode",
+        layers=("Cross-Layer Orchestration",),
+        disciplines=(),
+    ),
+    SkillSpec(
         name="design-system-orchestrator",
         layers=("Cross-Layer Orchestration",),
         disciplines=(),
@@ -136,6 +141,8 @@ CANONICAL_SKILLS: tuple[SkillSpec, ...] = (
             "component-spec-to-code.md",
             "ui-ux-full-audit.md",
             "ds-migration-and-governance.md",
+            "improve-and-redesign.md",
+            "design-exploration-prototype.md",
         ),
     ),
     SkillSpec(
@@ -1515,6 +1522,32 @@ def validate_coverage_manifest(
                     "Missing or empty required assets directory.",
                 )
 
+    # Explicit check confirming delegated worker prompt skills/desforge-mode/worker.md exists and is non-empty
+    desforge_mode_dir = root / "skills" / "desforge-mode"
+    worker_md = desforge_mode_dir / "worker.md"
+    worker_rel = "skills/desforge-mode/worker.md"
+    if not desforge_mode_dir.is_dir() and allow_pending:
+        report.add(
+            "coverage",
+            "pending",
+            worker_rel,
+            "Deferred check for 'skills/desforge-mode/worker.md' while skill 'desforge-mode' is pending.",
+        )
+    elif worker_md.is_file() and worker_md.stat().st_size > 0 and read_text_utf8(worker_md).strip():
+        report.add(
+            "coverage",
+            "pass",
+            worker_rel,
+            f"Present and non-empty delegated worker prompt ({worker_md.stat().st_size} bytes).",
+        )
+    else:
+        report.add(
+            "coverage",
+            "fail",
+            worker_rel,
+            "Missing or empty required delegated worker prompt 'skills/desforge-mode/worker.md'.",
+        )
+
     # Layer and discipline coverage summary checks
     missing_layers = [layer for layer in CANONICAL_LAYERS if layer not in covered_layers]
     if missing_layers:
@@ -1572,7 +1605,7 @@ def validate_coverage_manifest(
 
 
 def print_text_report(report: ValidationReport, coverage: dict[str, Any]) -> None:
-    print(f"dstack Plugin Validator ({report.mode} mode)")
+    print(f"desforge Plugin Validator ({report.mode} mode)")
     print(f"Repository root: {report.root}")
     print("-" * 78)
 
@@ -1627,7 +1660,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="validate-plugin.py",
         description=(
-            "Deterministic validator for the dstack Agent Plugin repository "
+            "Deterministic validator for the desforge Agent Plugin repository "
             "(Agent Plugins 1.0.0 schema, Claude Code mirror, agentskills.io frontmatter, "
             "relative links, depth/hygiene gates, Python syntax, and full coverage manifest)."
         ),
