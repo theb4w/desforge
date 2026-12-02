@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dstack",
+  "version": "1.1.0",
+  "description": "A skill suite for crafting original, non-generic interfaces with consistency, craft judgment, and clear engineering handoff — grounding brand design and UI/UX in cultural study, cross-domain reference deconstruction, foundational principles, W3C DTCG tokens, accessible components, and verifiable specifications to defeat AI design slop.",
+  "author": {
+    "name": "dstack Contributors"
+  },
+  "homepage": "https://github.com/theb4w/desforge",
+  "repository": "https://github.com/theb4w/desforge",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "ui-ux",
+    "brand-design",
+    "anti-ai-slop",
+    "creative-direction",
+    "brand-research",
+    "visual-research",
+    "design-tokens",
+    "w3c-dtcg",
+    "wcag-2-2",
+    "accessibility",
+    "cro",
+    "behavioral-psychology",
+    "hci",
+    "interaction-design",
+    "information-architecture",
+    "component-engineering",
+    "core-web-vitals",
+    "lgpd",
+    "privacy-by-design",
+    "ux-writing",
+    "visual-foundations"
+  ]
+}

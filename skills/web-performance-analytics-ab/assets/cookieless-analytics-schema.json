@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dstack.dev/schemas/cookieless-analytics-envelope.schema.json",
+  "title": "Cookieless Privacy-First Behavioral Analytics Batch Envelope",
+  "description": "Strict PII-free event batch schema for first-party cookieless UX, Core Web Vitals, and A/B experiment exposure telemetry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "site_id", "events"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "site_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 25,
+      "items": {
+        "$ref": "#/$defs/analytics_event"
+      }
+    }
+  },
+  "$defs": {
+    "forbidden_pii_keys": {
+      "type": "object",
+      "not": {
+        "anyOf": [
+          { "required": ["email"] },
+          { "required": ["phone"] },
+          { "required": ["name"] },
+          { "required": ["full_name"] },
+          { "required": ["cpf"] },
+          { "required": ["ssn"] },
+          { "required": ["address"] },
+          { "required": ["ip"] },
+          { "required": ["ip_address"] },
+          { "required": ["password"] },
+          { "required": ["token"] },
+          { "required": ["credit_card"] },
+          { "required": ["user_id"] },
+          { "required": ["raw_input"] }
+        ]
+      }
+    },
+    "base_envelope_fields": {
+      "schema_version": {
+        "const": "1.0.0"
+      },
+      "ts_ms": {
+        "type": "integer",
+        "minimum": 1700000000000,
+        "maximum": 4102444800000
+      },
+      "route_pattern": {
+        "type": "string",
+        "pattern": "^/[A-Za-z0-9/_:-]{0,127}$"
+      },
+      "viewport_bucket": {
+        "type": "string",
+        "enum": ["xs", "sm", "md", "lg", "xl"]
+      }
+    },
+    "analytics_event": {
+      "oneOf": [
+        { "$ref": "#/$defs/page_viewed_event" },
+        { "$ref": "#/$defs/funnel_step_completed_event" },
+        { "$ref": "#/$defs/feature_interacted_event" },
+        { "$ref": "#/$defs/frustration_detected_event" },
+        { "$ref": "#/$defs/form_field_abandoned_event" },
+        { "$ref": "#/$defs/cwv_metric_reported_event" },
+        { "$ref": "#/$defs/experiment_exposed_event" }
+      ]
+    },
+    "page_viewed_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "page_viewed" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["referrer_domain"],
+              "properties": {
+                "referrer_domain": {
+                  "type": ["string", "null"],
+                  "maxLength": 120
+                },
+                "utm_source": { "type": "string", "maxLength": 64 },
+                "utm_medium": { "type": "string", "maxLength": 64 },
+                "utm_campaign": { "type": "string", "maxLength": 64 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "funnel_step_completed_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "funnel_step_completed" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["funnel_id", "stage", "step_index", "step_name", "elapsed_ms"],
+              "properties": {
+                "funnel_id": { "type": "string", "pattern": "^[a-z0-9_-]{2,64}$" },
+                "stage": {
+                  "type": "string",
+                  "enum": ["landing", "value_interaction", "setup_moment", "aha_moment", "habit_moment"]
+                },
+                "step_index": { "type": "integer", "minimum": 1, "maximum": 50 },
+                "step_name": { "type": "string", "pattern": "^[a-z0-9_-]{2,64}$" },
+                "elapsed_ms": { "type": "integer", "minimum": 0, "maximum": 3600000 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "feature_interacted_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "feature_interacted" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["feature_id", "action_type"],
+              "properties": {
+                "feature_id": { "type": "string", "pattern": "^[a-z0-9_-]{2,64}$" },
+                "action_type": {
+                  "type": "string",
+                  "enum": ["open", "apply", "toggle", "submit", "export", "dismiss"]
+                },
+                "duration_ms": { "type": "integer", "minimum": 0, "maximum": 3600000 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "frustration_detected_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "frustration_detected" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["frustration_kind", "target_selector", "occurrence_count", "window_ms"],
+              "properties": {
+                "frustration_kind": {
+                  "type": "string",
+                  "enum": ["rage_click", "dead_click", "error_click", "navigation_thrash"]
+                },
+                "target_selector": { "type": "string", "minLength": 1, "maxLength": 120 },
+                "occurrence_count": { "type": "integer", "minimum": 1, "maximum": 100 },
+                "window_ms": { "type": "integer", "minimum": 50, "maximum": 60000 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "form_field_abandoned_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "form_field_abandoned" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["form_id", "field_id", "refill_count", "validation_error_count", "focus_duration_ms"],
+              "properties": {
+                "form_id": { "type": "string", "pattern": "^[a-z0-9_-]{2,64}$" },
+                "field_id": { "type": "string", "pattern": "^[a-z0-9_-]{2,64}$" },
+                "refill_count": { "type": "integer", "minimum": 0, "maximum": 50 },
+                "validation_error_count": { "type": "integer", "minimum": 0, "maximum": 50 },
+                "focus_duration_ms": { "type": "integer", "minimum": 0, "maximum": 600000 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "cwv_metric_reported_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "cwv_metric_reported" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["metric_name", "value", "rating", "navigation_type", "attribution_target"],
+              "properties": {
+                "metric_name": { "type": "string", "enum": ["LCP", "INP", "CLS", "TTFB"] },
+                "value": { "type": "number", "minimum": 0, "maximum": 60000 },
+                "rating": { "type": "string", "enum": ["good", "needs-improvement", "poor"] },
+                "navigation_type": { "type": "string", "maxLength": 32 },
+                "attribution_target": { "type": "string", "maxLength": 120 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "experiment_exposed_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ts_ms", "route_pattern", "viewport_bucket", "event_name", "properties"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "ts_ms": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+        "route_pattern": { "type": "string", "pattern": "^/[A-Za-z0-9/_:-]{0,127}$" },
+        "viewport_bucket": { "type": "string", "enum": ["xs", "sm", "md", "lg", "xl"] },
+        "event_name": { "const": "experiment_exposed" },
+        "properties": {
+          "allOf": [
+            { "$ref": "#/$defs/forbidden_pii_keys" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["experiment_id", "variant_id", "assignment_source"],
+              "properties": {
+                "experiment_id": { "type": "string", "pattern": "^exp-[a-z0-9-]{3,48}$" },
+                "variant_id": { "type": "string", "pattern": "^[a-z0-9_-]{2,32}$" },
+                "assignment_source": { "type": "string", "enum": ["edge", "server"] }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

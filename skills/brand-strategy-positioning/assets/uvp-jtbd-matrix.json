@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "artifact": "uvp-jtbd-matrix",
+    "version": "1.0.0",
+    "product": "Veridian Ledger",
+    "category_frame": "Automated Multi-Entity Close & Reconciliation Platform for SaaS Finance Teams",
+    "methodology": [
+      "Dunford 5-Component Positioning",
+      "CXL Unique Value Proposition",
+      "Moesta Four Forces of Progress",
+      "Ulwick Outcome-Driven Innovation (ODI)"
+    ]
+  },
+  "positioning_summary": {
+    "competitive_alternatives": [
+      "Manual multi-tab Excel reconciliation workbooks",
+      "Legacy ERP add-ons requiring 4-month consultant implementation",
+      "Temporary month-end accounting contractors"
+    ],
+    "unique_attributes": [
+      "Real-time bi-directional NetSuite, Stripe, and bank ledger sync",
+      "Deterministic line-item matching engine with cryptographic audit lineage",
+      "Zero-risk read-only OAuth sandbox mode connecting in 90 seconds"
+    ],
+    "value_themes": [
+      "Close multi-entity monthly books in 2 days instead of 12",
+      "Eliminate 98.4% of manual journal-entry variance errors",
+      "Generate external-auditor-ready reconciliation trails automatically"
+    ],
+    "best_fit_segment": "Controllers and VPs of Finance at Series B-D B2B SaaS companies with 3-15 legal entities running NetSuite and Stripe"
+  },
+  "jobs_to_be_done": [
+    {
+      "job_id": "JTBD-01",
+      "job_story": "When month-end close begins across 5+ subsidiaries with mismatched Stripe payouts and bank statements, I want to automatically match and flag every variance with line-item provenance, so I can close books in 2 days and present audit-ready numbers to the CFO without late-night spreadsheet stress.",
+      "dimensions": {
+        "functional": "Reconcile multi-entity, multi-currency payment processor payouts against bank deposits and ERP general ledger accounts.",
+        "emotional": "Feel complete confidence that no hidden formula error will embarrass the finance team during board or auditor reviews.",
+        "social": "Be recognized by the CFO, executive team, and external auditors as a rigorous, proactive financial controller.",
+        "consumption_chain": [
+          "Evaluate via read-only sandbox without IT ticket delays",
+          "Import historical NetSuite chart of accounts in under 5 minutes",
+          "Export signed PDF and CSV audit packages for external auditors",
+          "Cancel or export full raw ledger archive cleanly with zero lock-in"
+        ]
+      },
+      "four_forces": {
+        "push": [
+          "Monthly close drags past business day 12, delaying board reporting",
+          "Silent Excel VLOOKUP breaks caused a $42K revenue recognition restatement last quarter"
+        ],
+        "pull": [
+          "Automated daily continuous reconciliation across NetSuite and Stripe",
+          "One-click auditor-ready variance lineage per journal entry"
+        ],
+        "anxiety": [
+          "Fear that an automated tool will post corrupt journal entries into production NetSuite",
+          "Concern that setup will require 3 months of engineering and ERP consultant hours"
+        ],
+        "habit": [
+          "Existing team muscle memory around legacy Excel close checklists",
+          "Sunk cost of custom macros maintained by senior accountants"
+        ],
+        "ui_ux_interventions": {
+          "amplify_push": "Interactive close-delay cost estimator anchored to entity count and monthly transaction volume",
+          "amplify_pull": "Annotated live reconciliation diff preview directly above the fold showing exact Stripe-to-NetSuite match lineage",
+          "neutralize_anxiety": "Read-only OAuth sandbox default (zero write permissions until explicitly promoted), SOC 2 Type II badge at form boundary, one-click dry-run journal preview",
+          "neutralize_habit": "One-click Excel close-checklist importer and familiar spreadsheet keyboard shortcuts (Arrow keys, Cmd+C, Cmd+F)"
+        }
+      },
+      "odi_desired_outcomes": [
+        {
+          "outcome_id": "ODI-01",
+          "job_map_stage": "Locate",
+          "statement": "Minimize the time it takes to identify unmatched Stripe payout fees and FX variances across multiple legal entities during monthly close.",
+          "importance_0_to_10": 9.4,
+          "satisfaction_0_to_10": 3.2,
+          "opportunity_score": 15.6,
+          "market_state": "extreme-underserved",
+          "priority": "P0"
+        },
+        {
+          "outcome_id": "ODI-02",
+          "job_map_stage": "Confirm",
+          "statement": "Minimize the likelihood of posting an unverified or duplicate journal entry into the production ERP ledger.",
+          "importance_0_to_10": 9.1,
+          "satisfaction_0_to_10": 4.8,
+          "opportunity_score": 13.4,
+          "market_state": "high-underserved",
+          "priority": "P1"
+        },
+        {
+          "outcome_id": "ODI-03",
+          "job_map_stage": "Conclude",
+          "statement": "Minimize the effort required to assemble line-item reconciliation evidence requested by external SOC 2 and financial auditors.",
+          "importance_0_to_10": 8.6,
+          "satisfaction_0_to_10": 4.1,
+          "opportunity_score": 13.1,
+          "market_state": "high-underserved",
+          "priority": "P1"
+        },
+        {
+          "outcome_id": "ODI-04",
+          "job_map_stage": "Prepare",
+          "statement": "Minimize the time required to map existing NetSuite chart-of-accounts codes during initial workspace setup.",
+          "importance_0_to_10": 7.8,
+          "satisfaction_0_to_10": 5.9,
+          "opportunity_score": 9.7,
+          "market_state": "appropriately-served",
+          "priority": "P2"
+        }
+      ]
+    }
+  ],
+  "above_the_fold_uvp": {
+    "eyebrow": "MULTI-ENTITY CLOSE FOR SAAS FINANCE",
+    "headline": "Close Monthly Multi-Entity Books in 2 Days, Not 12.",
+    "subheadline": "Automated Stripe, bank, and NetSuite reconciliation for SaaS finance teams managing 3+ subsidiaries—with deterministic line-item audit trails and zero spreadsheet VLOOKUPs.",
+    "proof_bullets": [
+      "Matches 99.2% of multi-currency payouts and FX fees automatically",
+      "Connects read-only to NetSuite and Stripe in 90 seconds",
+      "Exports signed, auditor-ready variance logs in one click"
+    ],
+    "primary_cta": {
+      "label": "Run Free Read-Only Sandbox",
+      "href": "/sandbox",
+      "risk_reversal_microcopy": "No credit card required • Zero write access to NetSuite until you approve"
+    },
+    "secondary_cta": {
+      "label": "Inspect Sample Audit Trail",
+      "href": "/demo/audit-trail"
+    },
+    "product_visual": {
+      "type": "annotated-ui",
+      "alt_text": "Veridian Ledger reconciliation workspace displaying matched Stripe payout batches, FX fee deltas, and linked NetSuite journal IDs with green verified audit badges.",
+      "focal_proof_caption": "Live variance isolation across 6 subsidiaries with cryptographic source links."
+    },
+    "trust_anchor": {
+      "metric_statement": "Trusted by 180+ Series B-D SaaS finance teams • SOC 2 Type II & LGPD compliant",
+      "verified_source": "Verified customer benchmark cohort (Q1 2026)"
+    },
+    "validation_targets": {
+      "five_second_test_comprehension_min_pct": 80,
+      "wynter_clarity_min_score": 4.2,
+      "wynter_differentiation_min_score": 3.8,
+      "wynter_friction_max_score": 2.0
+    }
+  }
+}

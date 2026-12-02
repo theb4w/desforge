@@ -1,0 +1,84 @@
+stateDiagram-v2
+    direction TB
+
+    [*] --> AuthCheck : Navigate to route
+
+    state AuthCheck <<choice>>
+    AuthCheck --> Unauthenticated : 401 No valid session
+    AuthCheck --> PermissionDenied : 403 Missing RBAC role or plan entitlement
+    AuthCheck --> Loading : Authorized
+
+    state Unauthenticated {
+        [*] --> LoginPrompt
+        LoginPrompt --> MFAChallenge : Password or SSO requires 2FA
+        LoginPrompt --> AuthSuccess : Passkey or Magic Link verified
+        MFAChallenge --> AuthSuccess : Valid one-time-code or backup code
+        AuthSuccess --> [*] : Redirect to validated returnTo
+    }
+    Unauthenticated --> Loading : Session established
+
+    state PermissionDenied {
+        [*] --> AccessExplanation
+        AccessExplanation --> AccessRequested : Submit request-access or upgrade flow
+        AccessRequested --> [*] : Return to permitted parent route
+    }
+
+    state Loading {
+        [*] --> InstantWindow : 0-400ms no spinner (Doherty threshold)
+        InstantWindow --> SubtleIndicator : > 400ms short wait
+        SubtleIndicator --> GeometrySkeleton : > 1000ms CLS-safe skeleton (aria-busy=true)
+        GeometrySkeleton --> DeterminateProgress : > 5000ms progress bar + Cancel option
+    }
+
+    Loading --> IdealState : 200 Full payload (count > 0)
+    Loading --> EmptyState : 200 Valid payload (count == 0)
+    Loading --> PartialDegraded : 207 Core payload OK, secondary widget failed
+    Loading --> ErrorState : 4xx / 5xx Fatal route failure
+    Loading --> OfflineState : Network unreachable (navigator.onLine == false)
+
+    state EmptyState {
+        [*] --> EmptySubtype <<choice>>
+        EmptySubtype --> FirstUseBlankSlate : Zero records created yet
+        EmptySubtype --> UserClearedInboxZero : All pending items resolved
+        EmptySubtype --> ZeroSearchResults : Query or active facets returned 0
+        ZeroSearchResults --> FilterRelaxed : Click Clear all or remove single chip
+    }
+    EmptyState --> Loading : Create first item or relax search filters
+
+    state PartialDegraded {
+        [*] --> CoreRenderedWithWidgetError : Isolated local Error Boundary
+        CoreRenderedWithWidgetError --> WidgetRetrying : Click local widget Retry
+        WidgetRetrying --> CoreRenderedWithWidgetError : Widget still failing
+    }
+    PartialDegraded --> IdealState : Local widget retry succeeds
+
+    state IdealState {
+        [*] --> InteractiveView
+        InteractiveView --> OptimisticMutation : User triggers high-success action
+        OptimisticMutation --> InteractiveView : Server confirms 200 OK
+        OptimisticMutation --> OptimisticRollback : Server rejects mutation
+        OptimisticRollback --> InteractiveView : Restore snapshot + toast retry error
+    }
+
+    IdealState --> Loading : Route params, search query, or facets changed
+    IdealState --> OfflineState : Connection drops mid-session
+
+    state OfflineState {
+        [*] --> CachedReadOnly : Persistent offline status banner
+        CachedReadOnly --> OfflineQueued : Supported local edit saved to IndexedDB
+        OfflineQueued --> SyncingQueue : Connection restored
+        CachedReadOnly --> SyncingQueue : Connection restored
+        SyncingQueue --> ConflictResolution : HTTP 409 version mismatch
+        ConflictResolution --> Synced : User selects merge resolution
+        SyncingQueue --> Synced : Queue flushed via idempotency keys
+    }
+    OfflineState --> IdealState : Synced and fresh data hydrated
+
+    state ErrorState {
+        [*] --> ErrorSeverity <<choice>>
+        ErrorSeverity --> InlineRecoverable : Field or local validation error
+        ErrorSeverity --> TransientToast : Background mutation error with Retry
+        ErrorSeverity --> FatalBoundary : Route crash with request_id + Reload CTA
+    }
+    ErrorState --> Loading : User clicks Retry or Reload
+    ErrorState --> IdealState : Inline error corrected

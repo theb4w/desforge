@@ -1,0 +1,480 @@
+{
+  "$description": "Tier 1 Primitive (Global/Core) W3C DTCG design tokens for dstack. Context-free option palette; never referenced directly by component CSS.",
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "0": {
+        "$value": "#ffffff",
+        "$description": "Pure white neutral anchor.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(100% 0 0)" } }
+      },
+      "50": {
+        "$value": "#f8fafc",
+        "$description": "Lightest cool-neutral surface step.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(98.4% 0.003 247.86)" } }
+      },
+      "100": {
+        "$value": "#f1f5f9",
+        "$description": "Subtle light surface fill.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(96.8% 0.007 247.90)" } }
+      },
+      "200": {
+        "$value": "#e2e8f0",
+        "$description": "Subtle hairline border in light mode.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(92.9% 0.013 255.51)" } }
+      },
+      "300": {
+        "$value": "#cbd5e1",
+        "$description": "Standard control border in light mode.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(86.9% 0.022 252.89)" } }
+      },
+      "400": {
+        "$value": "#94a3b8",
+        "$description": "Muted icon and secondary dark-mode ink.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(70.4% 0.040 256.79)" } }
+      },
+      "500": {
+        "$value": "#64748b",
+        "$description": "Mid-tone slate for muted text on light surfaces.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(55.4% 0.046 257.42)" } }
+      },
+      "600": {
+        "$value": "#475569",
+        "$description": "Secondary body ink on light surfaces (WCAG AA >= 7:1 on white).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(44.6% 0.043 257.28)" } }
+      },
+      "700": {
+        "$value": "#334155",
+        "$description": "Strong border in dark mode and high-contrast secondary ink in light mode.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(37.2% 0.044 257.29)" } }
+      },
+      "800": {
+        "$value": "#1e293b",
+        "$description": "Elevated dark-mode surface (Step +2).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(27.9% 0.041 260.03)" } }
+      },
+      "900": {
+        "$value": "#0f172a",
+        "$description": "Primary light-mode ink and dark-mode elevated surface (Step +1).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(20.8% 0.042 265.75)" } }
+      },
+      "950": {
+        "$value": "#090d16",
+        "$description": "Base dark-mode canvas avoiding pure #000000 halation.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(15.2% 0.025 264.10)" } }
+      }
+    },
+    "brand": {
+      "50": {
+        "$value": "#eef2ff",
+        "$description": "Brand tint surface for light mode.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(96.2% 0.018 272.31)" } }
+      },
+      "100": {
+        "$value": "#e0e7ff",
+        "$description": "Brand subtle fill.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(93.0% 0.034 272.79)" } }
+      },
+      "300": {
+        "$value": "#a5b4fc",
+        "$description": "Desaturated brand highlight for dark-mode text and focus rings.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(78.5% 0.115 274.71)" } }
+      },
+      "400": {
+        "$value": "#818cf8",
+        "$description": "Dark-mode primary interactive accent.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(67.3% 0.182 276.94)" } }
+      },
+      "500": {
+        "$value": "#6366f1",
+        "$description": "Mid-chroma indigo accent for dark-mode interactive hover.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(58.5% 0.233 277.12)" } }
+      },
+      "600": {
+        "$value": "#4f46e5",
+        "$description": "Primary light-mode interactive fill (>= 6.2:1 against white).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(51.1% 0.262 276.97)" } }
+      },
+      "700": {
+        "$value": "#4338ca",
+        "$description": "Primary light-mode hover fill.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(45.7% 0.240 277.02)" } }
+      },
+      "800": {
+        "$value": "#3730a3",
+        "$description": "Primary light-mode active/pressed fill.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(39.8% 0.195 277.37)" } }
+      }
+    },
+    "success": {
+      "50": {
+        "$value": "#ecfdf5",
+        "$description": "Light-mode success banner background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(97.9% 0.021 166.11)" } }
+      },
+      "300": {
+        "$value": "#6ee7b7",
+        "$description": "Dark-mode success foreground.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(84.5% 0.143 164.98)" } }
+      },
+      "600": {
+        "$value": "#059669",
+        "$description": "Success border and icon color.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(59.6% 0.145 163.23)" } }
+      },
+      "700": {
+        "$value": "#047857",
+        "$description": "Light-mode success text (>= 5.4:1 on white).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(50.8% 0.118 165.61)" } }
+      },
+      "950": {
+        "$value": "#052e16",
+        "$description": "Dark-mode success surface background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(26.6% 0.065 152.93)" } }
+      }
+    },
+    "warning": {
+      "50": {
+        "$value": "#fffbeb",
+        "$description": "Light-mode warning banner background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(98.7% 0.022 95.28)" } }
+      },
+      "300": {
+        "$value": "#fcd34d",
+        "$description": "Dark-mode warning foreground.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(87.9% 0.169 91.61)" } }
+      },
+      "600": {
+        "$value": "#d97706",
+        "$description": "Warning border and icon accent.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(66.6% 0.179 58.32)" } }
+      },
+      "800": {
+        "$value": "#92400e",
+        "$description": "Light-mode warning text (>= 7.1:1 on warning-50).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(47.3% 0.137 46.20)" } }
+      },
+      "950": {
+        "$value": "#451a03",
+        "$description": "Dark-mode warning surface background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(27.9% 0.077 45.64)" } }
+      }
+    },
+    "danger": {
+      "50": {
+        "$value": "#fef2f2",
+        "$description": "Light-mode error banner background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(97.1% 0.013 17.38)" } }
+      },
+      "300": {
+        "$value": "#fca5a5",
+        "$description": "Dark-mode danger foreground.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(80.8% 0.114 19.57)" } }
+      },
+      "500": {
+        "$value": "#ef4444",
+        "$description": "Dark-mode destructive action fill.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(63.7% 0.237 25.33)" } }
+      },
+      "600": {
+        "$value": "#dc2626",
+        "$description": "Light-mode destructive button fill (>= 4.8:1 against white).",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(57.7% 0.245 27.33)" } }
+      },
+      "700": {
+        "$value": "#b91c1c",
+        "$description": "Light-mode destructive hover fill and error text.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(50.5% 0.213 27.52)" } }
+      },
+      "950": {
+        "$value": "#450a0a",
+        "$description": "Dark-mode error surface background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(25.8% 0.092 26.04)" } }
+      }
+    },
+    "info": {
+      "50": {
+        "$value": "#eff6ff",
+        "$description": "Light-mode info banner background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(97.0% 0.014 254.60)" } }
+      },
+      "300": {
+        "$value": "#93c5fd",
+        "$description": "Dark-mode info foreground.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(80.9% 0.105 251.81)" } }
+      },
+      "600": {
+        "$value": "#2563eb",
+        "$description": "Info border and icon color.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(54.6% 0.245 262.88)" } }
+      },
+      "700": {
+        "$value": "#1d4ed8",
+        "$description": "Light-mode info text.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(48.8% 0.243 264.38)" } }
+      },
+      "950": {
+        "$value": "#172554",
+        "$description": "Dark-mode info surface background.",
+        "$extensions": { "com.dstack.color": { "oklch": "oklch(28.2% 0.091 267.94)" } }
+      }
+    },
+    "alpha": {
+      "scrim-light": {
+        "$value": "#0f172a80",
+        "$description": "50% dark slate backdrop scrim for light mode modals."
+      },
+      "scrim-dark": {
+        "$value": "#000000b3",
+        "$description": "70% deep backdrop scrim for dark mode modals."
+      },
+      "shadow-subtle": {
+        "$value": "#0f172a14",
+        "$description": "8% slate shadow tint for elevation step 1."
+      },
+      "shadow-medium": {
+        "$value": "#0f172a1f",
+        "$description": "12% slate shadow tint for elevation step 2."
+      },
+      "shadow-strong": {
+        "$value": "#0f172a2e",
+        "$description": "18% slate shadow tint for modal elevation."
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        "$description": "Primary UI and body sans-serif stack."
+      },
+      "display": {
+        "$value": ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        "$description": "Display and editorial heading stack."
+      },
+      "mono": {
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        "$description": "Monospace stack for code snippets, tabular metrics, and tokens."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400,
+        "$description": "Default body weight."
+      },
+      "medium": {
+        "$value": 500,
+        "$description": "Interactive labels and subtle emphasis."
+      },
+      "semibold": {
+        "$value": 600,
+        "$description": "Subheadings, button labels, and table headers."
+      },
+      "bold": {
+        "$value": 700,
+        "$description": "Display headings and strong emphasis."
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "0.75rem",
+        "$description": "12px caption and helper text."
+      },
+      "sm": {
+        "$value": "0.875rem",
+        "$description": "14px secondary UI and dense control text."
+      },
+      "md": {
+        "$value": "1rem",
+        "$description": "16px base body copy."
+      },
+      "lg": {
+        "$value": "1.125rem",
+        "$description": "18px lead paragraph and card title."
+      },
+      "xl": {
+        "$value": "1.25rem",
+        "$description": "20px section heading."
+      },
+      "2xl": {
+        "$value": "1.5rem",
+        "$description": "24px dialog and page sub-title."
+      },
+      "3xl": {
+        "$value": "1.875rem",
+        "$description": "30px page headline."
+      },
+      "4xl": {
+        "$value": "2.25rem",
+        "$description": "36px hero display headline."
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "tight": {
+        "$value": 1.2,
+        "$description": "Tight leading for large display headings."
+      },
+      "snug": {
+        "$value": 1.35,
+        "$description": "Compact leading for titles and UI labels."
+      },
+      "normal": {
+        "$value": 1.5,
+        "$description": "Standard accessible leading for body copy (WCAG 1.4.12)."
+      },
+      "relaxed": {
+        "$value": 1.65,
+        "$description": "Generous leading for long-form prose."
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "tight": {
+        "$value": "-0.02rem",
+        "$description": "Slightly tightened tracking for display headings."
+      },
+      "normal": {
+        "$value": "0rem",
+        "$description": "Neutral tracking for body copy."
+      },
+      "wide": {
+        "$value": "0.04rem",
+        "$description": "Expanded tracking for uppercase eyebrows and badges."
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "0": { "$value": "0px", "$description": "Zero spacing." },
+    "1": { "$value": "0.25rem", "$description": "4px micro gap." },
+    "2": { "$value": "0.5rem", "$description": "8px base grid unit." },
+    "3": { "$value": "0.75rem", "$description": "12px compact inset." },
+    "4": { "$value": "1rem", "$description": "16px standard inset." },
+    "5": { "$value": "1.25rem", "$description": "20px comfortable inset." },
+    "6": { "$value": "1.5rem", "$description": "24px card and section padding." },
+    "8": { "$value": "2rem", "$description": "32px dialog padding and group separation." },
+    "10": { "$value": "2.5rem", "$description": "40px layout block gap." },
+    "12": { "$value": "3rem", "$description": "48px section rhythm." },
+    "16": { "$value": "4rem", "$description": "64px major page band spacing." }
+  },
+  "size": {
+    "$type": "dimension",
+    "target-min": {
+      "$value": "1.5rem",
+      "$description": "24px WCAG 2.2 AA minimum interactive target size (SC 2.5.8)."
+    },
+    "touch-min": {
+      "$value": "2.75rem",
+      "$description": "44px mobile touch ergonomics minimum target size."
+    },
+    "control-sm": {
+      "$value": "2rem",
+      "$description": "32px compact desktop control height."
+    },
+    "control-md": {
+      "$value": "2.5rem",
+      "$description": "40px default control height."
+    },
+    "control-lg": {
+      "$value": "3rem",
+      "$description": "48px prominent CTA control height."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px", "$description": "Sharp right-angle corner." },
+    "sm": { "$value": "0.25rem", "$description": "4px subtle corner radius." },
+    "md": { "$value": "0.5rem", "$description": "8px standard control and input radius." },
+    "lg": { "$value": "0.75rem", "$description": "12px card and panel radius." },
+    "xl": { "$value": "1rem", "$description": "16px modal and sheet radius." },
+    "full": { "$value": "9999px", "$description": "Fully rounded pill and circular avatar radius." }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "none": { "$value": "0px", "$description": "No border stroke." },
+    "thin": { "$value": "1px", "$description": "Standard 1px hairline border." },
+    "medium": { "$value": "2px", "$description": "Emphasized focus and active border." },
+    "thick": { "$value": "3px", "$description": "High-contrast indicator stroke." }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": {
+        "color": "{color.alpha.shadow-subtle}",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$description": "Subtle resting card shadow."
+    },
+    "md": {
+      "$value": {
+        "color": "{color.alpha.shadow-medium}",
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "12px",
+        "spread": "-2px"
+      },
+      "$description": "Elevated popover and dropdown shadow."
+    },
+    "lg": {
+      "$value": {
+        "color": "{color.alpha.shadow-strong}",
+        "offsetX": "0px",
+        "offsetY": "16px",
+        "blur": "32px",
+        "spread": "-4px"
+      },
+      "$description": "Modal dialog elevation shadow."
+    },
+    "focus-ring-light": {
+      "$value": {
+        "color": "{color.brand.600}",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "3px"
+      },
+      "$description": "High-visibility 3px keyboard focus ring for light mode."
+    },
+    "focus-ring-dark": {
+      "$value": {
+        "color": "{color.brand.300}",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "3px"
+      },
+      "$description": "High-visibility 3px keyboard focus ring for dark mode."
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": "0ms", "$description": "Zero-duration reduced-motion fallback." },
+      "fast": { "$value": "120ms", "$description": "Micro-interaction state change (hover, focus)." },
+      "normal": { "$value": "200ms", "$description": "Standard control and disclosure transition." },
+      "slow": { "$value": "320ms", "$description": "Modal entrance and large container choreography." }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [0.2, 0, 0, 1],
+        "$description": "Emphasized standard curve for in-place transitions."
+      },
+      "decelerate": {
+        "$value": [0, 0, 0.2, 1],
+        "$description": "Incoming element deceleration curve."
+      },
+      "accelerate": {
+        "$value": [0.4, 0, 1, 1],
+        "$description": "Exiting element acceleration curve."
+      }
+    }
+  }
+}

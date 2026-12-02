@@ -1,0 +1,259 @@
+{
+  "$description": "Tier 3 Component-Specific W3C DTCG design tokens for dstack. Narrow component contracts aliasing ONLY Tier 2 semantic tokens.",
+  "button": {
+    "primary": {
+      "$type": "color",
+      "bg-default": {
+        "$value": "{action.primary.bg}",
+        "$description": "Primary button resting background."
+      },
+      "bg-hover": {
+        "$value": "{action.primary.bg-hover}",
+        "$description": "Primary button hover background."
+      },
+      "bg-active": {
+        "$value": "{action.primary.bg-active}",
+        "$description": "Primary button active/pressed background."
+      },
+      "fg-default": {
+        "$value": "{action.primary.fg}",
+        "$description": "Primary button label and icon foreground."
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "bg-default": {
+        "$value": "{action.secondary.bg}",
+        "$description": "Secondary button resting background."
+      },
+      "bg-hover": {
+        "$value": "{action.secondary.bg-hover}",
+        "$description": "Secondary button hover background."
+      },
+      "fg-default": {
+        "$value": "{action.secondary.fg}",
+        "$description": "Secondary button label and icon foreground."
+      },
+      "border-default": {
+        "$value": "{action.secondary.border}",
+        "$description": "Secondary button border stroke."
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "bg-default": {
+        "$value": "{action.danger.bg}",
+        "$description": "Destructive button resting background."
+      },
+      "bg-hover": {
+        "$value": "{action.danger.bg-hover}",
+        "$description": "Destructive button hover background."
+      },
+      "fg-default": {
+        "$value": "{action.danger.fg}",
+        "$description": "Destructive button foreground label."
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "bg": {
+        "$value": "{action.disabled.bg}",
+        "$description": "Disabled button background."
+      },
+      "fg": {
+        "$value": "{action.disabled.fg}",
+        "$description": "Disabled button foreground label."
+      },
+      "border": {
+        "$value": "{action.disabled.border}",
+        "$description": "Disabled button border stroke."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.control}",
+      "$description": "Button corner radius."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{layout.inset-md}",
+      "$description": "Button horizontal padding."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{layout.inset-sm}",
+      "$description": "Button vertical padding."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap-sm}",
+      "$description": "Gap between button icon and text label."
+    },
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.label-md}",
+      "$description": "Button label typography composite."
+    },
+    "focus-shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.focus}",
+      "$description": "Button keyboard focus ring shadow."
+    },
+    "transition": {
+      "$type": "transition",
+      "$value": "{interaction.fast}",
+      "$description": "Button hover and active state transition."
+    }
+  },
+  "input": {
+    "bg-default": {
+      "$type": "color",
+      "$value": "{surface.canvas}",
+      "$description": "Text input resting background."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{surface.sunken}",
+      "$description": "Disabled text input background."
+    },
+    "fg-default": {
+      "$type": "color",
+      "$value": "{text.primary}",
+      "$description": "Text input value ink."
+    },
+    "fg-placeholder": {
+      "$type": "color",
+      "$value": "{text.muted}",
+      "$description": "Text input placeholder ink."
+    },
+    "border-default": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Text input resting border."
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{border.focus}",
+      "$description": "Text input focused border."
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "{border.danger}",
+      "$description": "Text input invalid validation border."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.control}",
+      "$description": "Text input corner radius."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{layout.inset-md}",
+      "$description": "Text input horizontal padding."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{layout.inset-sm}",
+      "$description": "Text input vertical padding."
+    },
+    "typography": {
+      "$type": "typography",
+      "$value": "{typography.body-sm}",
+      "$description": "Text input typography composite."
+    },
+    "focus-shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.focus}",
+      "$description": "Text input keyboard focus ring."
+    }
+  },
+  "card": {
+    "bg-default": {
+      "$type": "color",
+      "$value": "{surface.elevated}",
+      "$description": "Standard card container surface."
+    },
+    "bg-subtle": {
+      "$type": "color",
+      "$value": "{surface.subtle}",
+      "$description": "Recessed secondary card surface."
+    },
+    "border-default": {
+      "$type": "color",
+      "$value": "{border.subtle}",
+      "$description": "Card outer border color."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.container}",
+      "$description": "Card outer corner radius."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{layout.inset-lg}",
+      "$description": "Card internal padding."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap-md}",
+      "$description": "Vertical spacing between card header, body, and footer."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.card}",
+      "$description": "Card resting elevation shadow."
+    }
+  },
+  "dialog": {
+    "bg-surface": {
+      "$type": "color",
+      "$value": "{surface.elevated}",
+      "$description": "Modal dialog panel surface."
+    },
+    "bg-backdrop": {
+      "$type": "color",
+      "$value": "{surface.overlay}",
+      "$description": "Modal dialog backdrop scrim."
+    },
+    "border-default": {
+      "$type": "color",
+      "$value": "{border.subtle}",
+      "$description": "Modal dialog panel hairline border."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.modal}",
+      "$description": "Modal dialog corner radius."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{layout.inset-xl}",
+      "$description": "Modal dialog internal padding."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap-md}",
+      "$description": "Spacing between dialog title, description, and action bar."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.modal}",
+      "$description": "Modal dialog elevation shadow."
+    },
+    "title-typography": {
+      "$type": "typography",
+      "$value": "{typography.heading-md}",
+      "$description": "Modal dialog title typography."
+    },
+    "body-typography": {
+      "$type": "typography",
+      "$value": "{typography.body-md}",
+      "$description": "Modal dialog body copy typography."
+    },
+    "transition": {
+      "$type": "transition",
+      "$value": "{interaction.standard}",
+      "$description": "Modal dialog entrance and exit transition."
+    }
+  }
+}
